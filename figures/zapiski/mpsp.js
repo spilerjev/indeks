@@ -2,7 +2,7 @@
    (iste kot v preglasitve.json; preverja check.js). Slog kot figures/*.js (razredi cD, cS, a1 …). */
 const { Fig, num } = require('../lib');
 /* podatki (kopija ustreznih delov outA/data.js; check.js preveri, da se ujemata) */
-const D = {"PEDAL":{"spider":{"dims":[["Hitrost","dostave"],["Cena","kosila"],["Okus in","svežina"],["Izbira","jedi"],["Točnost","termina"]],"pedal":[5,3,4,2,5],"plat":[3,4,3,5,3],"rest":[1,5,4,3,2]},"sedezi":48,"sedenje":40,"ciljGostov":96,"narocilaKonica":30,"krog":24,"kurirji":10},"KOLO":{"O1":10,"O2":25,"O3":15,"O4":30,"O5":10,"dan":450,"O4nov":20},"KLIC":{"P":120,"pogovor":4,"cakanje":2,"operaterji":10,"Pvec":150},"LIN1":{"kol":225,"ur":7.5,"t":{"A":15,"B":65,"C":30,"D":45,"E":65,"F":50,"G":20,"H":40},"pred":{"A":[],"B":["A"],"C":["B"],"D":[],"E":["B"],"F":["C","D"],"G":["E","F"],"H":["G"]},"boljse":[["A","B","C"],["D","E"],["F","G","H"]]},"NAP":{"D":[120,150,135,129,147,144,150]},"PRAZ":{"A":{"FC":48000,"VC":3.2},"B":{"FC":6000,"VC":6.2},"Q":10000,"cena":9},"SIM":{"D":[[10,0.1],[11,0.2],[12,0.3],[13,0.25],[14,0.15]],"rn":[37,82,9,56,71,24,93,48,65,15],"cena":20,"nabava":8,"Q":[12,13]}};
+const D = {"PEDAL":{"spider":{"dims":[["Hitrost","dostave"],["Cena","kosila"],["Okus in","svežina"],["Izbira","jedi"],["Točnost","termina"]],"pedal":[5,3,4,2,5],"plat":[3,4,3,5,3],"rest":[1,5,4,3,2]},"sedezi":48,"sedenje":40,"ciljGostov":96,"narocilaKonica":30,"krog":24,"kurirji":10},"KOLO":{"O1":10,"O2":25,"O3":15,"O4":30,"O5":10,"dan":450,"O4nov":20},"KLIC":{"P":120,"pogovor":4,"cakanje":2,"operaterji":10,"Pvec":150},"LIN1":{"kol":225,"ur":7.5,"t":{"A":15,"B":65,"C":30,"D":45,"E":65,"F":50,"G":20,"H":40},"pred":{"A":[],"B":["A"],"C":["B"],"D":[],"E":["B"],"F":["C","D"],"G":["E","F"],"H":["G"]},"boljse":[["A","B","C"],["D","E"],["F","G","H"]]},"NAP":{"D":[120,150,135,129,147,144,150]},"SIM":{"D":[[20,0.2],[25,0.3],[30,0.3],[35,0.2]],"rn":[64,37,8,91,55,26,83,15,42,70],"cena":10,"nabava":4,"Q":[25,30,35]},"OH":{"opc":[["nakup",0,52],["ročna",24000,36],["celica",90000,21]]},"KOMBI":{"NV":40,"PV":[30,22,15,9,4],"V":[2,3,5,8,12]}};
 
 /* linijsko uravnoteženje: najdaljša naloga, ob izenačenju več sledečih nalog (kopija outA/bal.js) */
 function followers(pred) {
@@ -143,41 +143,54 @@ function napovedi() {
   return f.svg();
 }
 
-/* ---- Prelomna točka: pražarna, A lastni pražilnik, B zunanje praženje ---- */
-function prazarna() {
-  const P = D.PRAZ, qs = (P.A.FC - P.B.FC) / (P.B.VC - P.A.VC), tcs = P.A.FC + P.A.VC * qs;
-  const qmax = 20000, TC = (o, q) => o.FC + o.VC * q;
-  const f = new Fig({ qmax, pmax: 140000, xl: 'Q (kg)', yl: 'TC (€)', title: 'Prelomna točka: lastni pražilnik ali zunanje praženje', ml: 46, mr: 60 });
-  f.fn((q) => TC(P.A, q), 0, qmax, 'cS').fn((q) => TC(P.B, q), 0, qmax, 'cD');
-  f.guideV(qs, tcs).guideH(tcs, qs).pt(qs, tcs, '', 0, 0);
-  f.tag(qmax, TC(P.A, qmax), 'A', 'tS').tag(qmax, TC(P.B, qmax), 'B', 'tD');
-  [0, 5000, 10000, 20000].forEach((q) => f.xtick(q, num(q)));
-  f.xtick(qs, num(qs));
-  [P.B.FC, P.A.FC, 120000].forEach((p) => f.ytick(p, num(p)));
-  f.ytick(tcs, num(tcs));
-  f.legend(null, `A: TC = ${num(P.A.FC)} + ${num(P.A.VC)} · Q · B: TC = ${num(P.B.FC)} + ${num(P.B.VC)} · Q`);
-  f.legend(null, `presečišče Q* = ${num(qs)} kg (TC = ${num(tcs)} €): pod njo B, nad njo A`);
+/* ---- Prelomna točka: ohišje baterije, nakup / ročna izdelava / celica ---- */
+function ohisje() {
+  const O = D.OH.opc.map(([ime, FC, AVC]) => ({ ime, FC, AVC })), TC = (o, q) => o.FC + o.AVC * q;
+  const be = (a, b) => (b.FC - a.FC) / (a.AVC - b.AVC);
+  const q1 = be(O[0], O[1]), q2 = be(O[1], O[2]), qmax = 6000;
+  const f = new Fig({ qmax, pmax: 320000, xl: 'Q (kosov/leto)', yl: 'TC (€)', title: 'Ohišje baterije: nakup, ročna izdelava ali celica', ml: 50, mr: 56 });
+  f.fn((q) => TC(O[0], q), 0, qmax, 'cD').fn((q) => TC(O[1], q), 0, qmax, 'cS').fn((q) => TC(O[2], q), 0, qmax, 'c4');
+  [[q1, O[0]], [q2, O[1]]].forEach(([q, o]) => { f.guideV(q, TC(o, q)); f.pt(q, TC(o, q), '', 0, 0); f.xtick(q, num(q)); });
+  f.tag(qmax, TC(O[0], qmax), 'nakup', 'tD').tag(qmax, TC(O[1], qmax), 'ročna', 'tS', -4).tag(qmax, TC(O[2], qmax), 'celica', 'tc', 14);
+  [0, 6000].forEach((q) => f.xtick(q, num(q)));
+  [O[1].FC, O[2].FC, 200000, 300000].forEach((p) => f.ytick(p, num(p)));
+  f.legend(null, O.map((o) => `${o.ime}: TC = ${num(o.FC)} + ${o.AVC} · Q`).join(' · '));
+  f.legend(null, `najceneje: pod ${num(q1)} nakup, ${num(q1)}–${num(q2)} ročna izdelava, nad ${num(q2)} celica`);
   return f.svg();
 }
 
-/* ---- Simulacija: dobiček po dnevih pri naročilu 12 in 13 šopkov ---- */
+/* ---- Zamenjava kombija: mejni strošek po letih in AC ---- */
+function kombi() {
+  const K = D.KOMBI, izg = K.PV.map((pv, k) => (k ? K.PV[k - 1] : K.NV) - pv), mg = izg.map((x, k) => x + K.V[k]);
+  const AC = mg.map((_, k) => sum(mg.slice(0, k + 1)) / (k + 1)), kMin = AC.indexOf(Math.min(...AC));
+  const f = new Fig({ qmin: 0.4, qmax: 5.6, pmin: 0, pmax: 20, xl: 'leto', yl: '1.000 €', title: 'Dostavni kombi: mejni strošek leta in AC', ml: 36, mr: 40 });
+  mg.forEach((m, k) => { f.rect(k + 1 - 0.28, 0, k + 1 + 0.28, izg[k], 'a1', null); f.rect(k + 1 - 0.28, izg[k], k + 1 + 0.28, m, 'a2', null); f.xtick(k + 1, String(k + 1)); });
+  f.path(AC.map((v, k) => [k + 1, v]), 'cS'); AC.forEach((v, k) => f.dot(k + 1, v));
+  f.pt(kMin + 1, AC[kMin], `min AC = ${num(r1(AC[kMin]))}`, 0, -10);
+  [0, 5, 10, 15, 20].forEach((p) => f.ytick(p, String(p)));
+  f.legend('a1', `izguba vrednosti v letu: ${izg.join(' / ')}`);
+  f.legend('a2', `vzdrževanje v letu: ${K.V.join(' / ')}`);
+  f.legend(null, `stolpec = mejni strošek leta; AC (črta) = povprečje mejnih, najnižji po ${kMin + 1} letih → oblika U`);
+  return f.svg();
+}
+
+/* ---- Simulacija: dobiček po dnevih pri naročilu 25, 30 in 35 šopkov ---- */
 function sopki() {
   const S = D.SIM;
   let kum = 0; const rng = S.D.map(([d, p]) => { const lo = Math.round(kum * 100); kum += p; return { d, lo, hi: Math.round(kum * 100) - 1 }; });
   const dem = S.rn.map((r) => rng.find((x) => r >= x.lo && r <= x.hi).d);
   const pr = S.Q.map((Q) => dem.map((d) => S.cena * Math.min(d, Q) - S.nabava * Q));
   const mean = pr.map((p) => sum(p) / p.length), sd = pr.map((p, i) => Math.sqrt(sum(p.map((x) => (x - mean[i]) ** 2)) / (p.length - 1)));
-  const f = new Fig({ qmin: 0.3, qmax: 10.7, pmin: 80, pmax: 165, xl: 'dan', yl: '€', title: 'Simulacija: dobiček po dnevih (12 in 13 šopkov)', ml: 36, mr: 40 });
+  const f = new Fig({ qmin: 0.4, qmax: 10.6, pmin: 0, pmax: 220, xl: 'dan', yl: '€', title: 'Simulacija: dobiček po dnevih (25, 30 in 35 šopkov)', ml: 36, mr: 40 });
+  const cls = ['a1', 'a2', 'a3'];
   dem.forEach((d, k) => {
-    f.rect(k + 1 - 0.38, 80, k + 1 - 0.02, pr[0][k], 'a1', null);
-    f.rect(k + 1 + 0.02, 80, k + 1 + 0.38, pr[1][k], 'a2', null);
+    pr.forEach((p, i) => f.rect(k + 1 - 0.39 + i * 0.26, 0, k + 1 - 0.15 + i * 0.26, p[k], cls[i], null));
     f.xtick(k + 1, String(k + 1));
   });
-  [100, 120, 140, 160].forEach((p) => f.ytick(p, String(p)));
-  f.hline(mean[0], 0.3, 10.6, 'gd').tag(10.6, mean[0], `${num(mean[0])}`, 'tc');
-  f.legend('a1', `naročilo ${S.Q[0]}: povprečje ${num(mean[0])} €, σ = ${num(r1(sd[0]))} €`);
-  f.legend('a2', `naročilo ${S.Q[1]}: povprečje ${num(mean[1])} €, σ = ${num(r1(sd[1]))} €`);
-  f.legend(null, 'enako povprečje, različno tveganje → manjše naročilo');
+  [0, 50, 100, 150, 200].forEach((p) => f.ytick(p, String(p)));
+  f.hline(mean[1], 0.4, 10.5, 'gd').tag(10.5, mean[1], `${num(mean[1])}`, 'tc');
+  S.Q.forEach((Q, i) => f.legend(cls[i], `naročilo ${Q}: povprečje ${num(mean[i])} €, σ = ${num(r1(sd[i]))} €`));
+  f.legend(null, `najvišje povprečje pri naročilu ${S.Q[mean.indexOf(Math.max(...mean))]}`);
   return f.svg();
 }
 
@@ -187,7 +200,8 @@ module.exports = {
   'z-mpsp-klicni-littlov': klicni,
   'z-mpsp-linija-hevristika': linija,
   'z-mpsp-napovedi-ds3': napovedi,
-  'z-mpsp-prazarna-prelomna': prazarna,
+  'z-mpsp-ohisje-prelomna': ohisje,
+  'z-mpsp-kombi-ac': kombi,
   'z-mpsp-sopki-sim': sopki,
 };
 Object.defineProperty(module.exports, '_data', { value: D, enumerable: false });
