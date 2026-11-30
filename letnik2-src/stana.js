@@ -270,6 +270,9 @@ const AUDIO = [
   { id: 'stana-ep4b', n: 4, title: 'Točkovna in intervalna ocena', sub: 'Past točkovne ocene in intervali zaupanja', file: 'podcast/stana/04b-intervalna-ocena-lastni-primeri.m4a', sec: 1786 },
   { id: 'stana-ep5b', n: 5, title: 'Velikost vzorca in vzorčenja z omejitvami', sub: 'Pasti absolutne in relativne natančnosti', file: 'podcast/stana/05b-velikost-vzorca-lastni-primeri.m4a', sec: 1266 },
   { id: 'stana-ep6b', n: 6, title: 'Osnove preizkušanja domnev', sub: 'Resnica o p-vrednosti in preizkušanju domnev', file: 'podcast/stana/06b-preizkusanje-domnev-lastni-primeri.m4a', sec: 1155 },
+  { id: 'stana-ep7', n: 7, title: 'Preizkusi o aritmetični sredini', sub: 'Zakaj so gola povprečja nevarna iluzija', file: 'podcast/stana/07-preizkusi-aritmeticna-sredina.m4a', sec: 1098 },
+  { id: 'stana-ep8', n: 8, title: 'Delež, varianca in ANOVA', sub: 'Pasti povprečij in preverjanje statističnih domnev', file: 'podcast/stana/08-delez-varianca-anova.m4a', sec: 1537 },
+  { id: 'stana-ep9', n: 9, title: 'Korelacija in regresija', sub: 'Zakaj korelacija ne pomeni vzročnosti', file: 'podcast/stana/09-korelacija-regresija.m4a', sec: 1789 },
 ];
 
 module.exports = {
