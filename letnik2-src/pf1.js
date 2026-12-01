@@ -204,8 +204,11 @@ const p3 = require('./pf1-p3');
 const v36 = require('./pf1-vaje36');
 const maja = require('./pf1-maja');
 
-// Poslušaj: podcasti (Gemini Notebook, viri docs/podcast-src/pf1, lastni primeri); k2 = ep 4–8, izpit = vse
+// Poslušaj: podcasti (Gemini Notebook, viri docs/podcast-src/pf1, lastni primeri); k1 = ep 1–3, k2 = ep 4–8, izpit = vse
 const AUDIO = [
+  { id: 'pf1-ep1', n: 1, title: 'Cilj podjetja, vrednost in problem agenta', sub: 'Kako rekordni dobiček uniči vrednost podjetja', file: 'podcast/pf1/01-cilj-podjetja.m4a', sec: 2406 },
+  { id: 'pf1-ep2', n: 2, title: 'Računovodski izkazi in finančna analiza', sub: 'Zakaj dobičkonosna podjetja vseeno propadejo', file: 'podcast/pf1/02-izkazi-analiza.m4a', sec: 1031 },
+  { id: 'pf1-ep3', n: 3, title: 'Časovna vrednost denarja', sub: 'Matematika časovne vrednosti denarja', file: 'podcast/pf1/03-casovna-vrednost-denarja.m4a', sec: 1631 },
   { id: 'pf1-ep4', n: 4, title: 'Vrednotenje obveznic', sub: 'Kako obrestne mere spreminjajo cene obveznic', file: 'podcast/pf1/04-obveznice.m4a', sec: 1136 },
   { id: 'pf1-ep5', n: 5, title: 'Vrednotenje delnic', sub: 'Kako dividende določajo vrednost delnice', file: 'podcast/pf1/05-delnice.m4a', sec: 1208 },
   { id: 'pf1-ep6', n: 6, title: 'Tveganje, razpršitev, beta in CAPM', sub: 'Razpršitev portfelja in model CAPM', file: 'podcast/pf1/06-tveganje-capm.m4a', sec: 1488 },
@@ -217,7 +220,7 @@ module.exports = {
   id: 'pf1',
   parts: [
     {
-      id: 'k1', name: '1. kolokvij', type: 'kolokvij',
+      id: 'k1', name: '1. kolokvij', type: 'kolokvij', audio: AUDIO.filter((e) => e.n <= 3),
       appendNotesMd: `
 ## Informacije o predmetu: računanje z obrestno mero
 - Najprej izračunaj **obrestno mero na obdobje** (npr. 3 % / 12 = 0,0025) in z njo računaj naprej - manj dvojnih ulomkov in napak.

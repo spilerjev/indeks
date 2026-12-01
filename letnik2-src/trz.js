@@ -256,12 +256,18 @@ const kartice = [
 const p4 = require('./trz-p4');
 const p5 = require('./trz-p5');
 
+// Poslušaj: podcasti (Gemini Notebook, viri docs/podcast-src/trz, lastni primeri z izmišljenimi znamkami)
+const AUDIO = [
+  { id: 'trz-ep1', n: 1, title: 'Trženje, vrednost in strateški proces', sub: 'Zakaj je popolno električno kolo propadlo', file: 'podcast/trz/01-trzenje-in-vrednost.m4a', sec: 1097 },
+  { id: 'trz-ep2', n: 2, title: 'Trženjsko okolje in raziskave', sub: 'Nevidna konkurenca in merjenje tržnega deleža', file: 'podcast/trz/02-okolje-in-raziskave.m4a', sec: 1346 },
+];
+
 module.exports = {
   id: 'trz',
   smer: 'poslovna',   // vidijo ga le študenti brez izbrane smeri in študenti te smeri (profil → smer)
   parts: [
     {
-      id: 'kvizi', name: 'Kvizi in sprotna snov', type: 'kolokvij',
+      id: 'kvizi', name: 'Kvizi in sprotna snov', type: 'kolokvij', audio: AUDIO,
       notes: {
         file: '2. letnik (2026-27)/1. semester/Temelji trzenja/ZAPISKI.md',
         skip: ['seminarska naloga', 'uvodna vaja'],
@@ -284,7 +290,7 @@ module.exports = {
         { id: 'trz-c-3', name: 'Ciljno trženje (STP)', cards: p5.kartice.map(([front, back]) => ({ front, back })) }],
     },
     {
-      id: 'izpit', name: 'Izpit', type: 'izpit',
+      id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO,
       decks: [{ id: 'trz-izpit-pn', name: 'Trditve v slogu izpita (P/N)', questions: izpitPN },
         { id: 'trz-izpit-kombo', name: 'Kaj je pravilno? (kombinacije v slogu izpita)', questions: require('./trz-stari').kombinacije },
         { id: 'trz-izpit-pn2', name: 'Trditve v slogu izpita (P/N) - 2. sklop', questions: require('./trz-stari').pn },
