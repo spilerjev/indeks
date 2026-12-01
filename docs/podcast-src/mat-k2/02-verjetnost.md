@@ -21,7 +21,7 @@ Tema: Matematika za poslovne in ekonomske vede. Lastna razlaga snovi z lastnimi 
 - **Pogojna verjetnost** P(A|B) = P(A ∩ B)/P(B): verjetnost A, če vemo, da se je B zgodil. Primer: P(A ∩ B) = 0,12 in P(B) = 0,4 data P(A|B) = 0,3.
 - **Popolna verjetnost**: če se hipoteze H₁, H₂, … izključujejo in pokrijejo vse možnosti, je P(A) = Σ P(Hᵢ)·P(A|Hᵢ).
 - **Bayesova formula** obrne vprašanje: P(Hᵢ|A) = P(Hᵢ)·P(A|Hᵢ) / P(A). Vemo, kaj se je zgodilo, in sprašujemo, katera hipoteza je kriva.
-- Lastni primer, dva stroja: stroj A naredi 60 % izdelkov z 2 % izmeta, stroj B 40 % s 5 % izmeta. Verjetnost izmeta: 0,6·0,02 + 0,4·0,05 = 0,012 + 0,020 = **0,032**. Če je izdelek izmet, je verjetnost, da ga je naredil stroj B: 0,020/0,032 = **0,375**. Čeprav B naredi manj izdelkov, naredi večino izmeta.
+- Lastni primer, dva stroja: stroj A naredi 60 % izdelkov z 2 % izmeta, stroj B 40 % s 5 % izmeta. Verjetnost izmeta: 0,6·0,02 + 0,4·0,05 = 0,012 + 0,020 = **0,032**. Če je izdelek izmet, je verjetnost, da ga je naredil stroj B: 0,020/0,032 = **0,625**. Čeprav B naredi manj izdelkov, naredi večino izmeta.
 - Lastni primer, dva prostovoljca za pomivanje: prva se javi z verjetnostjo 0,5, drugi z 0,8, neodvisno. Če se javita oba, mama izbere vsakega z verjetnostjo pol. Verjetnost, da pomije prva: 0,5·0,2 (samo ona) + 0,5·0,8·0,5 (oba, izbrana ona) = 0,10 + 0,20 = 0,30. Verjetnost, da nekdo pomije, je 1 − 0,5·0,2 = 0,90. Če vemo, da je nekdo pomil, je pomila prva z verjetnostjo 0,30/0,90 = 1/3.
 - Lastni primer z namigom: tekmovalka dobi namig z verjetnostjo 0,4; z namigom reši nalogo z 0,9, brez njega s 0,6. Verjetnost rešitve po popolni verjetnosti: 0,4·0,9 + 0,6·0,6 = 0,36 + 0,36 = 0,72. Če je nalogo rešila, je imela namig z verjetnostjo 0,36/0,72 = 0,5.
 
