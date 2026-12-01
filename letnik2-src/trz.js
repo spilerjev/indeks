@@ -260,6 +260,9 @@ const p5 = require('./trz-p5');
 const AUDIO = [
   { id: 'trz-ep1', n: 1, title: 'Trženje, vrednost in strateški proces', sub: 'Zakaj je popolno električno kolo propadlo', file: 'podcast/trz/01-trzenje-in-vrednost.m4a', sec: 1097 },
   { id: 'trz-ep2', n: 2, title: 'Trženjsko okolje in raziskave', sub: 'Nevidna konkurenca in merjenje tržnega deleža', file: 'podcast/trz/02-okolje-in-raziskave.m4a', sec: 1346 },
+  { id: 'trz-ep3', n: 3, title: 'Nakupno vedenje porabnikov', sub: 'Psihologija v ozadju naših nakupovalnih odločitev', file: 'podcast/trz/03-nakupno-vedenje.m4a', sec: 1310 },
+  { id: 'trz-ep4', n: 4, title: 'Ciljno trženje: segmentiranje, ciljanje, pozicioniranje', sub: 'Kako kombuča Zelenica zasede misli kupcev', file: 'podcast/trz/04-ciljno-trzenje.m4a', sec: 1171 },
+  { id: 'trz-ep5', n: 5, title: 'Izdelek, storitve in blagovne znamke', sub: 'Anatomija ponudbe in nevidni mehanizmi nakupovanja', file: 'podcast/trz/05-izdelek-storitve-znamke.m4a', sec: 944 },
 ];
 
 module.exports = {
