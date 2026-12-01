@@ -204,6 +204,15 @@ const p3 = require('./pf1-p3');
 const v36 = require('./pf1-vaje36');
 const maja = require('./pf1-maja');
 
+// Poslušaj: podcasti (Gemini Notebook, viri docs/podcast-src/pf1, lastni primeri); k2 = ep 4–8, izpit = vse
+const AUDIO = [
+  { id: 'pf1-ep4', n: 4, title: 'Vrednotenje obveznic', sub: 'Kako obrestne mere spreminjajo cene obveznic', file: 'podcast/pf1/04-obveznice.m4a', sec: 1136 },
+  { id: 'pf1-ep5', n: 5, title: 'Vrednotenje delnic', sub: 'Kako dividende določajo vrednost delnice', file: 'podcast/pf1/05-delnice.m4a', sec: 1208 },
+  { id: 'pf1-ep6', n: 6, title: 'Tveganje, razpršitev, beta in CAPM', sub: 'Razpršitev portfelja in model CAPM', file: 'podcast/pf1/06-tveganje-capm.m4a', sec: 1488 },
+  { id: 'pf1-ep7', n: 7, title: 'Strošek kapitala in WACC', sub: 'Zakaj ugodno posojilo lahko uniči podjetje', file: 'podcast/pf1/07-strosek-kapitala.m4a', sec: 1391 },
+  { id: 'pf1-ep8', n: 8, title: 'Investicijske odločitve', sub: 'NPV in IRR pri investicijskih odločitvah', file: 'podcast/pf1/08-investicijske-odlocitve.m4a', sec: 1537 },
+];
+
 module.exports = {
   id: 'pf1',
   parts: [
@@ -237,7 +246,7 @@ module.exports = {
       flashcards: [{ id: 'pf1-c-k1', name: 'Pojmi in formule', cards: kartice.map(([front, back]) => ({ front, back })) }],
     },
     {
-      id: 'k2', name: '2. kolokvij', type: 'kolokvij',
+      id: 'k2', name: '2. kolokvij', type: 'kolokvij', audio: AUDIO.filter((e) => e.n >= 4),
       decks: [
         { id: 'pf1-obveznice', name: 'Vrednotenje obveznic', questions: p3.obveznice },
         { id: 'pf1-rac-obveznice', name: 'Računske: obveznice', calc: true, questions: p3.obvRac },
@@ -253,7 +262,7 @@ module.exports = {
       flashcards: [{ id: 'pf1-c-tvm-vfi', name: 'Časovna vrednost, obveznice, delnice', cards: p3.kartice.map(([front, back]) => ({ front, back })) },
         { id: 'pf1-c-tveganje', name: 'Tveganje, CAPM, stroški kapitala', cards: v36.kartice.map(([front, back]) => ({ front, back })) }],
     },
-    { id: 'izpit', name: 'Izpit', type: 'izpit', decks: [
+    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO, decks: [
         { id: 'pf1-iz-teorija', name: 'Teorija v slogu izpita', questions: require('./pf1-stari').teorija },
         { id: 'pf1-iz-racunske', name: 'Računske v slogu izpita', calc: true, questions: require('./pf1-stari').racunske },
         { id: 'pf1-iz-teorija2', name: 'Teorija v slogu izpita (2. sklop)', questions: require('./pf1-stari2').teorija },
