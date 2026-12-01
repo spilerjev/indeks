@@ -9,4 +9,11 @@ module.exports = [
       { id: 'pravo-k1-ep4', n: 4, title: 'Obligacijsko pravo', sub: 'Skrite pasti obligacijskega prava', file: 'podcast/pravo-k1/04-obligacijsko-pravo.m4a', sec: 1732 },
     ] },
   ] },
+  { id: 'mikro', parts: [
+    { id: 'k2', audio: [
+      { id: 'mikro-k2-ep1', n: 1, title: 'Proizvodnja: produkcijska funkcija, mejni proizvod, izokvante', sub: 'Zakaj več delavcev lahko zmanjša proizvodnjo', file: 'podcast/mikro-k2/01-proizvodnja.m4a', sec: 1565 },
+      { id: 'mikro-k2-ep2', n: 2, title: 'Stroški: kratkoročne krivulje in dolgoročni optimum', sub: 'Kdaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/02-stroski.m4a', sec: 1749 },
+      { id: 'mikro-k2-ep3', n: 3, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Zakaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1082 },
+    ] },
+  ] },
 ];
