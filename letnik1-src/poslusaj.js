@@ -34,4 +34,13 @@ module.exports = [
       { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1755 },
     ] },
   ] },
+  { id: 'mng', parts: [
+    { id: 'izpit', audio: [
+      { id: 'mng-ep1', n: 1, title: 'Uvod v management: funkcije, ravni, vloge, spretnosti, okolje in kultura', sub: 'Zakaj učinkovita podjetja vseeno propadejo', file: 'podcast/mng/01-uvod-v-management.m4a', sec: 1516 },
+      { id: 'mng-ep2', n: 2, title: 'Planiranje in strategije', sub: 'Zakaj operativno popolna podjetja vseeno propadejo', file: 'podcast/mng/02-planiranje-strategije.m4a', sec: 1311 },
+      { id: 'mng-ep3', n: 3, title: 'Organiziranje: struktura, avtoriteta, vrste struktur in sestanki', sub: 'Zakaj strategija odpove brez prave organizacije', file: 'podcast/mng/03-organiziranje-sestanki.m4a', sec: 1674 },
+      { id: 'mng-ep4', n: 4, title: 'Vodenje: moč, stili, transformacijsko in avtentično vodenje', sub: 'Zakaj ljudje prostovoljno sledijo pravim vodjem', file: 'podcast/mng/04-vodenje.m4a', sec: 1277 },
+      { id: 'mng-ep5', n: 5, title: 'Motivacija in kontroliranje', sub: 'Zakaj višja plača ne motivira zaposlenih', file: 'podcast/mng/05-motivacija-kontroliranje.m4a', sec: 1335 },
+    ] },
+  ] },
 ];
