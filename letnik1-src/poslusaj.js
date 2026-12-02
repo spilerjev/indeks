@@ -13,7 +13,13 @@ module.exports = [
     { id: 'k2', audio: [
       { id: 'mikro-k2-ep1', n: 1, title: 'Proizvodnja: produkcijska funkcija, mejni proizvod, izokvante', sub: 'Zakaj več delavcev lahko zmanjša proizvodnjo', file: 'podcast/mikro-k2/01-proizvodnja.m4a', sec: 1565 },
       { id: 'mikro-k2-ep2', n: 2, title: 'Stroški: kratkoročne krivulje in dolgoročni optimum', sub: 'Kdaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/02-stroski.m4a', sec: 1749 },
-      { id: 'mikro-k2-ep3', n: 3, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Zakaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1082 },
+      { id: 'mikro-k2-ep3', n: 3, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Cena, mejni stroški in vstop v panogo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1082 },
+    ] },
+  ] },
+  { id: 'mat', parts: [
+    { id: 'k2', audio: [
+      { id: 'mat-k2-ep1', n: 1, title: 'Matrike, determinante in sistemi linearnih enačb', sub: 'Matrični račun, determinante in sistemi enačb', file: 'podcast/mat-k2/01-matrike-sistemi.m4a', sec: 2061 },
+      { id: 'mat-k2-ep2', n: 2, title: 'Verjetnostni račun: kombinatorika, Bayes, slučajne spremenljivke', sub: 'Kombinatorika in Bayesova logika odločitev', file: 'podcast/mat-k2/02-verjetnost.m4a', sec: 1392 },
     ] },
   ] },
 ];
