@@ -13,7 +13,7 @@ Tema: Mikroekonomija, teorija proizvodnje. Lastna razlaga snovi z lastnimi prime
 - **Mejni proizvod dela MPL = ΔQ/ΔL**: koliko proizvoda prinese še en delavec (matematično odvod Q po L).
 - **Povprečni proizvod dela APL = Q/L**: koliko proizvoda v povprečju odpade na enega delavca.
 - **Zakon o padajočem donosu**: če k stalnemu kapitalu dodajamo vedno več dela, začne mejni proizvod po neki točki padati. Razlog ni, da so novi delavci slabši, ampak da se vedno več delavcev gnete ob istih strojih.
-- Povezava med MPL in APL je kot povezava med oceno zadnjega izpita in povprečjem: dokler je zadnji izpit boljši od povprečja, povprečje raste; ko je slabši, povprečje pada. Zato velja: **MP > AP → AP narašča; MP < AP → AP pada; MP = AP natanko v maksimumu AP**.
+- Povezava med MPL in APL je kot povezava med zadnjo oceno in povprečjem ocen: dokler je zadnja ocena boljša od povprečja, povprečje raste; ko je slabši, povprečje pada. Zato velja: **MP > AP → AP narašča; MP < AP → AP pada; MP = AP natanko v maksimumu AP**.
 - Maksimum povprečnega proizvoda je pri večji količini dela kot maksimum mejnega proizvoda.
 - Celotni proizvod narašča, dokler je mejni proizvod pozitiven. **Celotni proizvod je v maksimumu, ko je MP = 0.** Če je MP negativen, dodatni delavec proizvodnjo celo zmanjša.
 
