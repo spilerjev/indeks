@@ -8,7 +8,7 @@ Tema: Pravo družb in poslovno pravo. Lastna razlaga snovi z lastnimi, izmišlje
 - Vložka ni mogoče oprostiti niti pobotati s terjatvijo do družbe. Če družbenik ne vplača, sledi **kaducitetni postopek**: izključitev in izguba deleža.
 - Družbena pogodba je **notarski zapis ali obrazec**; za spremembo je potrebna **tričetrtinska večina**, vpis spremembe je **konstitutiven**.
 - D.o.o. je **hibrid**: velika pogodbena svoboda kot pri osebnih družbah, omejena odgovornost kot pri delniški.
-- Lastni primer: trije prijatelji ustanovijo Hišo kave, d.o.o., z osnovnim kapitalom 9.000 evrov. Prvi vloži 4.500 v denarju, drugi kavni aparat vreden 3.000 (stvarni vložek, v celoti takoj), tretji 1.500 v denarju. Pred vpisom mora prvi vplačati vsaj 1.125, tretji vsaj 375, skupaj z aparatom pa morajo doseči 7.500.
+- Lastni primer: trije prijatelji ustanovijo Hišo kave, d.o.o., z osnovnim kapitalom 9.000 evrov. Prvi vloži 4.500 v denarju, drugi kavni aparat vreden 3.000 (stvarni vložek, v celoti takoj), tretji 1.500 v denarju. Pred vpisom mora prvi vplačati vsaj 1.125, tretji vsaj 375; ker pa skupaj z aparatom (3.000) to da le 4.500, morata oba denarna vložnika pred vpisom vplačati več, skupaj vsaj 4.500, da vplačani kapital doseže 7.500.
 
 ## Premoženjske pravice družbenika
 
