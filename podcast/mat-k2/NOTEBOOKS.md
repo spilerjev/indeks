@@ -4,6 +4,6 @@ Navodilo: »Ne omenjajta kolokvija, izpita ali resničnih podjetij.« Viri: docs
 | Ep | Vir | Zvezek | Stanje |
 |---|---|---|---|
 | 1 | mat-k2/01-matrike-sistemi.md | https://notebooklm.google.com/notebook/96f96553-de19-4ec4-82dc-2e18789689f6 | generira (1. 12.) |
-| 2 | mat-k2/02-verjetnost.md | https://notebooklm.google.com/notebook/1bcddf9f-a412-4c3d-89ad-d35d60604f4c | generira (1. 12.) |
+| 2 | mat-k2/02-verjetnost.md | https://notebooklm.google.com/notebook/4ce09127-abe3-4eb1-b29c-33a0e0752776 | generira (2. 12.); prvi zvezek 1bcddf9f… je imel napačen Bayes (0,375), ne uporabiti |
 
 Prenos: Studio → tri pike → Download (pravi klik), nato `node podcast/pull.js mat-k2 <N> <slug>`; vpis v `letnik1-src/poslusaj.js` (mat, del k2).
