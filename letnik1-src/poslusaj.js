@@ -11,6 +11,7 @@ module.exports = [
     { id: 'k2', audio: [
       { id: 'pravo-k2-ep1', n: 1, title: 'Gospodarske družbe: splošna pravila, s.p. in osebne družbe', sub: 'Kdaj podjetnik odgovarja z osebnim premoženjem', file: 'podcast/pravo-k2/01-druzbe-splosno-sp-osebne.m4a', sec: 1593 },
       { id: 'pravo-k2-ep2', n: 2, title: 'Kapitalske družbe: d.o.o. in d.d.', sub: 'Pravila igre v d.o.o. in d.d.', file: 'podcast/pravo-k2/02-doo-dd.m4a', sec: 1246 },
+      { id: 'pravo-k2-ep3', n: 3, title: 'Prenehanje družb, izvršba in intelektualna lastnina', sub: 'Pasti zaprtja podjetja in zaščita idej', file: 'podcast/pravo-k2/03-prenehanje-izvrsba-intelektualna.m4a', sec: 1916 },
     ] },
   ] },
   { id: 'mikro', parts: [
@@ -24,6 +25,13 @@ module.exports = [
     { id: 'k2', audio: [
       { id: 'mat-k2-ep1', n: 1, title: 'Matrike, determinante in sistemi linearnih enačb', sub: 'Matrični račun, determinante in sistemi enačb', file: 'podcast/mat-k2/01-matrike-sistemi.m4a', sec: 2061 },
       { id: 'mat-k2-ep2', n: 2, title: 'Verjetnostni račun: kombinatorika, Bayes, slučajne spremenljivke', sub: 'Kombinatorika in Bayesova logika odločitev', file: 'podcast/mat-k2/02-verjetnost.m4a', sec: 1392 },
+    ] },
+  ] },
+  { id: 'uvod', parts: [
+    { id: 'k2', audio: [
+      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1022 },
+      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1744 },
+      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1755 },
     ] },
   ] },
 ];
