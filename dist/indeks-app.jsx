@@ -3,7 +3,7 @@ import {
   GraduationCap, BookOpen, ChevronLeft, ChevronRight, FileText,
   CheckCircle2, XCircle, RotateCcw, Trophy, Layers, Lock,
   BarChart3, Brain, Shuffle, Check, X, Moon, Sun, ChevronDown, Calculator, LogOut, Users, Sigma, Search,
-  Swords, UserPlus, Pencil, UserRound, Crown, Clock, Zap, Bookmark, BookmarkCheck, ChevronUp, ChevronsDownUp, ChevronsUpDown, List, ListChecks, Plus, Headphones, Play, Pause, Volume2, VolumeX, Mail, Copy
+  Swords, UserPlus, Pencil, UserRound, Crown, Clock, Zap, Bookmark, BookmarkCheck, ChevronUp, ChevronsDownUp, ChevronsUpDown, List, ListChecks, Plus, Headphones, Play, Pause, Volume2, VolumeX, Mail, Copy, Bell
 } from "lucide-react";
 import { createClient } from "@supabase/supabase-js";
 import { createPortal } from "react-dom";
@@ -484,6 +484,7 @@ function checkEmail(addr) {
 const TERMS_VERSION = "2026-11-21";
 const TERMS_CONTACT = "leon.spiler@gmail.com";
 const LEGAL = {"pogoji":{"title":"Pogoji uporabe","html":"<p>Različica z dne 21. 11. 2026, velja od 21. 11. 2026.</p>\n<h2>1. Kaj je indeks.</h2>\n<p>indeks. (indeksapp.com, v nadaljevanju »aplikacija«) je brezplačen študijski pripomoček s kvizi, zapiski, karticami, zvočnimi razlagami in igrami za študente Ekonomske fakultete Univerze v Ljubljani.</p>\n<p>Aplikacijo kot zasebnik upravlja <b>Leon Špiler</b>, Slovenija (v nadaljevanju »mi«). Kontakt: <b>{{KONTAKT}}</b>.</p>\n<p><b>indeks. je neuraden pripomoček in ni povezan z Ekonomsko fakulteto ali Univerzo v Ljubljani.</b> Fakulteta ga ni pregledala ali odobrila. Imena predmetov in programov uporabljamo samo za opis vsebine.</p>\n<h2>2. Sprejem pogojev</h2>\n<p>Ko ustvariš račun, potrdiš, da si te pogoje prebral in se z njimi strinjaš ter da si seznanjen s <a href=\"#/zasebnost\">Politiko zasebnosti</a>. Brez računa lahko vidiš samo uvodno stran in ta dva dokumenta.</p>\n<h2>3. Račun</h2>\n<ul><li>Račun lahko ustvari oseba, stara vsaj 15 let.</li><li>Podatki ob registraciji morajo biti resnični. Na osebo je dovoljen en račun.</li><li>Za geslo in dostop do računa skrbiš sam. Računa ne deli z drugimi. Če sumiš zlorabo, nam piši.</li><li>Račun lahko kadarkoli izbrišeš sam v profilu (gumb »Izbriši račun«).</li></ul>\n<h2>4. Vsebina aplikacije</h2>\n<ul><li>Vsebina (vprašanja, razlage, zapiski, kartice, grafi, zvočne razlage) je naša lastna študijska pomoč. Pripravljamo jo iz lastnih zapiskov s predavanj in vaj ter javno dostopnih virov.</li><li>Pripravljamo jo skrbno, <b>vendar brez jamstva, da je popolna, pravilna ali posodobljena</b>. Za kolokvije in izpite veljajo uradna gradiva in navodila nosilcev predmetov.</li><li>Vprašanja v aplikaciji niso uradna izpitna vprašanja fakultete in ne napovedujejo, kaj bo na izpitu.</li><li>Če najdeš napako ali meniš, da vsebina krši tvoje pravice (na primer avtorske), nam piši na {{KONTAKT}}. Prijavo pregledamo in sporno vsebino v razumnem roku popravimo ali umaknemo.</li></ul>\n<h2>5. Kaj smeš in česa ne smeš</h2>\n<p>Aplikacijo smeš uporabljati za lastno učenje.</p>\n<p><b>Ni dovoljeno:</b></p>\n<ul><li>kopirati, prodajati, objavljati ali drugače razširjati vsebine aplikacije v celoti ali v večjem delu, na primer v drugih aplikacijah, skupinah ali na spletnih straneh;</li><li>samodejno pobirati vsebine (scraping, boti) ali čezmerno obremenjevati strežnikov;</li><li>goljufati v rangiranih testih, na lestvicah in v areni (skripte, spreminjanje aplikacije, več računov, dogovarjanje izidov);</li><li>dostopati do tujih računov ali podatkov ter izkoriščati varnostne ranljivosti (ranljivost nam raje sporoči, hvala);</li><li>uporabljati aplikacijo v nasprotju z zakonom ali pravili fakultete, na primer med kolokvijem ali izpitom, kjer to ni dovoljeno.</li></ul>\n<h2>6. Uporabniško ime, profil in arena</h2>\n<p>Uporabniško ime ter rezultati na lestvicah in v areni so <b>vidni vsem prijavljenim uporabnikom</b>. Letnik, smer, opis in statistika so vidni tvojim prijateljem. Podrobnosti so v Politiki zasebnosti.</p>\n<p>Za vse, kar objaviš v profilu, odgovarjaš sam. <b>Ni dovoljeno:</b></p>\n<ul><li>žaljivo, nespodobno, sovražno ali diskriminatorno ime ali opis;</li><li>predstavljanje za drugo osebo;</li><li>oglaševanje in neželena sporočila.</li></ul>\n<p>Neprimerno vsebino lahko prijaviš na {{KONTAKT}}.</p>\n<h2>7. Lestvice, točke in nivoji</h2>\n<p>Točke, XP in nivoji so del igre. <b>Nimajo denarne vrednosti</b> in jih ni mogoče zamenjati, prodati ali prenesti. Pravila točkovanja lahko spremenimo. Rezultate, ki so nastali z goljufijo ali zaradi napake sistema, lahko popravimo ali izbrišemo.</p>\n<h2>8. Ukrepi ob kršitvah</h2>\n<p>Ob kršitvi teh pogojev lahko vsebino umaknemo, spremenimo uporabniško ime, izbrišemo rezultate ter račun začasno ali trajno onemogočimo. Praviloma te prej opozorimo, razen pri hujših kršitvah.</p>\n<h2>9. Pravice na aplikaciji</h2>\n<p>Aplikacija, njena koda, oblika, ime »indeks.« in vsebina so naša last ali jih uporabljamo z dovoljenjem. Z uporabo dobiš osebno, neprenosljivo in brezplačno pravico do uporabe za učenje. Druge pravice ti ne pripadajo.</p>\n<h2>10. Razpoložljivost in spremembe storitve</h2>\n<p>Aplikacija je brezplačna in na voljo takšna, kot je. Ne jamčimo, da bo vedno dosegljiva in brez napak ali da se napredek ne bo nikoli izgubil. Funkcije lahko spremenimo, dodamo ali ukinemo. Če bi storitev ukinili, te o tem obvestimo vnaprej, kadar je to mogoče.</p>\n<p>Če bodo kdaj del aplikacije plačljive funkcije, bodo zanje veljali ločeni pogoji (cena, plačilo, odstop od pogodbe). O njih te obvestimo, preden kar koli plačaš.</p>\n<h2>11. Odgovornost</h2>\n<p>V obsegu, ki ga dovoljuje zakon, ne odgovarjamo za škodo zaradi uporabe ali nezmožnosti uporabe aplikacije, zaradi napak v vsebini (tudi za slabši rezultat na kolokviju ali izpitu) ali zaradi izgube podatkov. To ne velja za škodo, povzročeno namenoma ali iz hude malomarnosti, in ne posega v pravice potrošnikov po zakonu.</p>\n<h2>12. Spremembe pogojev</h2>\n<p>Pogoje lahko posodobimo. Ob bistveni spremembi te ob naslednji prijavi prosimo za ponovno potrditev. Dokler je ne potrdiš, aplikacije ne moreš uporabljati, račun pa lahko kadarkoli izbrišeš.</p>\n<h2>13. Pravo in spori</h2>\n<p>Za te pogoje velja pravo Republike Slovenije. Spore poskušamo rešiti sporazumno, zato nam najprej piši. Sicer je pristojno stvarno pristojno sodišče v Ljubljani, razen če zakon potrošniku zagotavlja sodišče po njegovem prebivališču.</p>\n<h2>Kontakt</h2>\n<p>{{KONTAKT}}</p>"},"zasebnost":{"title":"Politika zasebnosti","html":"<p>Različica z dne 23. 11. 2026.</p>\n<h2>1. Upravljavec</h2>\n<p>Upravljavec osebnih podatkov je <b>Leon Špiler</b>, zasebnik, Slovenija. E-pošta: <b>{{KONTAKT}}</b>.</p>\n<p>Pooblaščene osebe za varstvo podatkov nimamo, ker je zakon ne zahteva. Za vsa vprašanja nam piši na zgornji naslov.</p>\n<p>indeks. ni povezan z Ekonomsko fakulteto ali Univerzo v Ljubljani. Fakulteta tvojih podatkov iz aplikacije ne dobi.</p>\n<h2>2. Katere podatke obdelujemo, zakaj in na kateri podlagi</h2>\n<div class=\"ix-legal-tbl\"><table><thead><tr><th>Podatki</th><th>Namen</th><th>Pravna podlaga (GDPR, 6. člen)</th></tr></thead><tbody><tr><td data-h=\"Podatki\">E-naslov, uporabniško ime in geslo (hranimo samo zgoščeno vrednost gesla, gesla ne vidimo)</td><td data-h=\"Namen\">račun in prijava</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">izvajanje pogodbe (točka b)</td></tr><tr><td data-h=\"Podatki\">Profil: letnik, smer, kratek opis</td><td data-h=\"Namen\">prilagojena domača stran, profil v areni</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">izvajanje pogodbe (b)</td></tr><tr><td data-h=\"Podatki\">Učni podatki: rezultati kvizov in kartic, rangirani testi, matchi v areni, XP in nivo, seznam prijateljev in prošenj</td><td data-h=\"Namen\">statistika, priporočila, sinhronizacija med napravami, lestvice in arena</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">izvajanje pogodbe (b)</td></tr><tr><td data-h=\"Podatki\">Podatki na računu: zaznamek branja zapiskov, položaj poslušanja zvočnih razlag, osebni seznam opravil</td><td data-h=\"Namen\">nadaljevanje tam, kjer si ostal, na vseh napravah</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">izvajanje pogodbe (b)</td></tr><tr><td data-h=\"Podatki\">Prisotnost: čas zadnje aktivnosti v aplikaciji (prijatelji vidijo le, ali si trenutno na spletu, ne časa) in naključna oznaka naprave, na kateri si prijavljen</td><td data-h=\"Namen\">prikaz prijateljev na spletu, da se lahko izzovete na match; ena hkratna prijava na račun</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">zakoniti interes (f); prikaz »na spletu« lahko kadar koli izklopiš v profilu</td></tr><tr><td data-h=\"Podatki\">Zapis o sprejemu pogojev (različica in čas)</td><td data-h=\"Namen\">dokaz, da si pogoje sprejel</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">zakoniti interes (f)</td></tr><tr><td data-h=\"Podatki\">Soglasje za obvestila</td><td data-h=\"Namen\">pošiljanje novosti in ponudb indeks. na tvoj e-naslov</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">privolitev (a), samo če jo ob registraciji označiš</td></tr><tr><td data-h=\"Podatki\">Tehnični podatki: IP-naslov, vrsta brskalnika, čas dostopa (dnevniki strežnikov)</td><td data-h=\"Namen\">varnost, preprečevanje zlorab, odpravljanje napak</td><td data-h=\"Pravna podlaga (GDPR, 6. člen)\">zakoniti interes (f)</td></tr></tbody></table></div>\n<p>Občutljivih podatkov (zdravje, prepričanja ipd.) ne zbiramo. Ne izvajamo avtomatiziranega odločanja ali profiliranja s pravnimi učinki. Priporočila v aplikaciji (na primer »najšibkejši sklop«) so samo učni namigi.</p>\n<p>Podatki o računu so potrebni za sklenitev in izvajanje pogodbe (pogojev uporabe). Brez njih računa ne moreš ustvariti.</p>\n<h2>3. Kaj vidijo drugi uporabniki</h2>\n<p><b>Vsem prijavljenim</b> uporabnikom so vidni:</p>\n<ul><li><b>uporabniško ime</b> (na lestvicah, v areni, v zgodovini matchev in prenosu matchev v živo);</li><li><b>rezultati rangiranih testov</b> na lestvicah (rang, povprečje, čas), ko v delu rešiš vsaj 5 testov;</li><li><b>matchi v areni</b> in njihovi podatki: kdo je igral, del snovi, točke, število pravilnih odgovorov in zmagovalec.</li></ul>\n<p><b>Samo tvojim prijateljem</b> so vidni še letnik, smer, opis in statistika (zmage in porazi po načinih, število rešenih kvizov, povprečna uspešnost).</p>\n<p><b>E-naslova ne prikazujemo drugim uporabnikom.</b> Iz statistike vseh uporabnikov prikazujemo le skupna, anonimna povprečja, na primer povprečno uspešnost pri sklopu, ko so ga rešili vsaj 3 uporabniki.</p>\n<h2>4. Brskalnik (localStorage)</h2>\n<p>Aplikacija v tvojem brskalniku shrani prijavno sejo, napredek, nedokončane kvize in nastavitve (tema, izbrani letnik, odprti razdelki, zvoki). To je nujno za delovanje, zato zanj ne potrebujemo soglasja. <b>Ne uporabljamo piškotkov za oglaševanje ali sledenje in ne uporabljamo analitike.</b></p>\n<h2>5. Komu podatke posredujemo</h2>\n<p>Podatkov ne prodajamo in jih ne posredujemo tretjim osebam za njihove namene. Uporabljamo te obdelovalce, ki podatke obdelujejo samo po naših navodilih:</p>\n<div class=\"ix-legal-tbl\"><table><thead><tr><th>Obdelovalec</th><th>Kaj dela</th><th>Kje</th></tr></thead><tbody><tr><td data-h=\"Obdelovalec\">Supabase Inc.</td><td data-h=\"Kaj dela\">baza, prijava, potrditvena e-sporočila</td><td data-h=\"Kje\">strežniki v EU (Irska); podjetje iz ZDA (standardne pogodbene klavzule)</td></tr><tr><td data-h=\"Obdelovalec\">GitHub Inc. (GitHub Pages)</td><td data-h=\"Kaj dela\">gostovanje spletne strani (dnevniki dostopa z IP-naslovom)</td><td data-h=\"Kje\">ZDA (okvir EU–ZDA za zasebnost podatkov)</td></tr><tr><td data-h=\"Obdelovalec\">Google (Google Fonts)</td><td data-h=\"Kaj dela\">nalaganje pisav (vidi IP-naslov)</td><td data-h=\"Kje\">ZDA (okvir EU–ZDA za zasebnost podatkov)</td></tr></tbody></table></div>\n<p>Podatke lahko razkrijemo državnim organom, kadar to zahteva zakon.</p>\n<h2>6. Koliko časa hranimo podatke</h2>\n<ul><li>Podatke računa, profila in učne podatke hranimo, <b>dokler imaš račun</b>.</li><li>Ko račun izbrišeš, se takoj izbrišejo račun, profil (z morebitno starejšo sliko profila), statistika, rangirani rezultati, prijateljstva in matchi, ki si jih ustvaril. V matchih drugih igralcev ostane le anonimen zapis poteza brez imena.</li><li>Soglasje za obvestila velja do preklica.</li><li>Tehnične dnevnike hranijo obdelovalci po svojih pravilih, praviloma nekaj tednov.</li></ul>\n<h2>7. Tvoje pravice</h2>\n<p>Pravico imaš do:</p>\n<ul><li><b>dostopa</b> do svojih podatkov in kopije;</li><li><b>popravka</b> netočnih podatkov (večino lahko popraviš sam v profilu);</li><li><b>izbrisa</b> računa in podatkov (gumb »Izbriši račun« v profilu);</li><li><b>omejitve obdelave</b> in <b>ugovora</b> obdelavi na podlagi zakonitega interesa;</li><li><b>prenosljivosti</b> podatkov v strojno berljivi obliki;</li><li><b>preklica soglasja</b> za obvestila kadarkoli, s sporočilom na {{KONTAKT}}. Preklic ne vpliva na zakonitost prej poslanih obvestil.</li></ul>\n<p>Zahtevo pošlji na {{KONTAKT}}. Odgovorimo najpozneje v enem mesecu. Zaradi varnosti lahko preverimo, da zahteva prihaja z e-naslova računa.</p>\n<p>Če meniš, da podatke obdelujemo nezakonito, se lahko pritožiš pri <b>Informacijskem pooblaščencu RS</b> (Dunajska cesta 22, 1000 Ljubljana, gp.ip@ip-rs.si, www.ip-rs.si).</p>\n<h2>8. Starost</h2>\n<p>Račun lahko ustvari oseba, stara vsaj 15 let. Če ugotovimo, da je račun ustvaril mlajši brez soglasja staršev, ga izbrišemo.</p>\n<h2>9. Varnost</h2>\n<p>Do celotne baze dostopa samo upravljavec. Pravila na bazi uporabniku dovolijo spreminjati samo lastne podatke, brati pa lastne podatke in tisto, kar je po razdelku 3 vidno drugim. Povezava je šifrirana (HTTPS), gesla so shranjena zgoščeno. Če pride do kršitve varnosti, ki ogroža tvoje podatke, te obvestimo v skladu z zakonom.</p>\n<h2>10. Spremembe</h2>\n<p>Ob bistveni spremembi te politike te ob naslednji prijavi prosimo za ponovno potrditev. Prejšnje različice so na voljo na zahtevo.</p>"}};
+const NEWS = [{"id":"2026-12-03-poslusaj-2-letnik","date":"2026-12-03","title":"Podcasti za 2. letnik so v Poslušaj","text":"Pogovorne razlage snovi, narejene iz zapiskov, so na voljo pri šestih predmetih: Statistična analiza (9 epizod), Poslovne finance 1 (8), Ekonomika EU in Slovenija (9), Temelji trženja (5), Management proizvodnih in storitvenih procesov (4, 1. kolokvij) in Mikroekonomija 2 (4, 2. kolokvij). App si zapomni, kje si ostal.","year":2,"links":[{"label":"Statistična analiza","to":"#/y2s1/stana/izpit","open":"audio"},{"label":"Poslovne finance 1","to":"#/y2s1/pf1/izpit","open":"audio"},{"label":"Ekonomika EU","to":"#/y2s1/eeu/izpit","open":"audio"},{"label":"Temelji trženja","to":"#/y2s1/trz/izpit","open":"audio"},{"label":"MPSP","to":"#/y2s1/mpsp/k1","open":"audio"},{"label":"Mikroekonomija 2","to":"#/y2s1/mikro2/k2","open":"audio"}]},{"id":"2026-12-02-poslusaj-1-letnik","date":"2026-12-02","title":"Podcasti za 2. kolokvije v 1. letniku","text":"Novo v Poslušaj: Pravo družb in poslovno pravo (3 epizode za 2. kolokvij), Mikroekonomija 1 (3), Uvod v poslovanje (3), Matematika (2) in Temelji managementa (5 epizod za izpit). Poslušaš lahko tudi ob ugasnjenem zaslonu.","year":1,"links":[{"label":"Pravo","to":"#/s1/pravo/k2","open":"audio"},{"label":"Mikroekonomija 1","to":"#/s1/mikro/k2","open":"audio"},{"label":"Uvod v poslovanje","to":"#/s1/uvod/k2","open":"audio"},{"label":"Matematika","to":"#/s1/mat/k2","open":"audio"},{"label":"Temelji managementa","to":"#/s1/mng/izpit","open":"audio"}]}];   // novice »Kaj je novega« iz novice.json (urejene od najnovejše; glej NewsView)
 const termsDate = (v) => v.split("-").reverse().map((x) => String(+x)).join(". ");
 const legalHtml = (page) => LEGAL[page].html.split("{{KONTAKT}}").join(`<a href="mailto:${TERMS_CONTACT}">${TERMS_CONTACT}</a>`);
 const linkBtn = { background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--terra)", fontWeight: 700, textDecoration: "underline", font: "inherit" };
@@ -1101,7 +1102,8 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 .ix-root .ix-phint{display:none;font-size:11px;color:var(--ink2);white-space:nowrap;}
 @media (min-width:900px) and (hover:hover){.ix-root .ix-phint{display:inline;}}
 /* Glava na telefonu: brez napisa "indeks.", krajši vzdevek, manjše ikone, da so vsi gumbi vidni */
-@media (max-width:560px){.ix-root .ix-header{gap:7px;}.ix-root .ix-brandtext{display:none;}.ix-root .ix-userpill{max-width:118px!important;padding:6px 9px!important;}.ix-root .ix-hbtn{width:34px!important;height:34px!important;flex-shrink:0;}}
+@media (max-width:560px){.ix-root .ix-header{gap:7px!important;}.ix-root .ix-header>*{flex-shrink:0;}.ix-root .ix-header>.ix-userpill{flex-shrink:1;min-width:0;}.ix-root .ix-brandtext{display:none;}.ix-root .ix-userpill{max-width:118px!important;padding:6px 9px!important;}.ix-root .ix-hbtn{width:34px!important;height:34px!important;flex-shrink:0;}}
+@media (max-width:400px){.ix-root .ix-hbtn{width:32px!important;height:32px!important;}}
 @media (max-width:360px){.ix-root .ix-userpill{max-width:92px!important;}}
 .ix-root .ix-actl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;min-width:0;}
 .ix-root .ix-actl-bar{flex:1 1 220px;display:flex;align-items:center;gap:8px;min-width:0;}
@@ -1778,6 +1780,7 @@ function routeToHash(r, fallbackYear) {
   if (r.view === "home") return "#/letnik-" + yr;
   if (r.view === "allstats") return "#/letnik-" + yr + "/statistika";
   if (r.view === "profile") return "#/profil";
+  if (r.view === "news") return "#/novice";
   if (r.view === "newpass") return "#/novo-geslo";
   if (r.view === "legal") return "#/" + r.page;
   if (r.view === "duel") return "#/izziv/" + r.id;
@@ -1798,6 +1801,7 @@ function hashToRoute(hash) {
   const ym = /^letnik-(\d+)$/.exec(seg[0]);
   if (ym) { const y = +ym[1]; if (!YEARS.includes(y)) return home; return seg[1] === "statistika" ? { view: "allstats", year: y } : { view: "home", year: y }; }
   if (seg[0] === "profil") return { view: "profile" };
+  if (seg[0] === "novice") return { view: "news" };
   if (seg[0] === "novo-geslo") return { view: "newpass" };
   // povezava iz e-pošte, ki ni veljavna ali je potekla (#error=access_denied&error_code=otp_expired...)
   if (/^error(_code)?=/.test(seg[0])) return { view: "newpass", linkErr: true };
@@ -1901,6 +1905,7 @@ export default function App() {
   const comm = useCommunity(userId || null);
   useStudyTime(routeRef, userId || null);   // aktivni čas učenja po predmetu (lokalno)
   const { soc, socErr, reload: reloadSocial } = useSocial(userId || null);
+  const news = useNews(userId || null, year);
   // ko nasprotnik sprejme moj izziv (pending -> accepted v tej seji), skoči v match
   const seenCh = useRef(null);
   useEffect(() => {
@@ -1938,7 +1943,8 @@ export default function App() {
       <style>{CSS}</style>
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "28px 18px 60px" }}>
         <Header onHome={() => setRoute({ view: "welcome" })} home={route.view === "home" || route.view === "welcome"} dark={dark} onToggleTheme={toggleTheme} gloss={gloss} onToggleGloss={toggleGloss} formulas={formulas} onToggleFormulas={toggleFormulas}
-          user={session && session.user} onSignOut={signOut} onProfile={() => setRoute({ view: "profile" })} badge={socialBadge(soc)} profileName={soc && soc.profile && soc.profile.username} charId={soc && soc.profile && unlocked(soc.record && soc.record.level, charById(soc.profile.character)) ? soc.profile.character : null} photo={soc && soc.profile && soc.profile.photo} />
+          user={session && session.user} onSignOut={signOut} onProfile={() => setRoute({ view: "profile" })} badge={socialBadge(soc)} profileName={soc && soc.profile && soc.profile.username} charId={soc && soc.profile && unlocked(soc.record && soc.record.level, charById(soc.profile.character)) ? soc.profile.character : null} photo={soc && soc.profile && soc.profile.photo}
+          newsCount={news.unread.length} onNews={() => setRoute({ view: "news" })} newsOn={route.view === "news"} />
         {newer && (
           <div className="ix-card" style={{ padding: "11px 14px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", borderLeft: "3px solid var(--teal)" }}>
             <div style={{ flex: 1, fontSize: 14 }}><b>Na voljo je nova različica indeks.</b> <span style={{ color: "var(--ink2)" }}>Osveži, da dobiš najnovejše kvize in popravke.</span></div>
@@ -1950,6 +1956,8 @@ export default function App() {
           <div style={{ textAlign: "center", color: "var(--ink2)", padding: "18vh 0", fontSize: 15 }}>Nalagam…</div>
         ) : route.view === "legal" ? (
           <LegalView page={route.page} go={setRoute} user={session && session.user} />
+        ) : route.view === "news" ? (
+          <NewsView go={setRoute} news={news} />
         ) : route.view === "welcome" ? (
           <Welcome user={session && session.user} go={setRoute} />
         ) : route.view === "newpass" ? (
@@ -1964,7 +1972,7 @@ export default function App() {
           <TermsGate user={session.user} onAccepted={() => setTermsOk(true)} onSignOut={signOut} />
         ) : (
           <>
-            {route.view === "home" && <Home go={setRoute} stats={stats} year={year} setYear={setYear} comm={comm} userId={userId || null} />}
+            {route.view === "home" && <Home go={setRoute} stats={stats} year={year} setYear={setYear} comm={comm} userId={userId || null} news={news} />}
             {route.view === "allstats" && <OverallStatsView stats={stats} go={setRoute} year={year} comm={comm} userId={userId || null} />}
             {route.view === "subject" && <SubjectView route={route} stats={stats} go={setRoute} comm={comm} userId={userId || null} />}
             {route.view === "part" && <PartView route={route} stats={stats} go={setRoute} soc={soc} user={session && session.user} />}
@@ -2175,7 +2183,7 @@ function Footer() {
   );
 }
 
-function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formulas, onToggleFormulas, user, onSignOut, onProfile, badge, profileName, charId, photo }) {
+function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formulas, onToggleFormulas, user, onSignOut, onProfile, badge, profileName, charId, photo, newsCount, onNews, newsOn }) {
   return (
     <header className="ix-header" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: home ? 26 : 18 }}>
       <button onClick={onHome} className="ix-serif"
@@ -2194,6 +2202,11 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
             {badge > 0 && <span className="ix-badge">{badge}</span>}
           </button>
         : <span className="ix-chip" style={{ marginLeft: "auto" }}>EF · UPEŠ</span>}
+      <button onClick={onNews} className="ix-hbtn" aria-label={newsCount > 0 ? "Kaj je novega, neprebranih: " + newsCount : "Kaj je novega"} title="Kaj je novega"
+        style={{ position: "relative", background: newsOn ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: newsOn ? "var(--paper)" : "var(--ink)" }}>
+        <Bell size={17} />
+        {newsCount > 0 && <span className="ix-badge">{newsCount > 9 ? "9+" : newsCount}</span>}
+      </button>
       {user && (
         <button onClick={onToggleGloss} className="ix-hbtn" aria-label="Slovarček" aria-pressed={gloss} title={gloss ? "Slovarček je vklopljen (klik za izklop)" : "Slovarček je izklopljen (klik za vklop)"}
           style={{ background: gloss ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: gloss ? "var(--paper)" : "var(--ink2)" }}>
@@ -2220,6 +2233,105 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
   );
 }
 
+/* ---- NOVICE »Kaj je novega«: obvestila o novi vsebini (podcasti, novi kvizi ...) iz novice.json; objava: README.md, razdelek Novice.
+   Prebrano po uporabniku: lokalno (NEWS_KEY, tudi za goste) in na računu (user_metadata.news_read, samo id-ji novic, ki še obstajajo).
+   Ob prijavi se oboje združi (unija, nikoli ne zmanjšamo). Odprtje strani novic označi vse kot prebrane.
+   Značka šteje neprebrane novice zadnjih NEWS_FRESH_DAYS dni za izbrani letnik (novica brez year velja za vse), zato nov račun ne dobi kupa starih. ---- */
+const NEWS_KEY = "indeks.news.v1";
+const NEWS_FRESH_DAYS = 30;
+const NEWS_IDS = new Set(NEWS.map((n) => n.id));
+const newsReadLocal = () => new Set(((store.get(NEWS_KEY, {}) || {}).read || []).filter((id) => NEWS_IDS.has(id)));
+const newsTime = (n) => new Date(n.date + "T12:00:00").getTime();
+const newsRelevant = (n, year) => (!n.year || n.year === year) && Date.now() - newsTime(n) < NEWS_FRESH_DAYS * 864e5;
+const fmtNewsDate = (d) => { const x = new Date(d + "T12:00:00"); return x.getDate() + ". " + (x.getMonth() + 1) + ". " + x.getFullYear(); };
+function pushNewsRead(ids) { supabase.auth.updateUser({ data: { news_read: [...ids] } }).then(({ error }) => { if (error) console.warn("indeks novice: " + error.message); }); }
+function useNews(userId, year) {
+  const [read, setRead] = useState(newsReadLocal);
+  useEffect(() => {
+    if (!userId) return;
+    let off = false;
+    supabase.auth.getUser().then(({ data }) => {
+      if (off || !data || !data.user) return;
+      const cloud = ((data.user.user_metadata || {}).news_read || []).filter((id) => NEWS_IDS.has(id));
+      const local = newsReadLocal();
+      const all = new Set([...local, ...cloud]);
+      store.set(NEWS_KEY, { read: [...all] }); setRead(all);
+      if ([...local].some((id) => cloud.indexOf(id) < 0)) pushNewsRead(all);
+    }).catch(() => {});
+    return () => { off = true; };
+  }, [userId]);
+  const markAll = useCallback(() => {
+    if (NEWS.every((n) => newsReadLocal().has(n.id))) return;
+    const all = new Set(NEWS.map((n) => n.id));
+    store.set(NEWS_KEY, { read: [...all] }); setRead(all);
+    if (userId) pushNewsRead(all);
+  }, [userId]);
+  const unread = NEWS.filter((n) => !read.has(n.id) && newsRelevant(n, year));
+  return { read, unread, markAll };
+}
+function openNewsLink(l, go) {
+  if (l.open) { const all = store.get(FOLD_KEY, {}); all[l.open] = true; store.set(FOLD_KEY, all); FOLD_FOCUS = l.open; }
+  go(hashToRoute(l.to));
+}
+function NewsView({ go, news }) {
+  const [fresh] = useState(() => new Set(NEWS.filter((n) => !news.read.has(n.id)).map((n) => n.id)));   // »novo« ostane vidno, dokler si na strani
+  useEffect(() => { news.markAll(); }, [news.markAll]); // eslint-disable-line
+  useEffect(() => { document.title = "Kaj je novega · indeks."; return () => { document.title = "indeks."; }; }, []);
+  return (
+    <div className="ix-fade">
+      <div style={{ marginBottom: 20 }}>
+        <span className="ix-chip">Novice</span>
+        <h1 className="ix-serif" style={{ fontSize: 30, fontWeight: 900, margin: "3px 0 0", letterSpacing: "-.02em" }}>Kaj je novega</h1>
+        <p style={{ color: "var(--ink2)", margin: "8px 0 0", fontSize: 14.5 }}>Nova vsebina v indeks.: podcasti, kvizi in zapiski.</p>
+      </div>
+      {NEWS.length === 0 ? <Empty text="Ni novic" /> : (
+        <div style={{ display: "grid", gap: 12 }}>
+          {NEWS.map((n) => {
+            const isNew = fresh.has(n.id);
+            return (
+              <article key={n.id} className="ix-card" style={{ padding: "15px 17px", borderLeft: "3px solid " + (isNew ? "var(--terra)" : "var(--line)") }}>
+                <div className="ix-chip" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span>{fmtNewsDate(n.date)}</span>
+                  {n.year && <span>· {n.year}. letnik</span>}
+                  {isNew && <span style={{ background: "var(--terra)", color: "#fff", borderRadius: 999, padding: "1px 8px", fontWeight: 700 }}>Novo</span>}
+                </div>
+                <h2 className="ix-serif" style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.2, margin: "6px 0 6px" }}>{n.title}</h2>
+                <div style={{ fontSize: 14.5, lineHeight: 1.55, color: "var(--ink)" }}>{n.text}</div>
+                {n.links.length > 0 && (
+                  <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginTop: 11 }}>
+                    {n.links.map((l) => (
+                      <button key={l.to + (l.open || "")} className="ix-pill" onClick={() => openNewsLink(l, go)} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        {l.open === "audio" && <Headphones size={13} />}{l.label}<ChevronRight size={13} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+/* Kartica na domači strani, ko so za ta letnik neprebrane novice (poleg značke na zvončku v glavi). */
+function NewsBanner({ news, go }) {
+  const top = news && news.unread[0];
+  if (!top) return null;
+  const more = news.unread.length - 1;
+  return (
+    <button className="ix-card ix-fade" onClick={() => go({ view: "news" })}
+      style={{ width: "100%", textAlign: "left", padding: "13px 16px", marginBottom: 18, cursor: "pointer", display: "flex", alignItems: "center", gap: 13, borderLeft: "3px solid var(--terra)" }}>
+      <span style={{ width: 34, height: 34, borderRadius: 10, background: "var(--terra)", display: "grid", placeItems: "center", flexShrink: 0 }}><Bell size={16} color="#fff" /></span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span className="ix-chip" style={{ color: "var(--terra)", display: "block" }}>Kaj je novega · {fmtNewsDate(top.date)}{more > 0 ? " · še " + slPl(more, ["novica", "novici", "novice", "novic"]) : ""}</span>
+        <span style={{ display: "block", fontWeight: 600, fontSize: 15, marginTop: 2 }}>{top.title}</span>
+      </span>
+      <ChevronRight size={18} color="var(--ink2)" />
+    </button>
+  );
+}
+
 function YearSwitch({ year, setYear }) {
   return (
     <div className="ix-seg" role="group" aria-label="Letnik">
@@ -2230,7 +2342,7 @@ function YearSwitch({ year, setYear }) {
   );
 }
 
-function Home({ go, stats, year, setYear, comm, userId }) {
+function Home({ go, stats, year, setYear, comm, userId, news }) {
   const agg = aggregate(stats, year);
   const sems = yearSems(year);
   return (
@@ -2255,6 +2367,7 @@ function Home({ go, stats, year, setYear, comm, userId }) {
         </section>
       )}
 
+      <NewsBanner news={news} year={year} go={go} />
       <NextUp sems={sems} stats={stats} comm={comm} go={go} userId={userId} />
       <OverallBanner agg={agg} comm={comm} year={year} onOpen={() => go({ view: "allstats" })} />
 
@@ -2566,11 +2679,19 @@ function MiniPlayer({ go, block, view }) {
 
 /* Zložljiv razdelek na strani kolokvija (Poslušaj, Kvizi, Računske, Flashcardi); stanje se zapomni po vrsti razdelka. */
 const FOLD_KEY = "indeks.fold.v1";
+let FOLD_FOCUS = null;   // razdelek, na katerega skoči povezava iz novice (npr. Poslušaj); prebere ga Fold ob odprtju strani
 function Fold({ id, icon, title, color, meta, last, children }) {
   const [open, setOpen] = useState(() => !!store.get(FOLD_KEY, {})[id]);
+  const boxRef = useRef(null);
+  useEffect(() => {
+    if (FOLD_FOCUS !== id) return;
+    FOLD_FOCUS = null;
+    const t = setTimeout(() => { if (boxRef.current) boxRef.current.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line
   const toggle = () => setOpen((o) => { const n = !o; const all = store.get(FOLD_KEY, {}); all[id] = n; store.set(FOLD_KEY, all); return n; });
   return (
-    <div style={{ marginBottom: last ? 8 : 12 }}>
+    <div ref={boxRef} style={{ marginBottom: last ? 8 : 12, scrollMarginTop: 16 }}>
       <button className="ix-foldhead" onClick={toggle} aria-expanded={open}>
         <span className="ix-sec" style={{ color, marginBottom: 0 }}>{icon} {title}</span>
         {meta && <span className="ix-chip ix-foldmeta">{meta}</span>}

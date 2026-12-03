@@ -3,7 +3,7 @@ import {
   GraduationCap, BookOpen, ChevronLeft, ChevronRight, FileText,
   CheckCircle2, XCircle, RotateCcw, Trophy, Layers, Lock,
   BarChart3, Brain, Shuffle, Check, X, Moon, Sun, ChevronDown, Calculator, LogOut, Users, Sigma, Search,
-  Swords, UserPlus, Pencil, UserRound, Crown, Clock, Zap, Bookmark, BookmarkCheck, ChevronUp, ChevronsDownUp, ChevronsUpDown, List, ListChecks, Plus, Headphones, Play, Pause, Volume2, VolumeX, Mail, Copy
+  Swords, UserPlus, Pencil, UserRound, Crown, Clock, Zap, Bookmark, BookmarkCheck, ChevronUp, ChevronsDownUp, ChevronsUpDown, List, ListChecks, Plus, Headphones, Play, Pause, Volume2, VolumeX, Mail, Copy, Bell
 } from "lucide-react";
 import { createClient } from "@supabase/supabase-js";
 import { createPortal } from "react-dom";
@@ -484,6 +484,7 @@ function checkEmail(addr) {
 const TERMS_VERSION = "2026-11-21";
 const TERMS_CONTACT = "leon.spiler@gmail.com";
 const LEGAL = __LEGAL_JSON__;
+const NEWS = __NEWS_JSON__;   // novice »Kaj je novega« iz novice.json (urejene od najnovejše; glej NewsView)
 const termsDate = (v) => v.split("-").reverse().map((x) => String(+x)).join(". ");
 const legalHtml = (page) => LEGAL[page].html.split("{{KONTAKT}}").join(`<a href="mailto:${TERMS_CONTACT}">${TERMS_CONTACT}</a>`);
 const linkBtn = { background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--terra)", fontWeight: 700, textDecoration: "underline", font: "inherit" };
@@ -1101,7 +1102,8 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 .ix-root .ix-phint{display:none;font-size:11px;color:var(--ink2);white-space:nowrap;}
 @media (min-width:900px) and (hover:hover){.ix-root .ix-phint{display:inline;}}
 /* Glava na telefonu: brez napisa "indeks.", krajši vzdevek, manjše ikone, da so vsi gumbi vidni */
-@media (max-width:560px){.ix-root .ix-header{gap:7px;}.ix-root .ix-brandtext{display:none;}.ix-root .ix-userpill{max-width:118px!important;padding:6px 9px!important;}.ix-root .ix-hbtn{width:34px!important;height:34px!important;flex-shrink:0;}}
+@media (max-width:560px){.ix-root .ix-header{gap:7px!important;}.ix-root .ix-header>*{flex-shrink:0;}.ix-root .ix-header>.ix-userpill{flex-shrink:1;min-width:0;}.ix-root .ix-brandtext{display:none;}.ix-root .ix-userpill{max-width:118px!important;padding:6px 9px!important;}.ix-root .ix-hbtn{width:34px!important;height:34px!important;flex-shrink:0;}}
+@media (max-width:400px){.ix-root .ix-hbtn{width:32px!important;height:32px!important;}}
 @media (max-width:360px){.ix-root .ix-userpill{max-width:92px!important;}}
 .ix-root .ix-actl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;min-width:0;}
 .ix-root .ix-actl-bar{flex:1 1 220px;display:flex;align-items:center;gap:8px;min-width:0;}
@@ -1778,6 +1780,7 @@ function routeToHash(r, fallbackYear) {
   if (r.view === "home") return "#/letnik-" + yr;
   if (r.view === "allstats") return "#/letnik-" + yr + "/statistika";
   if (r.view === "profile") return "#/profil";
+  if (r.view === "news") return "#/novice";
   if (r.view === "newpass") return "#/novo-geslo";
   if (r.view === "legal") return "#/" + r.page;
   if (r.view === "duel") return "#/izziv/" + r.id;
@@ -1798,6 +1801,7 @@ function hashToRoute(hash) {
   const ym = /^letnik-(\d+)$/.exec(seg[0]);
   if (ym) { const y = +ym[1]; if (!YEARS.includes(y)) return home; return seg[1] === "statistika" ? { view: "allstats", year: y } : { view: "home", year: y }; }
   if (seg[0] === "profil") return { view: "profile" };
+  if (seg[0] === "novice") return { view: "news" };
   if (seg[0] === "novo-geslo") return { view: "newpass" };
   // povezava iz e-pošte, ki ni veljavna ali je potekla (#error=access_denied&error_code=otp_expired...)
   if (/^error(_code)?=/.test(seg[0])) return { view: "newpass", linkErr: true };
@@ -1901,6 +1905,7 @@ export default function App() {
   const comm = useCommunity(userId || null);
   useStudyTime(routeRef, userId || null);   // aktivni čas učenja po predmetu (lokalno)
   const { soc, socErr, reload: reloadSocial } = useSocial(userId || null);
+  const news = useNews(userId || null, year);
   // ko nasprotnik sprejme moj izziv (pending -> accepted v tej seji), skoči v match
   const seenCh = useRef(null);
   useEffect(() => {
@@ -1938,7 +1943,8 @@ export default function App() {
       <style>{CSS}</style>
       <div style={{ maxWidth: 920, margin: "0 auto", padding: "28px 18px 60px" }}>
         <Header onHome={() => setRoute({ view: "welcome" })} home={route.view === "home" || route.view === "welcome"} dark={dark} onToggleTheme={toggleTheme} gloss={gloss} onToggleGloss={toggleGloss} formulas={formulas} onToggleFormulas={toggleFormulas}
-          user={session && session.user} onSignOut={signOut} onProfile={() => setRoute({ view: "profile" })} badge={socialBadge(soc)} profileName={soc && soc.profile && soc.profile.username} charId={soc && soc.profile && unlocked(soc.record && soc.record.level, charById(soc.profile.character)) ? soc.profile.character : null} photo={soc && soc.profile && soc.profile.photo} />
+          user={session && session.user} onSignOut={signOut} onProfile={() => setRoute({ view: "profile" })} badge={socialBadge(soc)} profileName={soc && soc.profile && soc.profile.username} charId={soc && soc.profile && unlocked(soc.record && soc.record.level, charById(soc.profile.character)) ? soc.profile.character : null} photo={soc && soc.profile && soc.profile.photo}
+          newsCount={news.unread.length} onNews={() => setRoute({ view: "news" })} newsOn={route.view === "news"} />
         {newer && (
           <div className="ix-card" style={{ padding: "11px 14px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", borderLeft: "3px solid var(--teal)" }}>
             <div style={{ flex: 1, fontSize: 14 }}><b>Na voljo je nova različica indeks.</b> <span style={{ color: "var(--ink2)" }}>Osveži, da dobiš najnovejše kvize in popravke.</span></div>
@@ -1950,6 +1956,8 @@ export default function App() {
           <div style={{ textAlign: "center", color: "var(--ink2)", padding: "18vh 0", fontSize: 15 }}>Nalagam…</div>
         ) : route.view === "legal" ? (
           <LegalView page={route.page} go={setRoute} user={session && session.user} />
+        ) : route.view === "news" ? (
+          <NewsView go={setRoute} news={news} />
         ) : route.view === "welcome" ? (
           <Welcome user={session && session.user} go={setRoute} />
         ) : route.view === "newpass" ? (
@@ -1964,7 +1972,7 @@ export default function App() {
           <TermsGate user={session.user} onAccepted={() => setTermsOk(true)} onSignOut={signOut} />
         ) : (
           <>
-            {route.view === "home" && <Home go={setRoute} stats={stats} year={year} setYear={setYear} comm={comm} userId={userId || null} />}
+            {route.view === "home" && <Home go={setRoute} stats={stats} year={year} setYear={setYear} comm={comm} userId={userId || null} news={news} />}
             {route.view === "allstats" && <OverallStatsView stats={stats} go={setRoute} year={year} comm={comm} userId={userId || null} />}
             {route.view === "subject" && <SubjectView route={route} stats={stats} go={setRoute} comm={comm} userId={userId || null} />}
             {route.view === "part" && <PartView route={route} stats={stats} go={setRoute} soc={soc} user={session && session.user} />}
@@ -2175,7 +2183,7 @@ function Footer() {
   );
 }
 
-function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formulas, onToggleFormulas, user, onSignOut, onProfile, badge, profileName, charId, photo }) {
+function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formulas, onToggleFormulas, user, onSignOut, onProfile, badge, profileName, charId, photo, newsCount, onNews, newsOn }) {
   return (
     <header className="ix-header" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: home ? 26 : 18 }}>
       <button onClick={onHome} className="ix-serif"
@@ -2194,6 +2202,11 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
             {badge > 0 && <span className="ix-badge">{badge}</span>}
           </button>
         : <span className="ix-chip" style={{ marginLeft: "auto" }}>EF · UPEŠ</span>}
+      <button onClick={onNews} className="ix-hbtn" aria-label={newsCount > 0 ? "Kaj je novega, neprebranih: " + newsCount : "Kaj je novega"} title="Kaj je novega"
+        style={{ position: "relative", background: newsOn ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: newsOn ? "var(--paper)" : "var(--ink)" }}>
+        <Bell size={17} />
+        {newsCount > 0 && <span className="ix-badge">{newsCount > 9 ? "9+" : newsCount}</span>}
+      </button>
       {user && (
         <button onClick={onToggleGloss} className="ix-hbtn" aria-label="Slovarček" aria-pressed={gloss} title={gloss ? "Slovarček je vklopljen (klik za izklop)" : "Slovarček je izklopljen (klik za vklop)"}
           style={{ background: gloss ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: gloss ? "var(--paper)" : "var(--ink2)" }}>
@@ -2220,6 +2233,105 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
   );
 }
 
+/* ---- NOVICE »Kaj je novega«: obvestila o novi vsebini (podcasti, novi kvizi ...) iz novice.json; objava: README.md, razdelek Novice.
+   Prebrano po uporabniku: lokalno (NEWS_KEY, tudi za goste) in na računu (user_metadata.news_read, samo id-ji novic, ki še obstajajo).
+   Ob prijavi se oboje združi (unija, nikoli ne zmanjšamo). Odprtje strani novic označi vse kot prebrane.
+   Značka šteje neprebrane novice zadnjih NEWS_FRESH_DAYS dni za izbrani letnik (novica brez year velja za vse), zato nov račun ne dobi kupa starih. ---- */
+const NEWS_KEY = "indeks.news.v1";
+const NEWS_FRESH_DAYS = 30;
+const NEWS_IDS = new Set(NEWS.map((n) => n.id));
+const newsReadLocal = () => new Set(((store.get(NEWS_KEY, {}) || {}).read || []).filter((id) => NEWS_IDS.has(id)));
+const newsTime = (n) => new Date(n.date + "T12:00:00").getTime();
+const newsRelevant = (n, year) => (!n.year || n.year === year) && Date.now() - newsTime(n) < NEWS_FRESH_DAYS * 864e5;
+const fmtNewsDate = (d) => { const x = new Date(d + "T12:00:00"); return x.getDate() + ". " + (x.getMonth() + 1) + ". " + x.getFullYear(); };
+function pushNewsRead(ids) { supabase.auth.updateUser({ data: { news_read: [...ids] } }).then(({ error }) => { if (error) console.warn("indeks novice: " + error.message); }); }
+function useNews(userId, year) {
+  const [read, setRead] = useState(newsReadLocal);
+  useEffect(() => {
+    if (!userId) return;
+    let off = false;
+    supabase.auth.getUser().then(({ data }) => {
+      if (off || !data || !data.user) return;
+      const cloud = ((data.user.user_metadata || {}).news_read || []).filter((id) => NEWS_IDS.has(id));
+      const local = newsReadLocal();
+      const all = new Set([...local, ...cloud]);
+      store.set(NEWS_KEY, { read: [...all] }); setRead(all);
+      if ([...local].some((id) => cloud.indexOf(id) < 0)) pushNewsRead(all);
+    }).catch(() => {});
+    return () => { off = true; };
+  }, [userId]);
+  const markAll = useCallback(() => {
+    if (NEWS.every((n) => newsReadLocal().has(n.id))) return;
+    const all = new Set(NEWS.map((n) => n.id));
+    store.set(NEWS_KEY, { read: [...all] }); setRead(all);
+    if (userId) pushNewsRead(all);
+  }, [userId]);
+  const unread = NEWS.filter((n) => !read.has(n.id) && newsRelevant(n, year));
+  return { read, unread, markAll };
+}
+function openNewsLink(l, go) {
+  if (l.open) { const all = store.get(FOLD_KEY, {}); all[l.open] = true; store.set(FOLD_KEY, all); FOLD_FOCUS = l.open; }
+  go(hashToRoute(l.to));
+}
+function NewsView({ go, news }) {
+  const [fresh] = useState(() => new Set(NEWS.filter((n) => !news.read.has(n.id)).map((n) => n.id)));   // »novo« ostane vidno, dokler si na strani
+  useEffect(() => { news.markAll(); }, [news.markAll]); // eslint-disable-line
+  useEffect(() => { document.title = "Kaj je novega · indeks."; return () => { document.title = "indeks."; }; }, []);
+  return (
+    <div className="ix-fade">
+      <div style={{ marginBottom: 20 }}>
+        <span className="ix-chip">Novice</span>
+        <h1 className="ix-serif" style={{ fontSize: 30, fontWeight: 900, margin: "3px 0 0", letterSpacing: "-.02em" }}>Kaj je novega</h1>
+        <p style={{ color: "var(--ink2)", margin: "8px 0 0", fontSize: 14.5 }}>Nova vsebina v indeks.: podcasti, kvizi in zapiski.</p>
+      </div>
+      {NEWS.length === 0 ? <Empty text="Ni novic" /> : (
+        <div style={{ display: "grid", gap: 12 }}>
+          {NEWS.map((n) => {
+            const isNew = fresh.has(n.id);
+            return (
+              <article key={n.id} className="ix-card" style={{ padding: "15px 17px", borderLeft: "3px solid " + (isNew ? "var(--terra)" : "var(--line)") }}>
+                <div className="ix-chip" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span>{fmtNewsDate(n.date)}</span>
+                  {n.year && <span>· {n.year}. letnik</span>}
+                  {isNew && <span style={{ background: "var(--terra)", color: "#fff", borderRadius: 999, padding: "1px 8px", fontWeight: 700 }}>Novo</span>}
+                </div>
+                <h2 className="ix-serif" style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.2, margin: "6px 0 6px" }}>{n.title}</h2>
+                <div style={{ fontSize: 14.5, lineHeight: 1.55, color: "var(--ink)" }}>{n.text}</div>
+                {n.links.length > 0 && (
+                  <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginTop: 11 }}>
+                    {n.links.map((l) => (
+                      <button key={l.to + (l.open || "")} className="ix-pill" onClick={() => openNewsLink(l, go)} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                        {l.open === "audio" && <Headphones size={13} />}{l.label}<ChevronRight size={13} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+/* Kartica na domači strani, ko so za ta letnik neprebrane novice (poleg značke na zvončku v glavi). */
+function NewsBanner({ news, go }) {
+  const top = news && news.unread[0];
+  if (!top) return null;
+  const more = news.unread.length - 1;
+  return (
+    <button className="ix-card ix-fade" onClick={() => go({ view: "news" })}
+      style={{ width: "100%", textAlign: "left", padding: "13px 16px", marginBottom: 18, cursor: "pointer", display: "flex", alignItems: "center", gap: 13, borderLeft: "3px solid var(--terra)" }}>
+      <span style={{ width: 34, height: 34, borderRadius: 10, background: "var(--terra)", display: "grid", placeItems: "center", flexShrink: 0 }}><Bell size={16} color="#fff" /></span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span className="ix-chip" style={{ color: "var(--terra)", display: "block" }}>Kaj je novega · {fmtNewsDate(top.date)}{more > 0 ? " · še " + slPl(more, ["novica", "novici", "novice", "novic"]) : ""}</span>
+        <span style={{ display: "block", fontWeight: 600, fontSize: 15, marginTop: 2 }}>{top.title}</span>
+      </span>
+      <ChevronRight size={18} color="var(--ink2)" />
+    </button>
+  );
+}
+
 function YearSwitch({ year, setYear }) {
   return (
     <div className="ix-seg" role="group" aria-label="Letnik">
@@ -2230,7 +2342,7 @@ function YearSwitch({ year, setYear }) {
   );
 }
 
-function Home({ go, stats, year, setYear, comm, userId }) {
+function Home({ go, stats, year, setYear, comm, userId, news }) {
   const agg = aggregate(stats, year);
   const sems = yearSems(year);
   return (
@@ -2255,6 +2367,7 @@ function Home({ go, stats, year, setYear, comm, userId }) {
         </section>
       )}
 
+      <NewsBanner news={news} year={year} go={go} />
       <NextUp sems={sems} stats={stats} comm={comm} go={go} userId={userId} />
       <OverallBanner agg={agg} comm={comm} year={year} onOpen={() => go({ view: "allstats" })} />
 
@@ -2566,11 +2679,19 @@ function MiniPlayer({ go, block, view }) {
 
 /* Zložljiv razdelek na strani kolokvija (Poslušaj, Kvizi, Računske, Flashcardi); stanje se zapomni po vrsti razdelka. */
 const FOLD_KEY = "indeks.fold.v1";
+let FOLD_FOCUS = null;   // razdelek, na katerega skoči povezava iz novice (npr. Poslušaj); prebere ga Fold ob odprtju strani
 function Fold({ id, icon, title, color, meta, last, children }) {
   const [open, setOpen] = useState(() => !!store.get(FOLD_KEY, {})[id]);
+  const boxRef = useRef(null);
+  useEffect(() => {
+    if (FOLD_FOCUS !== id) return;
+    FOLD_FOCUS = null;
+    const t = setTimeout(() => { if (boxRef.current) boxRef.current.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line
   const toggle = () => setOpen((o) => { const n = !o; const all = store.get(FOLD_KEY, {}); all[id] = n; store.set(FOLD_KEY, all); return n; });
   return (
-    <div style={{ marginBottom: last ? 8 : 12 }}>
+    <div ref={boxRef} style={{ marginBottom: last ? 8 : 12, scrollMarginTop: 16 }}>
       <button className="ix-foldhead" onClick={toggle} aria-expanded={open}>
         <span className="ix-sec" style={{ color, marginBottom: 0 }}>{icon} {title}</span>
         {meta && <span className="ix-chip ix-foldmeta">{meta}</span>}
