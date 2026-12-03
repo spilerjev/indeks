@@ -502,6 +502,14 @@ const kartice = [
   ['Fisherjeva enačba', 'M · V = P · T; denar spremeni denarne, ne relativnih cen.'],
 ].map(([front, back]) => ({ front, back }));
 
+// Zvočne razlage (sklop Poslušaj): viri docs/podcast-src/mikro2-k2, posnetki docs/podcast/mikro2-k2, zvezki podcast/mikro2-k2/NOTEBOOKS.md
+const AUDIO = [
+  { id: 'mikro2-k2-ep1', n: 1, title: 'Pet alokacijskih pravil in ekonomika blaginje', sub: 'Zakaj Paretov optimum ni vedno pravičen', file: 'podcast/mikro2-k2/01-alokacijska-pravila-blaginja.m4a', sec: 951 },
+  { id: 'mikro2-k2-ep2', n: 2, title: 'Družbena izbira: glasovalni paradoks, postopki in Arrowov teorem', sub: 'Zakaj je volja ljudstva matematična iluzija', file: 'podcast/mikro2-k2/02-druzbena-izbira.m4a', sec: 1387 },
+  { id: 'mikro2-k2-ep3', n: 3, title: 'Vrste trgov, povpraševanje in trg dela', sub: 'Paradoks poceni riža in višjih plač', file: 'podcast/mikro2-k2/03-trgi-povprasevanje-trg-dela.m4a', sec: 1638 },
+  { id: 'mikro2-k2-ep4', n: 4, title: 'Trg kapitala, vmesni trgi in splošno ravnotežje', sub: 'Zakaj podvojitev denarja ne prinese bogastva', file: 'podcast/mikro2-k2/04-trg-kapitala-splosno-ravnotezje.m4a', sec: 2083 },
+];
+
 module.exports = {
   id: 'mikro2',
   smer: 'ekonomska',   // vidijo ga le študenti brez izbrane smeri in študenti te smeri (profil → smer)
@@ -510,7 +518,7 @@ module.exports = {
   parts: [
     { id: 'k1', name: '1. kolokvij', type: 'kolokvij' },
     {
-      id: 'k2', name: '2. kolokvij', type: 'kolokvij',
+      id: 'k2', name: '2. kolokvij', type: 'kolokvij', audio: AUDIO,
       appendNotesMd: NOTES,
       decks: [
         { id: 'mikro2-blaginja', name: 'Alokacijska pravila in ekonomika blaginje', questions: blaginja },
@@ -525,6 +533,6 @@ module.exports = {
       ],
       flashcards: [{ id: 'mikro2-c-k2', name: 'Ključni pojmi', cards: kartice }],
     },
-    { id: 'izpit', name: 'Izpit', type: 'izpit' },
+    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO },
   ],
 };
