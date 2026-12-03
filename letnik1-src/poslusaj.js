@@ -43,4 +43,12 @@ module.exports = [
       { id: 'mng-ep5', n: 5, title: 'Motivacija in kontroliranje', sub: 'Zakaj višja plača ne motivira zaposlenih', file: 'podcast/mng/05-motivacija-kontroliranje.m4a', sec: 1335 },
     ] },
   ] },
+  { id: 'makro', parts: [
+    { id: 'izpit', audio: [
+      { id: 'makro-ep1', n: 1, title: 'Temelji makroekonomije, tržne pomanjkljivosti in merjenje BDP', sub: 'Zakaj razlitje nafte poveča BDP', file: 'podcast/makro/01-temelji-merjenje-bdp.m4a', sec: 1064 },
+      { id: 'makro-ep2', n: 2, title: 'AD-AS, multiplikator, denar in monetarna politika', sub: 'Zakaj bi kolektivno varčevanje uničilo gospodarstvo', file: 'podcast/makro/02-ad-as-multiplikator-denar.m4a', sec: 2065 },
+      { id: 'makro-ep3', n: 3, title: 'Javne finance, fiskalna politika, odprto gospodarstvo in tečaji', sub: 'Avtopilot gospodarstva od davkov do tečajev', file: 'podcast/makro/03-javne-finance-odprto-gospodarstvo.m4a', sec: 1522 },
+      { id: 'makro-ep4', n: 4, title: 'Ekonomske šole, IS-LM, brezposelnost, inflacija in rast', sub: 'Zakaj tiskanje denarja ne prinaša blaginje', file: 'podcast/makro/04-sole-brezposelnost-inflacija-rast.m4a', sec: 1601 },
+    ] },
+  ] },
 ];
