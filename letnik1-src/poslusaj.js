@@ -51,4 +51,12 @@ module.exports = [
       { id: 'makro-ep4', n: 4, title: 'Ekonomske šole, IS-LM, brezposelnost, inflacija in rast', sub: 'Zakaj tiskanje denarja ne prinaša blaginje', file: 'podcast/makro/04-sole-brezposelnost-inflacija-rast.m4a', sec: 1601 },
     ] },
   ] },
+  { id: 'rac', parts: [
+    { id: 'izpit', audio: [
+      { id: 'rac-ep1', n: 1, title: 'Temelji računovodstva, zakonski okvir, bilanca stanja in knjižbe', sub: 'Od bilance stanja do štirih temeljnih knjižb', file: 'podcast/rac/01-temelji-bilanca-knjizbe.m4a', sec: 1593 },
+      { id: 'rac-ep2', n: 2, title: 'Osnovna sredstva in amortizacija, vrednotenje zalog, časovne razmejitve', sub: 'Kako amortizacija in vrednotenje zalog krojita dobiček', file: 'podcast/rac/02-osnovna-sredstva-zaloge-razmejitve.m4a', sec: 1550 },
+      { id: 'rac-ep3', n: 3, title: 'Izkaz poslovnega izida (različici I in II), EBIT, davek in denarni tokovi', sub: 'Dobiček ni denar: izid in denarni tokovi', file: 'podcast/rac/03-izkaz-poslovnega-izida-denarni-tokovi.m4a', sec: 1580 },
+      { id: 'rac-ep4', n: 4, title: 'Letno poročilo, revidiranje in analiza s kazalniki', sub: 'Kaj povedo kazalniki in letno poročilo', file: 'podcast/rac/04-letno-porocilo-revidiranje-analiza.m4a', sec: 1075 },
+    ] },
+  ] },
 ];
