@@ -1229,6 +1229,8 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 @keyframes ixPop{from{opacity:0;transform:translateY(8px) scale(.98);}to{opacity:1;transform:none;}}
 .ix-dialog-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;}
 .ix-root .ix-input{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px;font-family:inherit;box-sizing:border-box;}
+.ix-root .ix-tlink{background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:2px;}
+.ix-root .ix-tlink:hover{color:var(--terra);text-decoration-color:var(--terra);}
 .ix-root .ix-pill{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap;}
 .ix-root .ix-pill.on{background:var(--teal);color:#fff;border-color:var(--teal);}
 .ix-root .ix-pill.bad{color:var(--red);}
@@ -5354,7 +5356,7 @@ function NextUp({ sems, stats, comm, go, userId }) {
       <div style={{ display: "flex", gap: 14, alignItems: "flex-start", flexWrap: "wrap" }}>
         <div style={{ flex: "1 1 260px", minWidth: 0 }}>
           <div className="ix-chip" style={{ color: urgent ? "var(--red)" : "var(--terra)" }}>{part.type === "izpit" ? "Naslednji izpit" : "Naslednji kolokvij"} · {fmtExamDate(partDate(part))}{part.dates && part.dates.length > 1 ? " · " + part.dates.length + " roka" : ""}</div>
-          <div className="ix-serif" style={{ fontSize: 22, fontWeight: 900, lineHeight: 1.15, margin: "4px 0 6px", letterSpacing: "-.01em" }}>{subj.name} · {part.name}</div>
+          <div className="ix-serif" style={{ fontSize: 22, fontWeight: 900, lineHeight: 1.15, margin: "4px 0 6px", letterSpacing: "-.01em" }}><button className="ix-tlink" onClick={() => go({ view: "subject", sem: sem.id, subj: subj.id })} title="Odpri predmet">{subj.name}</button> · <button className="ix-tlink" onClick={goPart} title="Odpri kolokvij">{part.name}</button></div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <div style={{ flex: "1 1 160px", height: 8, borderRadius: 6, background: "var(--paper)", border: "1px solid var(--line)", overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${pct}%`, background: "var(--teal)", transition: "width .4s" }} />
