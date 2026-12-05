@@ -1,5 +1,12 @@
 /* 1. letnik: zvočne razlage (sklop Poslušaj) po delih. Modul je seznam predmetov; add-letnik1-vsebina.js prenese mp.audio.
    Posnetki: docs/podcast/<predmet-del>/, viri (lastni zapiski): docs/podcast-src/<predmet-del>/. */
+// Statistika: k1 = ep 1, k2 = ep 1–2, izpit = vse
+const STAT_AUDIO = [
+  { id: 'stat-ep1', n: 1, title: 'Temeljni pojmi, merske lestvice, prikazi, srednje vrednosti in razpršenost', sub: 'Kako prepoznati statistične iluzije v številkah', file: 'podcast/stat/01-pojmi-lestvice-opisne-mere.m4a', sec: 1381 },
+  { id: 'stat-ep2', n: 2, title: 'Enostavni in skupinski indeksi, deflacioniranje, strukturni premiki', sub: 'Matematika za inflacijo in realne plače', file: 'podcast/stat/02-indeksi.m4a', sec: 1390 },
+  { id: 'stat-ep3', n: 3, title: 'Statistični sistem, klasifikacije in statistične enote', sub: 'Zakaj ima podjetje deset statističnih enot', file: 'podcast/stat/03-statisticni-sistem-klasifikacije-enote.m4a', sec: 1479 },
+  { id: 'stat-ep4', n: 4, title: 'Prebivalstvo, stopnje in koeficienti, napovedovanje, ekonomska aktivnost', sub: 'Demografija in ekonomija v laboratoriju Vesnova', file: 'podcast/stat/04-prebivalstvo-ekonomska-aktivnost.m4a', sec: 1667 },
+];
 module.exports = [
   { id: 'pravo', parts: [
     { id: 'k1', audio: [
@@ -58,5 +65,10 @@ module.exports = [
       { id: 'rac-ep3', n: 3, title: 'Izkaz poslovnega izida (različici I in II), EBIT, davek in denarni tokovi', sub: 'Dobiček ni denar: izid in denarni tokovi', file: 'podcast/rac/03-izkaz-poslovnega-izida-denarni-tokovi.m4a', sec: 1580 },
       { id: 'rac-ep4', n: 4, title: 'Letno poročilo, revidiranje in analiza s kazalniki', sub: 'Kaj povedo kazalniki in letno poročilo', file: 'podcast/rac/04-letno-porocilo-revidiranje-analiza.m4a', sec: 1075 },
     ] },
+  ] },
+  { id: 'stat', parts: [
+    { id: 'k1', audio: STAT_AUDIO.filter((e) => e.n <= 1) },
+    { id: 'k2', audio: STAT_AUDIO.filter((e) => e.n <= 2) },
+    { id: 'izpit', audio: STAT_AUDIO },
   ] },
 ];
