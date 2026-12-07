@@ -1,17 +1,70 @@
 [
   {
+    "id": "2026-12-07-poslusaj-2-semester",
+    "date": "2026-12-07",
+    "year": 1,
+    "title": "Podcasti za 2. semester 1. letnika",
+    "text": "Novo v Poslušaj: Makroekonomija (4 epizode), Uvod v računovodstvo (4), Osnove statistike (4; prvi kolokvij ima epizodo 1, drugi epizodi 1–2) in Informatika (5; prvi kolokvij 1–2, drugi 3, tretji 4–5). Vse epizode so razlage iz zapiskov z lastnimi primeri, poslušaš lahko tudi ob ugasnjenem zaslonu.",
+    "links": [
+      {
+        "label": "Makroekonomija",
+        "to": "#/s2/makro/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Računovodstvo",
+        "to": "#/s2/rac/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Statistika",
+        "to": "#/s2/stat/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Informatika",
+        "to": "#/s2/inf/izpit",
+        "open": "audio"
+      }
+    ]
+  },
+  {
     "id": "2026-12-03-poslusaj-2-letnik",
     "date": "2026-12-03",
     "year": 2,
     "title": "Podcasti za 2. letnik so v Poslušaj",
     "text": "Pogovorne razlage snovi, narejene iz zapiskov, so na voljo pri šestih predmetih: Statistična analiza (9 epizod), Poslovne finance 1 (8), Ekonomika EU in Slovenija (9), Temelji trženja (5), Management proizvodnih in storitvenih procesov (4, 1. kolokvij) in Mikroekonomija 2 (4, 2. kolokvij). App si zapomni, kje si ostal.",
     "links": [
-      { "label": "Statistična analiza", "to": "#/y2s1/stana/izpit", "open": "audio" },
-      { "label": "Poslovne finance 1", "to": "#/y2s1/pf1/izpit", "open": "audio" },
-      { "label": "Ekonomika EU", "to": "#/y2s1/eeu/izpit", "open": "audio" },
-      { "label": "Temelji trženja", "to": "#/y2s1/trz/izpit", "open": "audio" },
-      { "label": "MPSP", "to": "#/y2s1/mpsp/k1", "open": "audio" },
-      { "label": "Mikroekonomija 2", "to": "#/y2s1/mikro2/k2", "open": "audio" }
+      {
+        "label": "Statistična analiza",
+        "to": "#/y2s1/stana/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Poslovne finance 1",
+        "to": "#/y2s1/pf1/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Ekonomika EU",
+        "to": "#/y2s1/eeu/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Temelji trženja",
+        "to": "#/y2s1/trz/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "MPSP",
+        "to": "#/y2s1/mpsp/k1",
+        "open": "audio"
+      },
+      {
+        "label": "Mikroekonomija 2",
+        "to": "#/y2s1/mikro2/k2",
+        "open": "audio"
+      }
     ]
   },
   {
@@ -21,11 +74,31 @@
     "title": "Podcasti za 2. kolokvije v 1. letniku",
     "text": "Novo v Poslušaj: Pravo družb in poslovno pravo (3 epizode za 2. kolokvij), Mikroekonomija 1 (3), Uvod v poslovanje (3), Matematika (2) in Temelji managementa (5 epizod za izpit). Poslušaš lahko tudi ob ugasnjenem zaslonu.",
     "links": [
-      { "label": "Pravo", "to": "#/s1/pravo/k2", "open": "audio" },
-      { "label": "Mikroekonomija 1", "to": "#/s1/mikro/k2", "open": "audio" },
-      { "label": "Uvod v poslovanje", "to": "#/s1/uvod/k2", "open": "audio" },
-      { "label": "Matematika", "to": "#/s1/mat/k2", "open": "audio" },
-      { "label": "Temelji managementa", "to": "#/s1/mng/izpit", "open": "audio" }
+      {
+        "label": "Pravo",
+        "to": "#/s1/pravo/k2",
+        "open": "audio"
+      },
+      {
+        "label": "Mikroekonomija 1",
+        "to": "#/s1/mikro/k2",
+        "open": "audio"
+      },
+      {
+        "label": "Uvod v poslovanje",
+        "to": "#/s1/uvod/k2",
+        "open": "audio"
+      },
+      {
+        "label": "Matematika",
+        "to": "#/s1/mat/k2",
+        "open": "audio"
+      },
+      {
+        "label": "Temelji managementa",
+        "to": "#/s1/mng/izpit",
+        "open": "audio"
+      }
     ]
   }
 ]

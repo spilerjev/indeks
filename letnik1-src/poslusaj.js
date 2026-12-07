@@ -7,6 +7,14 @@ const STAT_AUDIO = [
   { id: 'stat-ep3', n: 3, title: 'Statistični sistem, klasifikacije in statistične enote', sub: 'Zakaj ima podjetje deset statističnih enot', file: 'podcast/stat/03-statisticni-sistem-klasifikacije-enote.m4a', sec: 1479 },
   { id: 'stat-ep4', n: 4, title: 'Prebivalstvo, stopnje in koeficienti, napovedovanje, ekonomska aktivnost', sub: 'Demografija in ekonomija v laboratoriju Vesnova', file: 'podcast/stat/04-prebivalstvo-ekonomska-aktivnost.m4a', sec: 1667 },
 ];
+// Informatika: k1 = ep 1–2, k2 = ep 3, k3 = ep 4–5, izpit = vse
+const INF_AUDIO = [
+  { id: 'inf-ep1', n: 1, title: 'Poslovna informatika in konkurenčnost, podatek in informacija, strojna in programska oprema', sub: 'Zakaj z najboljšo tehnologijo zaslužimo manj', file: 'podcast/inf/01-poslovna-informatika-podatki-oprema.m4a', sec: 973 },
+  { id: 'inf-ep2', n: 2, title: 'Podatkovne baze in elektronske komunikacije', sub: 'Pot podatkov od baze do oblaka', file: 'podcast/inf/02-podatkovne-baze-komunikacije.m4a', sec: 1931 },
+  { id: 'inf-ep3', n: 3, title: 'Poslovni informacijski sistemi, odločanje in poslovna inteligenca', sub: 'Od blagajniškega piska do podatkovnega rudarjenja', file: 'podcast/inf/03-poslovni-is-odlocanje-bi.m4a', sec: 1381 },
+  { id: 'inf-ep4', n: 4, title: 'Digitalizacija in razvoj informacijskih sistemov, varnost in zaščita', sub: 'Gradnja in obramba informacijskih sistemov', file: 'podcast/inf/04-razvoj-is-varnost.m4a', sec: 1259 },
+  { id: 'inf-ep5', n: 5, title: 'Umetna inteligenca, veriženje blokov in elektronsko poslovanje', sub: 'Nevidni mehanizmi umetne inteligence, verig blokov in e-poslovanja', file: 'podcast/inf/05-umetna-inteligenca-blockchain-e-poslovanje.m4a', sec: 1126 },
+];
 module.exports = [
   { id: 'pravo', parts: [
     { id: 'k1', audio: [
@@ -70,5 +78,11 @@ module.exports = [
     { id: 'k1', audio: STAT_AUDIO.filter((e) => e.n <= 1) },
     { id: 'k2', audio: STAT_AUDIO.filter((e) => e.n <= 2) },
     { id: 'izpit', audio: STAT_AUDIO },
+  ] },
+  { id: 'inf', parts: [
+    { id: 'k1', audio: INF_AUDIO.filter((e) => e.n <= 2) },
+    { id: 'k2', audio: INF_AUDIO.filter((e) => e.n === 3) },
+    { id: 'k3', audio: INF_AUDIO.filter((e) => e.n >= 4) },
+    { id: 'izpit', audio: INF_AUDIO },
   ] },
 ];
