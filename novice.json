@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-07-poslusaj-ov",
+    "date": "2026-12-07",
+    "year": 1,
+    "title": "Podcasti za Organizacijsko vedenje",
+    "text": "Štiri epizode v Poslušaj: uvod, skupine in timi; motivacija, stališča in čustva; etika, vrednote in stres; vodenje, osebnost, moč in kultura. S tem imajo podcaste vsi predmeti 1. letnika.",
+    "links": [
+      {
+        "label": "Organizacijsko vedenje",
+        "to": "#/s2/ov/izpit",
+        "open": "audio"
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-poslusaj-2-semester",
     "date": "2026-12-07",
     "year": 1,

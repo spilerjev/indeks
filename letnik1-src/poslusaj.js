@@ -85,4 +85,12 @@ module.exports = [
     { id: 'k3', audio: INF_AUDIO.filter((e) => e.n >= 4) },
     { id: 'izpit', audio: INF_AUDIO },
   ] },
+  { id: 'ov', parts: [
+    { id: 'izpit', audio: [
+      { id: 'ov-ep1', n: 1, title: 'Uvod v organizacijsko vedenje, skupine, norme in timi', sub: 'Kako delovne vloge in skupine oblikujejo zaposlene', file: 'podcast/ov/01-uvod-skupine-timi.m4a', sec: 936 },
+      { id: 'ov-ep2', n: 2, title: 'Motivacija in oblikovanje dela, stališča, čustva in zaznavanje', sub: 'Psihologija motivacije in zaznavanja zaposlenih', file: 'podcast/ov/02-motivacija-stalisca-custva.m4a', sec: 1000 },
+      { id: 'ov-ep3', n: 3, title: 'Etika in vrednote, stres', sub: 'Vrednote, etika in stres pri delu', file: 'podcast/ov/03-etika-vrednote-stres.m4a', sec: 1049 },
+      { id: 'ov-ep4', n: 4, title: 'Vodenje, osebnost, moč in konflikt, kultura, komunikacija in učenje', sub: 'Skriti psihološki mehanizmi vodenja in moči', file: 'podcast/ov/04-vodenje-osebnost-moc-kultura.m4a', sec: 1368 },
+    ] },
+  ] },
 ];
