@@ -1,5 +1,31 @@
 [
   {
+    "id": "2026-12-08-trz-izpit",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "Temelji trženja: cena, tržne poti, komuniciranje",
+    "text": "Dodana je preostala snov za izpit: življenjski cikel izdelka in razvoj novih izdelkov, cena in cenovne strategije, tržne poti ter trženjsko komuniciranje. 99 novih vprašanj, 12 računskih nalog, 40 kartic in zapiski z lastnimi primeri.",
+    "links": [
+      {
+        "label": "Temelji trženja",
+        "to": "#/y2s1/trz/kvizi"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-eeu-izpit",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "Ekonomika EU: snov po kolokviju",
+    "text": "Za delni in celotni izpit: zapiski po temah (rast in dinamični učinki, trg dela in migracije, pravo in institucije, odločanje, EMS, EMU, ECB, fiskalna pravila, proračun EU), 142 novih vprašanj, 17 računskih nalog in 44 kartic. Institucije in pravila so preverjeni za stanje konec 2026.",
+    "links": [
+      {
+        "label": "Ekonomika EU - izpit",
+        "to": "#/y2s1/eeu/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-stana-k2",
     "date": "2026-12-08",
     "year": 2,

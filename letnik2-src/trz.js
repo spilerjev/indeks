@@ -301,3 +301,11 @@ module.exports = {
     },
   ],
 };
+
+// Dopolnitev (8. 12. 2026): življenjski cikel in novi izdelki, cena, tržne poti, trženjsko komuniciranje.
+// Zapiski dopolnitve so v data.json dodani na KONEC zapiskov dela (oznaka <!--dop-->), glej trz-dop-zapiski.js.
+{
+  const dop = require('./trz-dop'), p = module.exports.parts.find((x) => x.id === 'kvizi');
+  p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
+  p.flashcards.push(...dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}

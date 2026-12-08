@@ -109,6 +109,7 @@ const CFG = {
     { id: 'trz-vred-povp', name: 'Vrednost, zadovoljstvo, merjenje povpraševanja in tržni delež', from: ['trz-vrednost', 'trz-povprasevanje'] },
     'trz-strategija', 'trz-okolje', 'trz-raziskave', 'trz-vedenje', 'trz-ciljno',
     { id: 'trz-vaje', name: 'Lastni primeri: Vizorka, Medvrt in Akord', from: ['trz-glass', 'trz-vaje-argeta-duo'] },
+    'trz-zci-novi', 'trz-cena', 'trz-cenovne-strategije', 'trz-trzne-poti', 'trz-komuniciranje', 'trz-komuniciranje-neposredno', 'trz-rac-cena',
   ],
   'y2s1/eeu/k1': [
     'eeu-povojna', 'eeu-pristopi', 'eeu-krogi', 'eeu-vzhod', 'eeu-vaje1',

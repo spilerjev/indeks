@@ -250,3 +250,11 @@ module.exports = {
 
 // Celotni izpit vključuje snov kolokvija, zato so iste zvočne razlage tudi pod Izpitom (enako kot pri Statistični analizi).
 module.exports.parts.find((p) => p.id === 'izpit').audio = module.exports.parts.find((p) => p.id === 'k1').audio;
+
+// Dopolnitev (8. 12. 2026): snov po kolokviju (rast, trg dela, pravo in institucije, EMS, EMU, ECB, fiskalna pravila, proračun).
+// Zapiski dopolnitve so v data.json dodani na konec zapiskov dela (oznaka <!--dop-->), glej eeu-dop-zapiski.js.
+{
+  const dop = require('./eeu-dop'), p = module.exports.parts.find((x) => x.id === 'izpit');
+  p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
+  p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}
