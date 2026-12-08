@@ -100,7 +100,9 @@ const CFG = {
   ],
   'y2s1/stana/k2': [
     { id: 'stana-domneve2', name: 'Osnove preizkušanja domnev (+ povezovanje)', from: ['stana-domneve', 'stana-k2-povezi'] },
-    'stana-2pp-stari', 'stana-rac-domneve',
+    'stana-sredine', 'stana-anova-var', 'stana-hi2', 'stana-regresija', 'stana-multipla',
+    'stana-2pp-stari',
+    'stana-rac-domneve', 'stana-rac-sredine', 'stana-rac-hi-kor', 'stana-rac-regresija',
   ],
   'y2s1/trz/kvizi': [
     { id: 'trz-usm2', name: 'Opredelitev trženja in usmeritve podjetja (+ povezovanje)', from: ['trz-usmeritve', 'trz-povezi'] },

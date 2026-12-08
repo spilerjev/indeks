@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-08-stana-k2",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "Statistična analiza: 2. kolokvij in izpit",
+    "text": "Novi zapiski po temah (preizkusi o sredinah, ANOVA, varianca, delež, χ², korelacija, enostavna in multipla regresija, časovne vrste), 94 novih vprašanj z razlagami, 40 računskih nalog z lastnimi primeri, 42 kartic in dopolnjene formule.",
+    "links": [
+      {
+        "label": "2. kolokvij",
+        "to": "#/y2s1/stana/k2"
+      },
+      {
+        "label": "Izpit",
+        "to": "#/y2s1/stana/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-poslusaj-ov",
     "date": "2026-12-07",
     "year": 1,
