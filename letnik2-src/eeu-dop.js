@@ -318,7 +318,7 @@ module.exports = {
         'Svet odloči sam, Parlament da le nezavezujoče mnenje o predlogu',
         'Parlament in Svet sta enakovredna, ob nesoglasju spravni odbor'], 3,
         'Redni postopek (prej soodločanje) se uporablja za veliko večino zakonodaje; Parlament odloča z navadno, Svet s kvalificirano večino.'),
-      Q('ie32f8bdc8a', 'V čem se postopek odobritve razlikuje od postopka posvetovanja?', [
+      Q('ie32f8bdc8a', 'Kakšno težo ima glas Evropskega parlamenta pri postopku odobritve v primerjavi s postopkom posvetovanja?', [
         'Postopka sta enaka, razlikujeta se le po področjih uporabe',
         'Pri odobritvi ima Parlament veto, pri posvetovanju le mnenje',
         'Pri odobritvi odloča Komisija, pri posvetovanju pa Evropski svet',

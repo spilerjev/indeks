@@ -1,5 +1,30 @@
 [
   {
+    "id": "2026-12-08-letnik2-semester2",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "2. letnik: celoten 2. semester",
+    "text": "Štirje novi predmeti poslovnih smeri z zapiski po temah, vprašanji, računskimi nalogami in karticami: Davki in poslovanje podjetij, Podjetništvo, Ravnanje z ljudmi pri delu ter Temelji finančnega in poslovodnega računovodstva. Skupaj 583 vprašanj, 179 računskih nalog in 197 kartic. Davčne stopnje in delovnopravna pravila so bili preverjeni ob pripravi (december 2026); pred izpitom preveri veljavne vrednosti. Ko bodo znani letošnji kolokviji, bo snov razdeljena še po delih.",
+    "links": [
+      {
+        "label": "Davki",
+        "to": "#/y2s2/davki/izpit"
+      },
+      {
+        "label": "Podjetništvo",
+        "to": "#/y2s2/podj/izpit"
+      },
+      {
+        "label": "Ravnanje z ljudmi",
+        "to": "#/y2s2/rld/izpit"
+      },
+      {
+        "label": "Računovodstvo",
+        "to": "#/y2s2/tfpr/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-mpsp-izpit",
     "date": "2026-12-08",
     "year": 2,

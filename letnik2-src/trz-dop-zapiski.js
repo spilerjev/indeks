@@ -189,7 +189,7 @@ Obe lahko podpremo z močnim (hitra) ali šibkim (počasna) komuniciranjem.
 - Pri **storitvah, doživetjih in dogodkih** je smer pogosto obrnjena: tržna pot mora **porabnika pripeljati k entiteti**, ker izvedba in poraba potekata hkrati.
 
 ### Funkcije na tržni poti
-Fizična distribucija (prevoz, skladiščenje), financiranje, prevzem tveganja in prenos lastništva, informiranje, trženjsko komuniciranje, vzpostavljanje kontaktov, prilagajanje ponudbe zahtevam porabnikov, doseganje sporazumov. Funkcijo naj izvede tisti udeleženec, ki ob danih stroških doda največ vrednosti.
+Člani poti zbirajo in posredujejo informacije, komunicirajo s trgom, iščejo kupce in navezujejo stike z njimi, ponudbo prilagajajo njihovim zahtevam, se pogajajo o pogojih, blago prevažajo in skladiščijo (fizična distribucija), posel financirajo, nosijo tveganje in prenašajo lastništvo. Funkcijo naj izvede tisti udeleženec, ki ob danih stroških doda največ vrednosti.
 
 ### Ravni (dolžina) tržnih poti
 | Raven | Udeleženci | Vrsta |

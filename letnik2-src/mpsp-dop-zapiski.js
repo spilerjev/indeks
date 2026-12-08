@@ -378,7 +378,7 @@ const NOTES = `
 
 ### Krog kakovosti
 - Prikazuje, da kakovost zagotavljajo **vse poslovne funkcije**: kupec opredeli pričakovanja → trženje jih interpretira → razvoj izdelka (proizvodni inženiring) pripravi specifikacije izdelka → procesni inženiring oblikuje proces in specifikacije procesa → izdelava izdela po specifikacijah → kontrola kakovosti planira in izvaja kontrolo.
-- Koraki uvajanja: (1) določi dimenzije kakovosti na podlagi potreb uporabnikov; (2) določi, kako meriti zadovoljstvo z vsako dimenzijo; (3) postavi standarde in specifikacije; (4) vzpostavi sistem kontrole kakovosti; (5) odkrivaj in odpravljaj vzroke slabe kakovosti; (6) nadaljuj z izboljšavami.
+- Uvajanje poteka v šestih korakih: najprej iz potreb uporabnikov izpeljemo dimenzije kakovosti in za vsako izberemo merilo zadovoljstva; nato jih prevedemo v standarde in specifikacije; sledi postavitev kontrole, ki odstopanja zazna; vzroke odstopanj sproti iščemo in odpravljamo; krog se z nenehnimi izboljšavami ponavlja.
 - Prva dva koraka pokrivata zunanji vidik, tretji je prehod na notranji vidik.
 
 ### Stroški kakovosti
