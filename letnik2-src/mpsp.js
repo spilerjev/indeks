@@ -137,3 +137,12 @@ module.exports = {
       { id: 'mpsp-v56-rac', name: 'Računske: prelomne točke, zamenjava stroja, drevo, simulacija, lokacija', calc: true, questions: v56.rac }, { id: 'mpsp-izpit3', name: 'Vaje v slogu izpita (2. sklop)', questions: require('./mpsp-stari2') }, { id: 'mpsp-izpit2', name: 'Vaje v slogu izpita: zaloge, MRP, planiranje, kakovost', questions: require('./mpsp-stari') }] },
   ],
 };
+
+// Dopolnitev (8. 12. 2026): snov za izpit po temah (sistem planiranja, mesečno in operativno planiranje, zaloge,
+// MRP, terminiranje, projekti, kakovost). Zapiski dopolnitve so v data.json dodani na konec zapiskov dela
+// (oznaka <!--dop-->), glej mpsp-dop-zapiski.js.
+{
+  const dop = require('./mpsp-dop'), p = module.exports.parts.find((x) => x.id === 'izpit');
+  p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
+  p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}

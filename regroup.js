@@ -130,6 +130,7 @@ const CFG = {
     { id: 'mpsp-rac-v34', name: 'Računske: razmestitev, napovedovanje, regresija', from: ['mpsp-v3-rac', 'mpsp-maja-rac'], calc: true },
   ],
   'y2s1/mpsp/izpit': [
+    'mpsp-sistem-planiranja', 'mpsp-mesecno', 'mpsp-operativno', 'mpsp-zaloge', 'mpsp-mrp', 'mpsp-terminiranje', 'mpsp-projekti', 'mpsp-kakovost', 'mpsp-rac-planiranje', 'mpsp-rac-zaloge', 'mpsp-rac-mrp', 'mpsp-rac-terminiranje', 'mpsp-rac-projekti',
     { id: 'mpsp-izpit12', name: 'Naloge v slogu izpita: zaloge, MRP, planiranje, kakovost', from: ['mpsp-izpit', 'mpsp-izpit2'] },
     'mpsp-izpit3',
     { id: 'mpsp-v56', name: 'Planiranje zmogljivosti, drevo odločanja, simulacija, lokacija', from: ['mpsp-v56-teorija', 'mpsp-v56-drevo'] },

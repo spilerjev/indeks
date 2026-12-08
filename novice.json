@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-08-mpsp-izpit",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "MPSP: snov za izpit po temah",
+    "text": "Zapiski, vprašanja in računske naloge za sistem planiranja, mesečno in operativno planiranje, zaloge, MRP, terminiranje, projekte in kakovost. 102 vprašanji, 54 računskih nalog z lastnimi primeri in 36 kartic.",
+    "links": [
+      {
+        "label": "MPSP - izpit",
+        "to": "#/y2s1/mpsp/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-pf1-izpit",
     "date": "2026-12-08",
     "year": 2,
