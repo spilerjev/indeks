@@ -273,3 +273,12 @@ module.exports = {
       ] },
   ],
 };
+
+// Dopolnitev (8. 12. 2026): vprašanja za strošek kapitala in investicijske odločitve ter snov za njimi
+// (analiza tveganja projekta, viri financiranja, struktura kapitala, dividendna politika, obratni kapital).
+// Zapiski dopolnitve so v data.json dodani na konec zapiskov dela (oznaka <!--dop-->), glej pf1-dop-zapiski.js.
+{
+  const dop = require('./pf1-dop'), p = module.exports.parts.find((x) => x.id === 'izpit');
+  p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
+  p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}

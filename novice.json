@@ -1,5 +1,18 @@
 [
   {
+    "id": "2026-12-08-pf1-izpit",
+    "date": "2026-12-08",
+    "year": 2,
+    "title": "Poslovne finance 1: celotna snov za izpit",
+    "text": "Novi kompleti za strošek kapitala in investicijske odločitve ter zapiski in vprašanja za analizo tveganja projekta, vire financiranja, strukturo kapitala, dividendno politiko in obratni kapital. 100 vprašanj, 71 računskih nalog in 36 kartic.",
+    "links": [
+      {
+        "label": "Poslovne finance 1 - izpit",
+        "to": "#/y2s1/pf1/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-trz-izpit",
     "date": "2026-12-08",
     "year": 2,
