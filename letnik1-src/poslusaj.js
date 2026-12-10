@@ -24,18 +24,18 @@ module.exports = [
       { id: 'pravo-k1-ep4', n: 4, title: 'Obligacijsko pravo', sub: 'Skrite pasti obligacijskega prava', file: 'podcast/pravo-k1/04-obligacijsko-pravo.m4a', sec: 1732 },
     ] },
     { id: 'k2', audio: [
-      { id: 'pravo-k2-ep1', n: 1, title: 'Gospodarske družbe: splošna pravila, s.p. in osebne družbe', sub: 'Kdaj podjetnik odgovarja z osebnim premoženjem', file: 'podcast/pravo-k2/01-druzbe-splosno-sp-osebne.m4a', sec: 1593 },
-      { id: 'pravo-k2-ep2', n: 2, title: 'Kapitalske družbe: d.o.o. in d.d.', sub: 'Pravila igre v d.o.o. in d.d.', file: 'podcast/pravo-k2/02-doo-dd.m4a', sec: 1246 },
-      { id: 'pravo-k2-ep3', n: 3, title: 'Prenehanje družb, izvršba in intelektualna lastnina', sub: 'Pasti zaprtja podjetja in zaščita idej', file: 'podcast/pravo-k2/03-prenehanje-izvrsba-intelektualna.m4a', sec: 1916 },
+      { id: 'pravo-k2-ep1', n: 1, title: 'Gospodarske družbe: splošna pravila, s.p. in osebne družbe', sub: 'Kdaj podjetnik odgovarja z osebnim premoženjem', file: 'podcast/pravo-k2/01-druzbe-splosno-sp-osebne.m4a', sec: 1665 },
+      { id: 'pravo-k2-ep2', n: 2, title: 'Kapitalske družbe: d.o.o. in d.d.', sub: 'Pravila igre v d.o.o. in d.d.', file: 'podcast/pravo-k2/02-doo-dd.m4a', sec: 1623 },
+      { id: 'pravo-k2-ep3', n: 3, title: 'Prenehanje družb, izvršba in intelektualna lastnina', sub: 'Pasti zaprtja podjetja in zaščita idej', file: 'podcast/pravo-k2/03-prenehanje-izvrsba-intelektualna.m4a', sec: 1748 },
     ] },
     { id: 'izpit', audio: [   // izpit zajema snov obeh kolokvijev: iste epizode (isti id → skupen položaj poslušanja)
       { id: 'pravo-k1-ep1', n: 1, title: 'Uvod v pravoznanstvo', sub: 'Osnove poslovnega prava in izpitne pasti', file: 'podcast/pravo-k1/01-pravoznanstvo.m4a', sec: 1498 },
       { id: 'pravo-k1-ep2b', n: 2, title: 'Pravo Evropske unije', sub: 'Kako evropsko pravo povozi slovensko ustavo', file: 'podcast/pravo-k1/02b-pravo-EU-lastni-primeri.m4a', sec: 1235 },
       { id: 'pravo-k1-ep3b', n: 3, title: 'Stvarno pravo', sub: 'Ekonomska logika stvarnega prava', file: 'podcast/pravo-k1/03b-stvarno-pravo-lastni-primeri.m4a', sec: 1291 },
       { id: 'pravo-k1-ep4', n: 4, title: 'Obligacijsko pravo', sub: 'Skrite pasti obligacijskega prava', file: 'podcast/pravo-k1/04-obligacijsko-pravo.m4a', sec: 1732 },
-      { id: 'pravo-k2-ep1', n: 5, title: 'Gospodarske družbe: splošna pravila, s.p. in osebne družbe', sub: 'Kdaj podjetnik odgovarja z osebnim premoženjem', file: 'podcast/pravo-k2/01-druzbe-splosno-sp-osebne.m4a', sec: 1593 },
-      { id: 'pravo-k2-ep2', n: 6, title: 'Kapitalske družbe: d.o.o. in d.d.', sub: 'Pravila igre v d.o.o. in d.d.', file: 'podcast/pravo-k2/02-doo-dd.m4a', sec: 1246 },
-      { id: 'pravo-k2-ep3', n: 7, title: 'Prenehanje družb, izvršba in intelektualna lastnina', sub: 'Pasti zaprtja podjetja in zaščita idej', file: 'podcast/pravo-k2/03-prenehanje-izvrsba-intelektualna.m4a', sec: 1916 },
+      { id: 'pravo-k2-ep1', n: 5, title: 'Gospodarske družbe: splošna pravila, s.p. in osebne družbe', sub: 'Kdaj podjetnik odgovarja z osebnim premoženjem', file: 'podcast/pravo-k2/01-druzbe-splosno-sp-osebne.m4a', sec: 1665 },
+      { id: 'pravo-k2-ep2', n: 6, title: 'Kapitalske družbe: d.o.o. in d.d.', sub: 'Pravila igre v d.o.o. in d.d.', file: 'podcast/pravo-k2/02-doo-dd.m4a', sec: 1623 },
+      { id: 'pravo-k2-ep3', n: 7, title: 'Prenehanje družb, izvršba in intelektualna lastnina', sub: 'Pasti zaprtja podjetja in zaščita idej', file: 'podcast/pravo-k2/03-prenehanje-izvrsba-intelektualna.m4a', sec: 1748 },
     ] },
   ] },
   { id: 'mikro', parts: [
@@ -62,14 +62,14 @@ module.exports = [
   ] },
   { id: 'uvod', parts: [
     { id: 'k2', audio: [
-      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1022 },
-      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1744 },
-      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1755 },
+      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1092 },
+      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1013 },
+      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1055 },
     ] },
     { id: 'izpit', audio: [   // izpit zajema snov obeh kolokvijev: iste epizode (isti id → skupen položaj poslušanja)
-      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1022 },
-      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1744 },
-      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1755 },
+      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1092 },
+      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1013 },
+      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1055 },
     ] },
   ] },
   { id: 'mng', parts: [

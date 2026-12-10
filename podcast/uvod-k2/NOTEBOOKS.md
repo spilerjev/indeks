@@ -10,10 +10,10 @@ Navodilo: »Ne omenjajta kolokvija, izpita ali resničnih podjetij.« Viri: docs
 Prenos: Studio → tri pike → Download (pravi klik), nato `node podcast/pull.js uvod-k2 <N> <slug>`; vpis v `letnik1-src/poslusaj.js` (uvod, del k2).
 
 ## Ponovni posnetki brez omembe letnika (8. 12. 2026; prvotni pozivi so vsebovali »za študenta prvega letnika«)
-Zvezki pripravljeni, generiranje razporejeno (»Generate later«, omejitev NotebookLM se ponastavi 9. 12. ob 1:33).
+Navodilo: »Razlagalni pogovor v slovenščini o … Držita se izključno vira … Ne omenjajta kolokvija, izpita ali resničnih podjetij. Konec: 60-sekundni povzetek.« Iste datoteke, isti id-ji. Generirano z »Generate later« (omejitev NotebookLM), preneseno 10. 12.
 
 | Ep | Vir | Zvezek | Stanje |
 |---|---|---|---|
-| 1 | uvod-k2/01-ekonomicnost-rentabilnost.md | https://notebooklm.google.com/notebook/77324032-ca6f-4199-908c-e7d77783dd8c | razporejeno |
-| 2 | uvod-k2/02-teorija-produkcije.md | https://notebooklm.google.com/notebook/fbf1d645-f7a1-409a-ae96-3762951177cd | razporejeno |
-| 3 | uvod-k2/03-stroski-prag-optimum.md | https://notebooklm.google.com/notebook/e3f96ce4-5365-4fe0-90a1-9c201fb93b8c | razporejeno |
+| 1 | uvod-k2/01-ekonomicnost-rentabilnost.md | https://notebooklm.google.com/notebook/77324032-ca6f-4199-908c-e7d77783dd8c | 18:12, zamenjana v aplikaciji (10. 12.) |
+| 2 | uvod-k2/02-teorija-produkcije.md | https://notebooklm.google.com/notebook/fbf1d645-f7a1-409a-ae96-3762951177cd | 16:53, zamenjana v aplikaciji (10. 12.) |
+| 3 | uvod-k2/03-stroski-prag-optimum.md | https://notebooklm.google.com/notebook/e3f96ce4-5365-4fe0-90a1-9c201fb93b8c | 17:35, zamenjana v aplikaciji (10. 12.) |
