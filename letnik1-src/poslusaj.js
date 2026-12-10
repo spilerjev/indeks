@@ -39,37 +39,61 @@ module.exports = [
     ] },
   ] },
   { id: 'mikro', parts: [
+    { id: 'k1', audio: [
+      { id: 'mikro-k1-ep1', n: 1, title: 'Razmišljati kot ekonomist: redkost, oportunitetni strošek, trg in ravnotežje', sub: 'Od redkosti virov do tržnega ravnotežja', file: 'podcast/mikro-k1/01-ekonomist-trg-ravnotezje.m4a', sec: 957 },
+      { id: 'mikro-k1-ep2', n: 2, title: 'Elastičnost, prihodek in posegi države: najvišja cena, trošarina, presežki', sub: 'Cenovna elastičnost in resnično davčno breme', file: 'podcast/mikro-k1/02-elasticnost-drzava.m4a', sec: 1558 },
+      { id: 'mikro-k1-ep3', n: 3, title: 'Obnašanje potrošnika: premica cene, indiferenčne krivulje, optimum, substitucija in dohodek', sub: 'Mikroekonomski zakoni naših nakupovalnih odločitev', file: 'podcast/mikro-k1/03-potrosnik.m4a', sec: 985 },
+    ] },
     { id: 'k2', audio: [
       { id: 'mikro-k2-ep1', n: 1, title: 'Proizvodnja: produkcijska funkcija, mejni proizvod, izokvante', sub: 'Zakaj več delavcev lahko zmanjša proizvodnjo', file: 'podcast/mikro-k2/01-proizvodnja.m4a', sec: 2031 },
       { id: 'mikro-k2-ep2', n: 2, title: 'Stroški: kratkoročne krivulje in dolgoročni optimum', sub: 'Kdaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/02-stroski.m4a', sec: 1674 },
       { id: 'mikro-k2-ep3', n: 3, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Cena, mejni stroški in vstop v panogo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1862 },
     ] },
     { id: 'izpit', audio: [   // izpit zajema snov obeh kolokvijev: iste epizode (isti id → skupen položaj poslušanja)
-      { id: 'mikro-k2-ep1', n: 1, title: 'Proizvodnja: produkcijska funkcija, mejni proizvod, izokvante', sub: 'Zakaj več delavcev lahko zmanjša proizvodnjo', file: 'podcast/mikro-k2/01-proizvodnja.m4a', sec: 2031 },
-      { id: 'mikro-k2-ep2', n: 2, title: 'Stroški: kratkoročne krivulje in dolgoročni optimum', sub: 'Kdaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/02-stroski.m4a', sec: 1674 },
-      { id: 'mikro-k2-ep3', n: 3, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Cena, mejni stroški in vstop v panogo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1862 },
+      { id: 'mikro-k1-ep1', n: 1, title: 'Razmišljati kot ekonomist: redkost, oportunitetni strošek, trg in ravnotežje', sub: 'Od redkosti virov do tržnega ravnotežja', file: 'podcast/mikro-k1/01-ekonomist-trg-ravnotezje.m4a', sec: 957 },
+      { id: 'mikro-k1-ep2', n: 2, title: 'Elastičnost, prihodek in posegi države: najvišja cena, trošarina, presežki', sub: 'Cenovna elastičnost in resnično davčno breme', file: 'podcast/mikro-k1/02-elasticnost-drzava.m4a', sec: 1558 },
+      { id: 'mikro-k1-ep3', n: 3, title: 'Obnašanje potrošnika: premica cene, indiferenčne krivulje, optimum, substitucija in dohodek', sub: 'Mikroekonomski zakoni naših nakupovalnih odločitev', file: 'podcast/mikro-k1/03-potrosnik.m4a', sec: 985 },
+      { id: 'mikro-k2-ep1', n: 4, title: 'Proizvodnja: produkcijska funkcija, mejni proizvod, izokvante', sub: 'Zakaj več delavcev lahko zmanjša proizvodnjo', file: 'podcast/mikro-k2/01-proizvodnja.m4a', sec: 2031 },
+      { id: 'mikro-k2-ep2', n: 5, title: 'Stroški: kratkoročne krivulje in dolgoročni optimum', sub: 'Kdaj se splača poslovati z izgubo', file: 'podcast/mikro-k2/02-stroski.m4a', sec: 1674 },
+      { id: 'mikro-k2-ep3', n: 6, title: 'Popolna konkurenca: odločitev podjetja in ravnovesje panoge', sub: 'Cena, mejni stroški in vstop v panogo', file: 'podcast/mikro-k2/03-popolna-konkurenca.m4a', sec: 1862 },
     ] },
   ] },
   { id: 'mat', parts: [
+    { id: 'k1', audio: [
+      { id: 'mat-k1-ep1', n: 1, title: 'Funkcije, definicijsko območje, elastičnost in odvodi z ekstremi', sub: 'Zakaj optimalno poslovanje prinese nič dobička', file: 'podcast/mat-k1/01-funkcije-elasticnost-odvodi.m4a', sec: 1995 },
+      { id: 'mat-k1-ep2', n: 2, title: 'Funkcije dveh spremenljivk, Lagrangeova funkcija in integrali', sub: 'Kako odvodi in integrali optimizirajo dobiček', file: 'podcast/mat-k1/02-dve-spremenljivki-lagrange-integrali.m4a', sec: 1670 },
+      { id: 'mat-k1-ep3', n: 3, title: 'Finančna matematika: obresti, konformna mera, vplačila, naložbe in krediti', sub: 'Skrita matematika obresti in kreditov', file: 'podcast/mat-k1/03-financna-matematika.m4a', sec: 1713 },
+    ] },
     { id: 'k2', audio: [
       { id: 'mat-k2-ep1', n: 1, title: 'Matrike, determinante in sistemi linearnih enačb', sub: 'Matrični račun, determinante in sistemi enačb', file: 'podcast/mat-k2/01-matrike-sistemi.m4a', sec: 1503 },
       { id: 'mat-k2-ep2', n: 2, title: 'Verjetnostni račun: kombinatorika, Bayes, slučajne spremenljivke', sub: 'Kombinatorika in Bayesova logika odločitev', file: 'podcast/mat-k2/02-verjetnost.m4a', sec: 1477 },
     ] },
     { id: 'izpit', audio: [   // izpit zajema snov obeh kolokvijev: iste epizode (isti id → skupen položaj poslušanja)
-      { id: 'mat-k2-ep1', n: 1, title: 'Matrike, determinante in sistemi linearnih enačb', sub: 'Matrični račun, determinante in sistemi enačb', file: 'podcast/mat-k2/01-matrike-sistemi.m4a', sec: 1503 },
-      { id: 'mat-k2-ep2', n: 2, title: 'Verjetnostni račun: kombinatorika, Bayes, slučajne spremenljivke', sub: 'Kombinatorika in Bayesova logika odločitev', file: 'podcast/mat-k2/02-verjetnost.m4a', sec: 1477 },
+      { id: 'mat-k1-ep1', n: 1, title: 'Funkcije, definicijsko območje, elastičnost in odvodi z ekstremi', sub: 'Zakaj optimalno poslovanje prinese nič dobička', file: 'podcast/mat-k1/01-funkcije-elasticnost-odvodi.m4a', sec: 1995 },
+      { id: 'mat-k1-ep2', n: 2, title: 'Funkcije dveh spremenljivk, Lagrangeova funkcija in integrali', sub: 'Kako odvodi in integrali optimizirajo dobiček', file: 'podcast/mat-k1/02-dve-spremenljivki-lagrange-integrali.m4a', sec: 1670 },
+      { id: 'mat-k1-ep3', n: 3, title: 'Finančna matematika: obresti, konformna mera, vplačila, naložbe in krediti', sub: 'Skrita matematika obresti in kreditov', file: 'podcast/mat-k1/03-financna-matematika.m4a', sec: 1713 },
+      { id: 'mat-k2-ep1', n: 4, title: 'Matrike, determinante in sistemi linearnih enačb', sub: 'Matrični račun, determinante in sistemi enačb', file: 'podcast/mat-k2/01-matrike-sistemi.m4a', sec: 1503 },
+      { id: 'mat-k2-ep2', n: 5, title: 'Verjetnostni račun: kombinatorika, Bayes, slučajne spremenljivke', sub: 'Kombinatorika in Bayesova logika odločitev', file: 'podcast/mat-k2/02-verjetnost.m4a', sec: 1477 },
     ] },
   ] },
   { id: 'uvod', parts: [
+    { id: 'k1', audio: [
+      { id: 'uvod-k1-ep1', n: 1, title: 'Gospodarjenje, poslovne prvine, sredstva podjetja in amortizacija', sub: 'Obratna sredstva in izračun amortizacije strojev', file: 'podcast/uvod-k1/01-gospodarjenje-sredstva-amortizacija.m4a', sec: 1147 },
+      { id: 'uvod-k1-ep2', n: 2, title: 'Stroški po vrstah, vrednotenje materiala in kalkulacije lastne cene', sub: 'Kako izbira računovodske metode spremeni dobiček', file: 'podcast/uvod-k1/02-stroski-kalkulacije.m4a', sec: 1216 },
+      { id: 'uvod-k1-ep3', n: 3, title: 'Poslovni izid, tokovi v podjetju in kazalniki uspešnosti', sub: 'Zakaj dobičkonosna podjetja bankrotirajo', file: 'podcast/uvod-k1/03-uspeh-ekonomicnost-kazalniki.m4a', sec: 1554 },
+    ] },
     { id: 'k2', audio: [
       { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1092 },
       { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1013 },
       { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1055 },
     ] },
     { id: 'izpit', audio: [   // izpit zajema snov obeh kolokvijev: iste epizode (isti id → skupen položaj poslušanja)
-      { id: 'uvod-k2-ep1', n: 1, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1092 },
-      { id: 'uvod-k2-ep2', n: 2, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1013 },
-      { id: 'uvod-k2-ep3', n: 3, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1055 },
+      { id: 'uvod-k1-ep1', n: 1, title: 'Gospodarjenje, poslovne prvine, sredstva podjetja in amortizacija', sub: 'Obratna sredstva in izračun amortizacije strojev', file: 'podcast/uvod-k1/01-gospodarjenje-sredstva-amortizacija.m4a', sec: 1147 },
+      { id: 'uvod-k1-ep2', n: 2, title: 'Stroški po vrstah, vrednotenje materiala in kalkulacije lastne cene', sub: 'Kako izbira računovodske metode spremeni dobiček', file: 'podcast/uvod-k1/02-stroski-kalkulacije.m4a', sec: 1216 },
+      { id: 'uvod-k1-ep3', n: 3, title: 'Poslovni izid, tokovi v podjetju in kazalniki uspešnosti', sub: 'Zakaj dobičkonosna podjetja bankrotirajo', file: 'podcast/uvod-k1/03-uspeh-ekonomicnost-kazalniki.m4a', sec: 1554 },
+      { id: 'uvod-k2-ep1', n: 4, title: 'Nominalna in realna ekonomičnost, rentabilnost, DuPont', sub: 'Od realne ekonomičnosti do donosnosti kapitala', file: 'podcast/uvod-k2/01-ekonomicnost-rentabilnost.m4a', sec: 1092 },
+      { id: 'uvod-k2-ep2', n: 5, title: 'Teorija produkcije: mejni in povprečni proizvod, tri področja, donosi obsega', sub: 'Kdaj dodaten delavec zmanjša proizvodnjo', file: 'podcast/uvod-k2/02-teorija-produkcije.m4a', sec: 1013 },
+      { id: 'uvod-k2-ep3', n: 6, title: 'Stroški, prag rentabilnosti in optimalni obseg', sub: 'Kdaj mora podjetje delati kljub izgubi', file: 'podcast/uvod-k2/03-stroski-prag-optimum.m4a', sec: 1055 },
     ] },
   ] },
   { id: 'mng', parts: [

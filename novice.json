@@ -1,5 +1,29 @@
 [
   {
+    "id": "2026-12-10-poslusaj-1-kolokvij",
+    "date": "2026-12-10",
+    "year": 1,
+    "title": "Podcasti za 1. kolokvije: Mikro, Uvod in Matematika",
+    "text": "Novo v Poslušaj: Mikroekonomija 1 (3 epizode za 1. kolokvij: ekonomist in trg, elastičnost in posegi države, potrošnik), Uvod v poslovanje (3: gospodarjenje in sredstva, stroški in kalkulacije, poslovni izid in kazalniki) in Matematika (3: funkcije in odvodi, dve spremenljivki in integrali, finančna matematika). Izpitni del vsakega od teh predmetov ima zdaj epizode obeh kolokvijev po vrsti.",
+    "links": [
+      {
+        "label": "Mikroekonomija 1",
+        "to": "#/s1/mikro/k1",
+        "open": "audio"
+      },
+      {
+        "label": "Uvod v poslovanje",
+        "to": "#/s1/uvod/k1",
+        "open": "audio"
+      },
+      {
+        "label": "Matematika",
+        "to": "#/s1/mat/k1",
+        "open": "audio"
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-letnik2-semester2",
     "date": "2026-12-08",
     "year": 2,
