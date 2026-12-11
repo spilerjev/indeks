@@ -2419,8 +2419,9 @@ function Home({ go, stats, year, setYear, comm, userId, news }) {
       </div>
 
       {YEARS.length > 1 && <div className="ix-fade" style={{ marginBottom: 22 }}><YearSwitch year={year} setYear={setYear} /></div>}
-      {SMER_WITH_DATA.length > 1 && (
+      {(SMER_WITH_DATA.length > 1 || (FACULTY.smerHard && SMER_WITH_DATA.length > 0 && SMER_WITH_DATA.indexOf(mySmer()) < 0)) && (
         <div className="ix-fade" style={{ marginBottom: 22, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          {SMER_WITH_DATA.indexOf(mySmer()) < 0 && <span style={{ fontSize: 14, color: "var(--ink2)", flexBasis: "100%" }}>Za program <b style={{ color: "var(--ink)" }}>{FACULTY.smerLabels[mySmer()] || mySmer()}</b> še ni vsebine. Izberi program z vsebino:</span>}
           <span className="ix-chip">Program:</span>
           {SMER_WITH_DATA.map((k) => <button key={k} className={"ix-pill" + (mySmer() === k ? " on" : "")} aria-pressed={mySmer() === k} onClick={() => { store.set("indeks.smer", k.toUpperCase()); bumpSmer((x) => x + 1); }}>{FACULTY.smerLabels[k] || k}</button>)}
         </div>

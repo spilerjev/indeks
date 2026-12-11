@@ -23,6 +23,21 @@ Rezultat je v `docs/` (`index.html` + `preview.js`), ki ga servira GitHub Pages.
 
 GitHub Pages je nastavljen na vejo `main`, mapa `/docs`. Vsak `git push` po `npm run build` posodobi objavljeno aplikacijo.
 
+## Fakulteta za strojništvo (FS UL): drugi sveženj
+
+Isti motor (`indeks-template.jsx`), ločena vsebina in izhod. EF (brez argumenta) se gradi kot doslej.
+
+```bash
+node build.js fs && node build-web.js fs   # data-fs.json -> dist/fs/indeks-app.jsx -> docs/fs/ (https://indeksapp.com/fs/)
+node assign-ids.js fs                      # id novim FS vprašanjem -> ids-manifest-fs.json (samo naključni id)
+```
+
+- Nastavitve fakultete: `faculty/ef.js`, `faculty/fs.js` (polje `app` gre v predlogo kot `FACULTY`): besedila uvodne strani in noge, programi (FS: RRP/PAP kot trd filter), predpona nastavitev v brskalniku (`indeks.fs.*`), KaTeX, povezave na druge fakultete (EF: prazno, dokler FS ni pripravljen).
+- Vsebina FS: `data-fs.json`, `formulas-fs.js`, grafi v `figures/fs/*.js` (generatorji `beam`, `fbd`, `truss` in izračuna `beamReactions`, `trussSolve` v `figures/lib.js`). ID semestrov, predmetov, kompletov in kartic se začnejo s `fs-`; build pade, če se ne.
+- Matematični zapis (samo FS): `$...$` v vrstici, `$$...$$` samostojno, `\$` = znak dolarja. Build pade ob izrazu, ki se ne prevede (`tex-lint.js`). KaTeX je v `docs/fs/preview.js`, CSS in pisave v `docs/fs/katex/`.
+- Zaščite (id, PRIVACY_CHECK, sources-lint) veljajo za oba svežnja; noben id vprašanja ne sme biti v obeh manifestih (preverita oba builda).
+- Supabase: v Authentication -> URL Configuration -> Redirect URLs mora biti `https://indeksapp.com/fs/`.
+
 ## Novice (»Kaj je novega«)
 
 Ob večji novi vsebini (podcasti za predmet, nov komplet vprašanj, novi zapiski) objavi novico. Študenti jo vidijo pod zvončkom v glavi (z značko neprebranih) in kot kartico na domači strani svojega letnika.
