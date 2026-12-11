@@ -1,0 +1,10 @@
+{
+ "_opis": "Stalni id vprašanj FS UL (data-fs.json; samo naključni id, nikoli isti kot v ids-manifest.json): active = id -> hash vsebine (informativno, osveži assign-ids.js), retired = id -> {datum, razlog}. Piše samo assign-ids.js. Glej CLAUDE.md.",
+ "active": {
+  "i43b13e8083": "11204b1b2588",
+  "i52cf2bf4d9": "6dd13db73a07",
+  "ib088271447": "72ef8960a9c9",
+  "idc80833f0c": "5d8e8c730880"
+ },
+ "retired": {}
+}
