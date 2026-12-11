@@ -33,7 +33,7 @@ const ALIAS = IDS.loadAlias();   // stari ključi statistike (samo EF); v sveže
 let DATA;
 try { DATA = privacyCheck(require('./regroup')(RAW)); } catch (e) { stop(e.message); }   // sklopi po temah (regroup.js)
 { // LINT VIROV: brez pripisov predavanj, vaj, pedagogov, učbenika, Canvasa, prosojnic (sources-lint.js, CLAUDE.md)
-  const { bad, unused: allUnused } = require('./sources-lint').sourceLint(DATA);
+  const { bad, unused: allUnused } = require('./sources-lint').sourceLint(DATA, (fac.privateNames || []).length ? [[new RegExp(fac.privateNames.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')), 'ime pedagoga (faculty privateNames)']] : []);
   const subjIds = new Set(DATA.flatMap((s) => s.subjects.map((su) => su.id)));
   const unused = allUnused.filter((a) => subjIds.has(a[0].split('/')[0]));   // izjeme drugih fakultet tu niso »neuporabljene«
   if (unused.length) console.warn('  ! sources-lint: neuporabljene izjeme (odstrani jih iz ALLOW):\n    ' + unused.map((a) => a[0] + ': ' + a[1]).join('\n    '));

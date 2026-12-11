@@ -78,10 +78,11 @@ function texts(data, cb) {
 }
 // izjema velja, če točen niz `at` na tej poti pokrije zadetek
 function covers(t, at, i, len) { for (let k = t.indexOf(at); k >= 0; k = t.indexOf(at, k + 1)) if (k <= i && i + len <= k + at.length) return true; return false; }
-function sourceLint(data) {
-  const bad = [], used = new Set();
+// extra: dodatna pravila fakultete (npr. imena pedagogov iz faculty/<id>.js privateNames), veljajo za vsa besedila
+function sourceLint(data, extra) {
+  const bad = [], used = new Set(), rules = RULES.concat(extra || []);
   texts(data, (p, t) => {
-    for (const [re, what, only] of RULES) {
+    for (const [re, what, only] of rules) {
       if (only && !p.startsWith(only)) continue;   // pravilo samo za en predmet
       const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); let m;
       while ((m = g.exec(t))) {

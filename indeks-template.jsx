@@ -4307,7 +4307,9 @@ function ProfileView({ user, soc, socErr, reload, go }) {
   async function saveProfile() {
     setSaving(true); setMsg(null);
     const lv = String(d.letnik || "");
-    const smer = SMER_YEARS.includes(lv) ? (SMERI.includes(d.smer) ? d.smer : "") : lv === "1" ? "" : d.smer;
+    // smer druge fakultete (profil je skupen), ki je uporabnik ni spremenil, ostane nedotaknjena
+    const keepOther = !!d.smer && d.smer === (p.smer || "") && !SMERI.includes(d.smer);
+    const smer = keepOther ? d.smer : SMER_YEARS.includes(lv) ? (SMERI.includes(d.smer) ? d.smer : "") : lv === "1" ? "" : d.smer;
     const { error } = await supabase.rpc("update_profile", { p_letnik: d.letnik ? +d.letnik : null, p_smer: smer, p_bio: d.bio });
     setSaving(false);
     if (error) { setMsg({ err: rpcErr(error) }); return; }
