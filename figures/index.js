@@ -8,10 +8,12 @@
 const fs = require('fs');
 const path = require('path');
 
-function load() {
+/* dir: mapa z moduli grafov (privzeto figures/ za EF; FS: figures/fs). Podmape se ne berejo. */
+function load(dir) {
+  const D = dir || __dirname;
   const figs = {}, attach = [], fills = {};
-  fs.readdirSync(__dirname).filter((f) => f.endsWith('.js') && f !== 'index.js' && f !== 'lib.js').sort().forEach((f) => {
-    const m = require(path.join(__dirname, f));
+  fs.readdirSync(D).filter((f) => f.endsWith('.js') && f !== 'index.js' && f !== 'lib.js').sort().forEach((f) => {
+    const m = require(path.join(D, f));
     Object.entries(m.figs || {}).forEach(([id, svg]) => {
       if (figs[id]) throw new Error('Graf ' + id + ' je definiran dvakrat (' + f + ')');
       figs[id] = svg;
@@ -22,8 +24,8 @@ function load() {
   return { figs, attach, fills };
 }
 
-function applyFigures(data) {
-  const { figs, attach, fills } = load();
+function applyFigures(data, dir) {
+  const { figs, attach, fills } = load(dir);
   const used = new Set();
   const bad = [];
   attach.forEach((a) => {

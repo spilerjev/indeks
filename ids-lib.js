@@ -10,7 +10,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const MANIFEST_PATH = path.join(__dirname, 'ids-manifest.json');
-const ALIAS_PATH = path.join(__dirname, 'qid-alias.json');
+const FS_MANIFEST_PATH = path.join(__dirname, 'ids-manifest-fs.json');   // FS UL (data-fs.json); glej faculty/fs.js
+const ALIAS_PATH = path.join(__dirname, 'qid-alias.json');                // samo EF
 
 /* Hash besedila - ENAK kot qid() v indeks-template.jsx (stari ključ statistike). */
 function qhash(text) {
@@ -33,7 +34,7 @@ function newId(taken) {
 const withId = (id, q) => { if (!ID_RE.test(id)) throw new Error('Neveljaven id vprašanja: ' + id); const { id: _old, ...rest } = q; return { id, ...rest }; };
 
 const readJson = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : d);
-const loadManifest = () => readJson(MANIFEST_PATH, null);
+const loadManifest = (p) => readJson(p || MANIFEST_PATH, null);
 const loadAlias = () => readJson(ALIAS_PATH, { alias: {}, copy: {} });
 
 /* Vsa vprašanja v data.json z mestom (pred regroup.js). */
@@ -68,9 +69,10 @@ function assignDeckIds(deck, oldDeck, taken, label) {
 }
 
 /* Zaščita (build.js in assign-ids.js): vrne seznam napak. */
-function checkIds(data, manifest, aliasFile) {
+function checkIds(data, manifest, aliasFile, names) {
   const err = [];
-  if (!manifest) return ['Ni ids-manifest.json (zaženi node assign-ids.js --init)'];
+  const N = { manifest: 'ids-manifest.json', data: 'data.json', cmd: 'node assign-ids.js', ...(names || {}) };
+  if (!manifest) return [`Ni ${N.manifest} (zaženi ${N.cmd}${N.cmd === 'node assign-ids.js' ? ' --init' : ''})`];
   const byId = {};
   eachQuestion(data, (q, where) => {
     if (!q.id) { err.push(`vprašanje brez id: ${where}`); return; }
@@ -80,8 +82,8 @@ function checkIds(data, manifest, aliasFile) {
     else if (!byId[q.id]) byId[q.id] = { c, where };
     if (manifest.retired && manifest.retired[q.id]) err.push(`uporabljen upokojen id ${q.id}: ${where}`);
   });
-  for (const id of Object.keys(manifest.active || {})) if (!byId[id] && !(manifest.retired || {})[id]) err.push(`id ${id} iz ids-manifest.json manjka v data.json (če je vprašanje res odstranjeno: node assign-ids.js --retire ${id} "razlog")`);
-  for (const id of Object.keys(byId)) if (!(manifest.active || {})[id]) err.push(`id ${id} ni v ids-manifest.json (zaženi node assign-ids.js): ${byId[id].where}`);
+  for (const id of Object.keys(manifest.active || {})) if (!byId[id] && !(manifest.retired || {})[id]) err.push(`id ${id} iz ${N.manifest} manjka v ${N.data} (če je vprašanje res odstranjeno: ${N.cmd} --retire ${id} "razlog")`);
+  for (const id of Object.keys(byId)) if (!(manifest.active || {})[id]) err.push(`id ${id} ni v ${N.manifest} (zaženi ${N.cmd}): ${byId[id].where}`);
   // ID kompleta mora biti enoličen v delu, ID dela v predmetu, ID predmeta v semestru (regroup.js podvojenega tiho izpusti)
   for (const sem of data) {
     const dup = (list, what) => { const s = new Set(); for (const x of list || []) { if (s.has(x.id)) err.push(`podvojen ID ${what}: ${x.id}`); s.add(x.id); } };
@@ -101,10 +103,43 @@ function checkIds(data, manifest, aliasFile) {
   return err;
 }
 
-/* Vsi že uporabljeni id (data.json + manifest + alias), da nov id ne trči. */
+/* Vsi že uporabljeni id (podatki + OBA manifesta (EF in FS) + alias), da nov id ne trči z nobeno fakulteto. */
 function takenIds(data) {
-  const m = loadManifest() || { active: {}, retired: {} }, a = loadAlias();
-  return new Set([...allIds(data), ...Object.keys(m.active || {}), ...Object.keys(m.retired || {}), ...Object.keys(a.alias || {})]);
+  const a = loadAlias(), out = new Set([...allIds(data), ...Object.keys(a.alias || {})]);
+  for (const p of [MANIFEST_PATH, FS_MANIFEST_PATH]) { const m = loadManifest(p) || {}; Object.keys(m.active || {}).forEach((x) => out.add(x)); Object.keys(m.retired || {}).forEach((x) => out.add(x)); }
+  return out;
+}
+/* Navzkrižno preverjanje fakultet (build.js za EF in FS, assign-ids.js): noben id vprašanja ni v obeh manifestih
+   (aktiven ali upokojen), FS id-ji so samo naključni ('i' + 10 hex; hash besedila bi lahko trčil s starimi EF ključi)
+   in niso stari ključi iz qid-alias.json. Brez ids-manifest-fs.json ni česa preverjati. */
+const FS_ID_RE = /^i[0-9a-f]{10}$/;
+function crossCheck(over) {   // over = { ef?, fs? }: manifest v pomnilniku (assign-ids.js pred zapisom)
+  const fsm = (over && over.fs) || loadManifest(FS_MANIFEST_PATH);
+  if (!fsm) return [];
+  const ef = (over && over.ef) || loadManifest(MANIFEST_PATH) || {}, a = loadAlias(), err = [];
+  const efIds = new Set([...Object.keys(ef.active || {}), ...Object.keys(ef.retired || {})]);
+  const old = new Set([...Object.keys(a.alias || {}), ...Object.keys(a.copy || {})]);
+  for (const id of [...Object.keys(fsm.active || {}), ...Object.keys(fsm.retired || {})]) {
+    if (efIds.has(id)) err.push(`id ${id} je v ids-manifest.json (EF) in v ids-manifest-fs.json (FS)`);
+    if (old.has(id)) err.push(`FS id ${id} je star ključ iz qid-alias.json`);
+    if (!FS_ID_RE.test(id)) err.push(`FS id ${id} ni naključen id (i + 10 šestnajstiških znakov)`);
+  }
+  return err;
+}
+/* FS: ID semestrov, predmetov, kompletov in kompletov kartic se začnejo s predpono (ločena statistika od EF). */
+function prefixCheck(data, pre) {
+  const err = [];
+  for (const sem of data) {
+    if (!String(sem.id).startsWith(pre)) err.push(`ID semestra ${sem.id} se ne začne s »${pre}«`);
+    for (const su of sem.subjects) {
+      if (!String(su.id).startsWith(pre)) err.push(`ID predmeta ${sem.id}/${su.id} se ne začne s »${pre}«`);
+      for (const p of su.parts) {
+        for (const d of p.decks || []) if (!String(d.id).startsWith(pre)) err.push(`ID kompleta ${sem.id}/${su.id}/${p.id}/${d.id} se ne začne s »${pre}«`);
+        for (const f of p.flashcards || []) if (!String(f.id).startsWith(pre)) err.push(`ID kartic ${sem.id}/${su.id}/${p.id}/${f.id} se ne začne s »${pre}«`);
+      }
+    }
+  }
+  return err;
 }
 /* upsert kompletov po ID z dodelitvijo id vprašanjem (namesto navadnega upsert v add-*-vsebina.js). */
 function upsertDecks(list, items, taken, label) {
@@ -115,4 +150,4 @@ function upsertDecks(list, items, taken, label) {
   }
 }
 
-module.exports = { takenIds, upsertDecks, qhash, canon, contentHash, newId, withId, ID_RE, eachQuestion, allIds, assignDeckIds, checkIds, loadManifest, loadAlias, MANIFEST_PATH, ALIAS_PATH };
+module.exports = { crossCheck, prefixCheck, FS_MANIFEST_PATH, FS_ID_RE, takenIds, upsertDecks, qhash, canon, contentHash, newId, withId, ID_RE, eachQuestion, allIds, assignDeckIds, checkIds, loadManifest, loadAlias, MANIFEST_PATH, ALIAS_PATH };

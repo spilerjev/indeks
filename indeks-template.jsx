@@ -15,6 +15,9 @@ import { createPortal } from "react-dom";
    Kartica:   { front, back }
    ========================================================================= */
 const DATA = __DATA_JSON__;
+/* Fakulteta svežnja (faculty/<id>.js, polje app): besedila uvodne strani in noge, smeri/programi, predpona nastavitev, KaTeX.
+   EF (/) in FS (/fs/) sta ločena svežnja iz te predloge; računi, statistika in Supabase so skupni. */
+const FACULTY = __FACULTY_JSON__;
 const FORMULAS = __FORMULAS_JSON__;
 const FIGS = __FIGS_JSON__;   // grafi v razlagah: id -> SVG (figures/*.js); vprašanje ima fig (v razlagi) ali givenFig (nad odgovori)
 function FigView({ id, bare }) {
@@ -23,6 +26,47 @@ function FigView({ id, bare }) {
   return <div className={"ix-fig ix-fade" + (bare ? " bare" : "")} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 const CHARS = __CHARACTERS_JSON__;        // liki in loadouti za bitko (characters.js)
+
+/* ---- Matematični zapis (KaTeX): samo svežnji s FACULTY.katex (FS). KaTeX naloži vstopna datoteka svežnja (dist/fs/preview-entry.jsx)
+   v window.katex; EF ga nima in ne razčlenjuje $ (EF vsebina ima navaden znak $). $...$ v vrstici, $$...$$ samostojno, \$ = znak $.
+   Isto pravilo preverja build.js (tex-lint.js), zato se vsak izraz prevede. ---- */
+const TEX_ON = !!FACULTY.katex;
+const TEX_RE = /\\\$|\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+const texCache = new Map();
+const texDec = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+function texSplit(s) {
+  const out = []; let last = 0, m;
+  const re = new RegExp(TEX_RE.source, "g");
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push({ text: s.slice(last, m.index) });
+    if (m[0] === "\\$") out.push({ text: "$" });
+    else out.push({ math: m[1] != null ? m[1] : m[2], display: m[1] != null });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push({ text: s.slice(last) });
+  return out;
+}
+const texHas = (s) => TEX_ON && typeof s === "string" && s.indexOf("$") >= 0 && typeof window !== "undefined" && !!window.katex;
+function texRender(src, display) {
+  const k = (display ? "D:" : "i:") + src;
+  let h = texCache.get(k);
+  if (h == null) {
+    try { h = window.katex.renderToString(src, { displayMode: display, throwOnError: false, output: "html" }); }
+    catch (e) { h = src.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    texCache.set(k, h);
+  }
+  return h;
+}
+/* navadno besedilo -> besedilo + izrazi (EF in besedilo brez $: nespremenjen niz) */
+function tx(s) {
+  if (!texHas(s)) return s;
+  return texSplit(s).map((seg, i) => (seg.math == null ? seg.text : <span key={i} className={seg.display ? "ix-tex ix-texd" : "ix-tex"} dangerouslySetInnerHTML={{ __html: texRender(seg.math, seg.display) }} />));
+}
+/* HTML (zapiski, given, namig, htmlExpl): izrazi samo v besedilu med oznakami */
+function texHtml(html) {
+  if (!texHas(html)) return html;
+  return html.split(/(<[^>]*>)/).map((run, i) => (i % 2 ? run : texSplit(run).map((seg) => (seg.math == null ? seg.text : texRender(texDec(seg.math), seg.display))).join(""))).join("");
+}
 
 const YEARS = [...new Set(DATA.map((s) => s.year))].sort();
 
@@ -34,13 +78,18 @@ const TIER = {
 };
 
 /* ---- obstojno shranjevanje napredka (localStorage + fallback) ---- */
+/* Nastavitve, ki so vezane na sveženj fakultete (/ in /fs/ si delita localStorage): pri FS dobijo predpono FACULTY.storePrefix
+   (indeks.year -> indeks.fs.year). Statistika (stats, qstat, mixuse, rankedseen, resume, readpos ...) je ključena po poteh z
+   ID-ji s predpono »fs-«, zato ostane skupna; prav tako tema, zvok, naprava in seja Supabase. */
+const STORE_LOCAL = ["indeks.year", "indeks.smer", "indeks.fold.v1", "indeks.news.v1"];
+const skey = (k) => (FACULTY.storePrefix && STORE_LOCAL.indexOf(k) >= 0 ? FACULTY.storePrefix + k.slice(7) : k);
 const store = (() => {
   let mem = {};
   let ok = false;
   try { localStorage.setItem("__ix_t", "1"); localStorage.removeItem("__ix_t"); ok = true; } catch (e) { ok = false; }
   return {
-    get(k, d) { try { if (ok) { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } } catch (e) {} return k in mem ? mem[k] : d; },
-    set(k, v) { try { if (ok) { localStorage.setItem(k, JSON.stringify(v)); return; } } catch (e) {} mem[k] = v; },
+    get(k, d) { k = skey(k); try { if (ok) { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } } catch (e) {} return k in mem ? mem[k] : d; },
+    set(k, v) { k = skey(k); try { if (ok) { localStorage.setItem(k, JSON.stringify(v)); return; } } catch (e) {} mem[k] = v; },
   };
 })();
 const STATS_KEY = "indeks.stats.v1";
@@ -52,7 +101,7 @@ const RESUME_KEY = "indeks.resume.v1";   // nedokončani kvizi (vrstni red vpra�
 const RANKED_N = 10;                     // ranked: število vprašanj
 const RANKED_SECONDS = 600;              // ranked: časovna omejitev (10 min)
 const RANKED_MIN_RUNS = 5;               // ranked: najmanj rešenih za uvrstitev na lestvico
-const RANKED_FORMULAS = ["stat", "stana"];  // ranked: brez slovarčka in formul, razen formul pri statistiki (statistični priročnik je dovoljen na izpitu)
+const RANKED_FORMULAS = FACULTY.rankedFormulas;  // ranked: brez slovarčka in formul, razen formul pri statistiki (statistični priročnik je dovoljen na izpitu)
 /* Fraunces nariše makron (ȳ, x̄) zamaknjen v desno čez oklepaj; v serifnih naslovih ga zamenjamo s kombinirano nadčrto U+0305, ki jo pisava postavi pravilno. */
 /* Vprašanja s trditvami v besedilu ("Kaj je pravilno? a) ... b) ... c) ...") - trditve prikažemo po vrsti, vsako v svoji vrstici. */
 function splitStem(stem) {
@@ -66,12 +115,12 @@ function splitStem(stem) {
 }
 function StemText({ text }) {
   const sp = splitStem(text);
-  if (!sp) return serifBars(text);
+  if (!sp) return tx(serifBars(text));
   return (
     <>
-      {sp.lead && <div style={{ marginBottom: 10 }}>{serifBars(sp.lead)}</div>}
+      {sp.lead && <div style={{ marginBottom: 10 }}>{tx(serifBars(sp.lead))}</div>}
       <div style={{ display: "grid", gap: 6, fontSize: 17, fontWeight: 500, lineHeight: 1.4 }}>
-        {sp.items.map((it) => <div key={it.k} style={{ display: "flex", gap: 10 }}><span style={{ color: "var(--terra)", fontWeight: 800, minWidth: 22 }}>{it.k})</span><span>{serifBars(it.text)}</span></div>)}
+        {sp.items.map((it) => <div key={it.k} style={{ display: "flex", gap: 10 }}><span style={{ color: "var(--terra)", fontWeight: 800, minWidth: 22 }}>{it.k})</span><span>{tx(serifBars(it.text))}</span></div>)}
       </div>
     </>
   );
@@ -560,7 +609,7 @@ function TermsGate({ user, onAccepted, onSignOut }) {
       <div className="ix-card" style={{ padding: 24 }}>
         <div className="ix-serif" style={{ fontWeight: 800, fontSize: 22, marginBottom: 8 }}>{had ? "Posodobili smo pogoje" : "Pogoji uporabe in zasebnost"}</div>
         <div style={{ color: "var(--ink2)", fontSize: 14.5, lineHeight: 1.55 }}>
-          {had ? "Pogoje uporabe in politiko zasebnosti smo dopolnili" : "Pred nadaljevanjem potrdi pogoje uporabe in politiko zasebnosti"} (različica {termsDate(TERMS_VERSION)}). Podrobnosti so v povezavah spodaj. indeks. ni povezan z EF UL, vsebina pa je študijska pomoč brez jamstva za pravilnost.
+          {had ? "Pogoje uporabe in politiko zasebnosti smo dopolnili" : "Pred nadaljevanjem potrdi pogoje uporabe in politiko zasebnosti"} (različica {termsDate(TERMS_VERSION)}). Podrobnosti so v povezavah spodaj. {FACULTY.termsNote}, vsebina pa je študijska pomoč brez jamstva za pravilnost.
         </div>
         <div style={{ display: "grid", gap: 6, margin: "14px 0 4px", fontSize: 14.5 }}>
           <a href="#/pogoji" target="_blank" rel="noopener" style={linkBtn}>Preberi pogoje uporabe</a>
@@ -1262,7 +1311,7 @@ function deckStats(stats, key) {
 
 /* Slovarček pojmov — samodejno zaznan v besedilu vprašanja/možnosti/razlage.
    t = prikaz, s = mala iskalna osnova (zajame tudi sklone), d = razlaga. */
-const GLOSSARY = [
+const GLOSSARY_ALL = [
   { t: "Absentizem", s: "absentiz", d: "Odsotnost z dela." },
   { t: "Fluktuacija", s: "fluktuacij", d: "Odhajanje oz. menjava zaposlenih v organizaciji." },
   { t: "Kohezivnost", s: "kohezivn", d: "Stopnja medsebojne naklonjenosti članov in motiviranosti, da ostanejo v skupini." },
@@ -1747,6 +1796,8 @@ const GLOSSARY = [
   { t: "Halucinacija", s: "halucinacij", subj: "inf", d: "Jezikovni model poda statistično verjeten, a netočen odgovor; lastnost, ne hrošč." },
   { t: "Token / embedding", s: "embedding", subj: "inf", d: "Token = kos besedila; embedding = številska predstavitev pomena (king − man + woman ≈ queen)." },
 ];
+/* Slovarček svežnja: vnosi brez fac so EF; vnos za FS nosi fac: "fs" (in subj: "fs-..."). */
+const GLOSSARY = GLOSSARY_ALL.filter((g) => (g.fac || "ef") === FACULTY.id);
 
 function mixDecksOf(p) {
   const out = [];
@@ -1914,7 +1965,7 @@ export default function App() {
     if (!soc) { seenCh.current = null; return; }
     const cur = {}; (soc.challenges || []).forEach((c) => { cur[c.id] = c.status; });
     if (seenCh.current) {
-      const hit = (soc.challenges || []).find((c) => c.status === "accepted" && (c.my_status === "host" || c.my_status === "accepted") && seenCh.current[c.id] === "pending");
+      const hit = (soc.challenges || []).find((c) => c.status === "accepted" && (c.my_status === "host" || c.my_status === "accepted") && seenCh.current[c.id] === "pending" && !foreignCh(c));
       const r = routeRef.current;
       if (hit && !(r.view === "duel" && r.id === hit.id)) setRoute({ view: "duel", id: hit.id });
     }
@@ -1928,7 +1979,7 @@ export default function App() {
     const sig = userId + "|" + (p.letnik || "") + "|" + (p.smer || "");
     if (appliedProfile.current === sig) return;
     appliedProfile.current = sig;
-    store.set("indeks.smer", p.smer || "");
+    if (!FACULTY.smerHard || smerKey(p.smer)) store.set("indeks.smer", p.smer || "");
     const y = +p.letnik;
     if (YEARS.includes(y) && y !== storedYear()) { store.set("indeks.year", y); if (route.view === "home" || route.view === "welcome") setRoute({ view: "home", year: y }); }
   }, [soc && soc.profile && soc.profile.letnik, soc && soc.profile && soc.profile.smer, userId]); // eslint-disable-line
@@ -2046,9 +2097,9 @@ function FormulaDock({ subjId }) {
                 <div className="ix-formgroup">{g.g}</div>
                 {g.items.map((it) => (
                   <div key={it.n} className="ix-formitem">
-                    <div className="ix-formname">{it.n}</div>
-                    <div className="ix-formf">{it.f}</div>
-                    {it.d && <div className="ix-formd">{it.d}</div>}
+                    <div className="ix-formname">{tx(it.n)}</div>
+                    <div className="ix-formf">{tx(it.f)}</div>
+                    {it.d && <div className="ix-formd">{tx(it.d)}</div>}
                   </div>
                 ))}
               </section>
@@ -2061,10 +2112,7 @@ function FormulaDock({ subjId }) {
 }
 
 /* ---- UVODNA STRAN: pozdrav, izbira letnika, viri, avtorske pravice (vidna tudi brez prijave) ---- */
-const YEAR_INFO = {
-  1: { title: "1. letnik", sub: "UPEŠ · 2025/26", sources: "snov predmetov 1. letnika UPEŠ (2025/26): avtorjevi lastni zapiski in naloge, sestavljene v slogu kolokvijev in izpitov" },
-  2: { title: "2. letnik", sub: "UPEŠ · 2026/27 · sproti dopolnjeno", sources: "snov predmetov 2. letnika UPEŠ (2026/27): avtorjevi lastni zapiski in naloge, sestavljene v slogu kolokvijev in izpitov" },
-};
+const YEAR_INFO = FACULTY.yearInfo;
 const yearTotals = (y) => {
   const subs = DATA.filter((s) => s.year === y).flatMap((s) => s.subjects);
   return { subjects: subs.length, q: subs.reduce((n, s) => n + subjQ(s), 0), cards: subs.reduce((n, s) => n + subjCards(s), 0) };
@@ -2079,7 +2127,7 @@ function Welcome({ user, go }) {
       <div className="ix-fade" style={{ marginBottom: 28 }}>
         <div className="ix-chip" style={{ color: "var(--terra)", marginBottom: 10 }}>{hello}</div>
         <h1 className="ix-serif" style={{ fontSize: 40, fontWeight: 900, lineHeight: 1.04, letterSpacing: "-.025em", margin: 0 }}>
-          Študijski pripomoček<br /><span style={{ color: "var(--terra)" }}>za študente EF UL.</span>
+          Študijski pripomoček<br /><span style={{ color: "var(--terra)" }}>{FACULTY.heroSub}</span>
         </h1>
         <p style={{ color: "var(--ink2)", marginTop: 12, fontSize: 15, maxWidth: 560, lineHeight: 1.55 }}>
           Zapiski, kvizi z razlagami, računske naloge in kartice, razdeljeni po predmetih in kolokvijih.
@@ -2106,19 +2154,26 @@ function Welcome({ user, go }) {
         })}
       </div>
 
+      {FACULTY.links.length > 0 && (
+        <div className="ix-fade" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", margin: "-18px 0 28px", fontSize: 13.5, color: "var(--ink2)" }}>
+          <span>{FACULTY.name} · drugi deli indeks.:</span>
+          {FACULTY.links.map((l) => <a key={l.href} href={l.href} className="ix-pill" style={{ textDecoration: "none" }}>{l.label} →</a>)}
+        </div>
+      )}
+
       <section className="ix-fade ix-card" style={{ padding: "18px 20px", marginBottom: 14, animationDelay: "160ms" }}>
         <div className="ix-sec" style={{ color: "var(--teal)" }}><FileText size={14} /> Od kod je snov</div>
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, lineHeight: 1.6, color: "var(--ink2)" }}>
           {YEARS.map((y) => YEAR_INFO[y] && <li key={y}><b style={{ color: "var(--ink)" }}>{y}. letnik:</b> {YEAR_INFO[y].sources}.</li>)}
           <li>Vprašanja, razlage in povzetke je pripravil avtor s pomočjo umetne inteligence. Lahko se zmotijo - pri dvomu preveri v uradnem gradivu predmeta.</li>
-          <li>indeks. je neuraden študentski pripomoček in ni povezan z Ekonomsko fakulteto UL. Ne nadomešča predavanj, vaj in uradnega gradiva.</li>
+          <li>{FACULTY.notAffiliated}</li>
         </ul>
       </section>
 
       <section className="ix-fade ix-card" style={{ padding: "18px 20px", animationDelay: "220ms" }}>
         <div className="ix-sec" style={{ color: "var(--terra)" }}><GraduationCap size={14} /> Kdo stoji za tem</div>
         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "var(--ink2)" }}>
-          indeks. je naredil <b style={{ color: "var(--ink)" }}>Leon Špiler</b>, študent UPEŠ na EF UL (smer Bančni in finančni management),
+          indeks. je naredil <b style={{ color: "var(--ink)" }}>Leon Špiler</b>, {FACULTY.author},
           najprej za lastno učenje. Napako ali predlog sporoči na{" "}
           <ContactLink style={{ color: "var(--terra)", fontWeight: 700 }}>{TERMS_CONTACT}</ContactLink> ali na Instagramu{" "}
           <a href="https://instagram.com/spilerjev" target="_blank" rel="noopener noreferrer" style={{ color: "var(--terra)", fontWeight: 700 }}>@spilerjev</a>.
@@ -2179,7 +2234,7 @@ function Footer() {
         <a href="#/pogoji" style={link}>Pogoji uporabe</a>
         <a href="#/zasebnost" style={link}>Zasebnost</a>
         <ContactLink style={link}>Kontakt</ContactLink>
-        <span>Neuraden pripomoček, ni povezan z EF UL.</span>
+        <span>{FACULTY.footerNote}</span>
       </span>
     </footer>
   );
@@ -2203,7 +2258,7 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
             {PHOTOS_ON && photo ? <Pic photo={photo} name={profileName} size={20} /> : BATTLE_ON && charId ? <CharArt id={charId} size={20} /> : <UserRound size={14} />}<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profileName || displayName(user)}</span>
             {badge > 0 && <span className="ix-badge">{badge}</span>}
           </button>
-        : <span className="ix-chip" style={{ marginLeft: "auto" }}>EF · UPEŠ</span>}
+        : <span className="ix-chip" style={{ marginLeft: "auto" }}>{FACULTY.chip}</span>}
       <button onClick={onNews} className="ix-hbtn" aria-label={newsCount > 0 ? "Kaj je novega, neprebranih: " + newsCount : "Kaj je novega"} title="Kaj je novega"
         style={{ position: "relative", background: newsOn ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: newsOn ? "var(--paper)" : "var(--ink)" }}>
         <Bell size={17} />
@@ -2246,7 +2301,9 @@ const newsReadLocal = () => new Set(((store.get(NEWS_KEY, {}) || {}).read || [])
 const newsTime = (n) => new Date(n.date + "T12:00:00").getTime();
 const newsRelevant = (n, year) => (!n.year || n.year === year) && Date.now() - newsTime(n) < NEWS_FRESH_DAYS * 864e5;
 const fmtNewsDate = (d) => { const x = new Date(d + "T12:00:00"); return x.getDate() + ". " + (x.getMonth() + 1) + ". " + x.getFullYear(); };
-function pushNewsRead(ids) { supabase.auth.updateUser({ data: { news_read: [...ids] } }).then(({ error }) => { if (error) console.warn("indeks novice: " + error.message); }); }
+const newsOwn = (id) => (FACULTY.id === "ef" ? !/^fs-/.test(id) : String(id).indexOf(FACULTY.id + "-") === 0);
+let NEWS_CLOUD_OTHER = [];   // prebrane novice drugih fakultet na računu: ob zapisu ostanejo
+function pushNewsRead(ids) { supabase.auth.updateUser({ data: { news_read: [...ids, ...NEWS_CLOUD_OTHER] } }).then(({ error }) => { if (error) console.warn("indeks novice: " + error.message); }); }
 function useNews(userId, year) {
   const [read, setRead] = useState(newsReadLocal);
   useEffect(() => {
@@ -2254,7 +2311,9 @@ function useNews(userId, year) {
     let off = false;
     supabase.auth.getUser().then(({ data }) => {
       if (off || !data || !data.user) return;
-      const cloud = ((data.user.user_metadata || {}).news_read || []).filter((id) => NEWS_IDS.has(id));
+      const raw = (data.user.user_metadata || {}).news_read || [];
+      NEWS_CLOUD_OTHER = raw.filter((id) => !newsOwn(id));
+      const cloud = raw.filter((id) => NEWS_IDS.has(id));
       const local = newsReadLocal();
       const all = new Set([...local, ...cloud]);
       store.set(NEWS_KEY, { read: [...all] }); setRead(all);
@@ -2345,6 +2404,7 @@ function YearSwitch({ year, setYear }) {
 }
 
 function Home({ go, stats, year, setYear, comm, userId, news }) {
+  const [, bumpSmer] = useState(0);
   const agg = aggregate(stats, year);
   const sems = yearSems(year);
   return (
@@ -2359,6 +2419,12 @@ function Home({ go, stats, year, setYear, comm, userId, news }) {
       </div>
 
       {YEARS.length > 1 && <div className="ix-fade" style={{ marginBottom: 22 }}><YearSwitch year={year} setYear={setYear} /></div>}
+      {SMER_WITH_DATA.length > 1 && (
+        <div className="ix-fade" style={{ marginBottom: 22, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <span className="ix-chip">Program:</span>
+          {SMER_WITH_DATA.map((k) => <button key={k} className={"ix-pill" + (mySmer() === k ? " on" : "")} aria-pressed={mySmer() === k} onClick={() => { store.set("indeks.smer", k.toUpperCase()); bumpSmer((x) => x + 1); }}>{FACULTY.smerLabels[k] || k}</button>)}
+        </div>
+      )}
 
       {!mySmer() && DATA.some((s) => s.year === year && s.subjects.some((su) => su.smer)) && (
         <section className="ix-card ix-fade" style={{ padding: "14px 18px", marginBottom: 18, borderLeft: "3px solid var(--terra)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
@@ -3008,8 +3074,8 @@ function WrongReview({ wrong }) {
       <div style={{ display: "grid", gap: 10 }}>
         {wrong.map((w, k) => (
           <div key={k} className="ix-card" style={{ padding: 15 }}>
-            <div style={{ fontWeight: 600, marginBottom: 8, fontSize: 15 }}>{w.q}</div>
-            {w.given && <div style={{ fontSize: 13, color: "var(--ink2)", marginBottom: 8, lineHeight: 1.5, overflowX: "auto" }} dangerouslySetInnerHTML={{ __html: w.given }} />}
+            <div style={{ fontWeight: 600, marginBottom: 8, fontSize: 15 }}>{tx(w.q)}</div>
+            {w.given && <div style={{ fontSize: 13, color: "var(--ink2)", marginBottom: 8, lineHeight: 1.5, overflowX: "auto" }} dangerouslySetInnerHTML={{ __html: texHtml(w.given) }} />}
             {w.givenFig && !w.fig && <FigView id={w.givenFig} />}
             {w.type === "match" ? (
               <div style={{ display: "grid", gap: 4 }}>
@@ -3034,14 +3100,14 @@ function WrongReview({ wrong }) {
               </div>
             ) : (
               <>
-                <Row icon={<XCircle size={15} color="var(--red)" />} text={w.options[w.picked]} c="var(--red)" />
-                <Row icon={<CheckCircle2 size={15} color="var(--teal)" />} text={w.options[w.correct]} c="var(--teal)" />
+                <Row icon={<XCircle size={15} color="var(--red)" />} text={tx(w.options[w.picked])} c="var(--red)" />
+                <Row icon={<CheckCircle2 size={15} color="var(--teal)" />} text={tx(w.options[w.correct])} c="var(--teal)" />
               </>
             )}
-            {w.type !== "match" && w.wrong && w.wrong[w.options[w.picked]] && <div style={{ fontSize: 13, color: "var(--ink2)", marginTop: 6 }}><b style={{ color: "var(--ink)" }}>Zakaj ne ta:</b> {w.wrong[w.options[w.picked]]}</div>}
+            {w.type !== "match" && w.wrong && w.wrong[w.options[w.picked]] && <div style={{ fontSize: 13, color: "var(--ink2)", marginTop: 6 }}><b style={{ color: "var(--ink)" }}>Zakaj ne ta:</b> {tx(w.wrong[w.options[w.picked]])}</div>}
             {w.fig && <div style={{ marginTop: 8 }}><FigView id={w.fig} /></div>}
-            {w.explanation && <div style={{ fontSize: 13.5, color: "var(--ink2)", marginTop: 6, lineHeight: 1.5 }}>{w.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: w.explanation }} /> : w.explanation}</div>}
-            {w.more && <div style={{ fontSize: 13, color: "var(--ink2)", marginTop: 6, paddingTop: 6, borderTop: "1px solid var(--line)", lineHeight: 1.5 }}>{w.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: w.more }} /> : w.more}</div>}
+            {w.explanation && <div style={{ fontSize: 13.5, color: "var(--ink2)", marginTop: 6, lineHeight: 1.5 }}>{w.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: texHtml(w.explanation) }} /> : tx(w.explanation)}</div>}
+            {w.more && <div style={{ fontSize: 13, color: "var(--ink2)", marginTop: 6, paddingTop: 6, borderTop: "1px solid var(--line)", lineHeight: 1.5 }}>{w.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: texHtml(w.more) }} /> : tx(w.more)}</div>}
           </div>
         ))}
       </div>
@@ -3525,11 +3591,11 @@ function QuizView({ route, go, record, userId, duel }) {
 
       {q.hint && (
         <div className="ix-card" style={{ padding: "10px 13px", marginBottom: 16, fontSize: 13, lineHeight: 1.5, color: "var(--ink2)", borderLeft: "3px solid var(--teal)", background: "var(--paper2)" }}>
-          <b style={{ color: "var(--ink)" }}>Namig:</b> <span dangerouslySetInnerHTML={{ __html: q.hint }} />
+          <b style={{ color: "var(--ink)" }}>Namig:</b> <span dangerouslySetInnerHTML={{ __html: texHtml(q.hint) }} />
         </div>
       )}
       {q.given && (
-        <div className="ix-card" style={{ padding: "13px 15px", marginBottom: 18, fontSize: 14, lineHeight: 1.5, overflowX: "auto" }} dangerouslySetInnerHTML={{ __html: q.given }} />
+        <div className="ix-card" style={{ padding: "13px 15px", marginBottom: 18, fontSize: 14, lineHeight: 1.5, overflowX: "auto" }} dangerouslySetInnerHTML={{ __html: texHtml(q.given) }} />
       )}
       {q.givenFig && FIGS[q.givenFig] && (
         <div className="ix-card" style={{ padding: "12px 12px 6px", marginBottom: 18 }}><FigView id={q.givenFig} bare /></div>
@@ -3553,7 +3619,7 @@ function QuizView({ route, go, record, userId, duel }) {
                 return (
                   <button key={t} className="ix-opt" disabled={answered} onClick={() => setMSel((s) => (s === t ? null : t))} style={{ ...st, textAlign: "left" }}>
                     <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ flex: 1, fontWeight: 600, fontSize: 14 }}>{p.term}</span>
+                      <span style={{ flex: 1, fontWeight: 600, fontSize: 14 }}>{tx(p.term)}</span>
                       {mMap[t] != null && <span style={{ fontSize: 12, fontWeight: 800, color: answered ? (mMap[t] === t ? "var(--teal)" : "var(--red)") : "var(--terra)" }}>→ {q.defOrder.indexOf(mMap[t]) + 1}</span>}
                     </span>
                   </button>
@@ -3567,7 +3633,7 @@ function QuizView({ route, go, record, userId, duel }) {
                   style={{ textAlign: "left" }}>
                   <span style={{ display: "flex", gap: 8 }}>
                     <span style={{ fontWeight: 800, color: "var(--ink2)", fontSize: 12 }}>{slot + 1}</span>
-                    <span style={{ flex: 1, fontSize: 13 }}>{q.pairs[origIdx].def}</span>
+                    <span style={{ flex: 1, fontSize: 13 }}>{tx(q.pairs[origIdx].def)}</span>
                   </span>
                 </button>
               ))}
@@ -3649,7 +3715,7 @@ function QuizView({ route, go, record, userId, duel }) {
             <button key={idx} className={"ix-opt" + (!answered && idx === cur ? " kbsel" : "")} disabled={answered || idx === hideOpt} onClick={() => choose(idx)} style={st}>
               <span style={{ display: "flex", alignItems: "center", gap: 11 }}>
                 <span style={{ fontWeight: 700, color: "var(--ink2)", fontSize: 13 }}><span className="ix-optkey-letter">{"ABCDEF"[idx]}</span><kbd className="ix-kbd ix-optkey-num">{idx + 1}</kbd></span>
-                <span style={{ flex: 1 }}>{opt}</span>
+                <span style={{ flex: 1 }}>{tx(opt)}</span>
                 {answered && idx === q.correct && <CheckCircle2 size={18} color="var(--teal)" />}
                 {answered && idx === picked && idx !== q.correct && <XCircle size={18} color="var(--red)" />}
               </span>
@@ -3677,20 +3743,20 @@ function QuizView({ route, go, record, userId, duel }) {
         <div className="ix-fade" style={{ marginTop: 18 }}>
           {!exam && wrongExpl && (
             <div className="ix-card" style={{ padding: 14, fontSize: 13.5, color: "var(--ink2)", marginBottom: 14, borderLeft: "3px solid var(--red)" }}>
-              <b style={{ color: "var(--ink)" }}>Zakaj ne ta odgovor:</b> {wrongExpl}
+              <b style={{ color: "var(--ink)" }}>Zakaj ne ta odgovor:</b> {tx(wrongExpl)}
             </div>
           )}
           {!exam && (q.explanation || (q.fig && FIGS[q.fig])) && (
             <div className="ix-card" style={{ padding: 14, fontSize: 14, color: "var(--ink2)", marginBottom: 14, lineHeight: 1.55 }}>
               {q.fig && <FigView id={q.fig} />}
-              {q.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: q.explanation }} /> : q.explanation}
+              {q.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: texHtml(q.explanation) }} /> : tx(q.explanation)}
               {q.more && (
                 <>
                   <button onClick={() => setMoreOpen((o) => !o)}
                     style={{ background: "none", border: "none", padding: 0, marginTop: 8, cursor: "pointer", color: "var(--terra)", fontWeight: 600, fontSize: 13, display: "flex", alignItems: "center", gap: 5 }}>
                     {moreOpen ? "Skrij" : "Preberi več"} <ChevronDown size={14} style={{ transform: moreOpen ? "rotate(180deg)" : "none", transition: "transform .18s" }} />
                   </button>
-                  {moreOpen && <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--line)", lineHeight: 1.55 }}>{q.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: q.more }} /> : q.more}</div>}
+                  {moreOpen && <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--line)", lineHeight: 1.55 }}>{q.htmlExpl ? <span dangerouslySetInnerHTML={{ __html: texHtml(q.more) }} /> : tx(q.more)}</div>}
                 </>
               )}
             </div>
@@ -3745,13 +3811,17 @@ const PHOTOS_ON = false;  // profilne slike (naložene fotografije): izklopljene
 const ONLY_CLASSIC = !BATTLE_ON && !BASIC_ON;   // izbira načina se ne prikaže
 const isBattle = (mode) => mode === "basic" || mode === "battle";   // oba bojna načina (HP)
 const LETNIK_LABELS = { 1: "1. letnik", 2: "2. letnik", 3: "3. letnik", 4: "1. letnik mag.", 5: "2. letnik mag." };
-const SMERI = ["Poslovna", "Ekonomska"];                 // smeri od 2. letnika naprej (1. letnik je skupen)
-const smerKey = (s) => (s || "").toLowerCase().startsWith("ekonom") ? "ekonomska" : (s || "").toLowerCase().startsWith("poslov") ? "poslovna" : null;
-const mySmer = () => smerKey(store.get("indeks.smer", ""));
+const SMERI = FACULTY.smeri;                 // EF: smeri od 2. letnika naprej (1. letnik je skupen); FS: programa RRP/PAP od 1. letnika
+const SMER_YEARS = FACULTY.smerYears.map(String);
+const smerKey = (s) => { const l = (s || "").toLowerCase(); const m = FACULTY.smerMatch.find(([pre]) => l.startsWith(pre)); return m ? m[1] : null; };
+/* Izbrana smer/program. FACULTY.smerHard (FS): program je trd filter; brez izbire (ali s smerjo druge fakultete v profilu) velja smerDefault. */
+const mySmer = () => smerKey(store.get("indeks.smer", "")) || (FACULTY.smerHard ? FACULTY.smerDefault : null);
 const subjVisible = (su) => !su.smer || !mySmer() || su.smer === mySmer();
 /* Semestri letnika s predmeti, ki ustrezajo izbrani smeri (neoznačena vsebina se vidi vsem). */
 const yearSems = (year) => DATA.filter((s) => s.year === year && (!s.smer || !mySmer() || s.smer === mySmer())).map((s) => ({ ...s, subjects: s.subjects.filter(subjVisible) })).filter((s) => s.subjects.length);
-const SMER_SUGGEST = ["UPEŠ", "VPŠ", "Bančni in finančni management", "Računovodstvo in revizija", "Trženje", "Management", "Mednarodno poslovanje", "Poslovna informatika", "Podjetništvo", "Poslovna logistika", "Turizem", "Ekonomija", "Denar in finance"];
+const SMER_SUGGEST = FACULTY.smerSuggest;
+/* FS: programi z vsebino (za izbiro na domači strani; z enim samim programom izbire ni). */
+const SMER_WITH_DATA = FACULTY.smerHard ? [...new Set(DATA.flatMap((s) => [s.smer, ...s.subjects.map((su) => su.smer)]).filter(Boolean))] : [];
 const charById = (id) => (id === "basic" ? CHARS.BASIC : CHARS.CHARACTERS.find((c) => c.id === id)) || CHARS.CHARACTERS[0];
 const itemById = (id) => CHARS.ITEMS.find((p) => p.id === id) || null;
 const ACTIVE_ABILITIES = ["stimulus", "allin", "tariff", "cheat"];
@@ -3794,7 +3864,7 @@ function CharArt({ id, size, style }) {
   useEffect(() => { setOk(true); }, [id]);
   const box = { width: size, height: size, borderRadius: Math.round(size * 0.28), flexShrink: 0, ...(style || {}) };
   if (!ok) return <span title={c.name} style={{ ...box, background: "var(--ink)", color: "var(--paper)", display: "grid", placeItems: "center", fontFamily: "'Fraunces',serif", fontWeight: 900, fontSize: Math.round(size * 0.42), lineHeight: 1 }}>{c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2)}</span>;
-  return <img src={"liki/" + c.id + ".png"} alt={c.name} title={c.name} onError={() => setOk(false)} style={{ ...box, objectFit: "cover", background: "var(--paper2)", border: "1px solid var(--line)", display: "block" }} />;
+  return <img src={FACULTY.assetBase + "liki/" + c.id + ".png"} alt={c.name} title={c.name} onError={() => setOk(false)} style={{ ...box, objectFit: "cover", background: "var(--paper2)", border: "1px solid var(--line)", display: "block" }} />;
 }
 /* Napaka RPC v slovenščini; če tabel/funkcij še ni, povej, katero SQL datoteko je treba zagnati. */
 function rpcErr(error, fallback) {
@@ -3812,6 +3882,13 @@ function duelQidLegacy(q) {
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
   return "d" + (h >>> 0).toString(36);
 }
+/* Fakulteta dela po ključu sem/predmet/del: FS semestri se začnejo s »fs-«, vse ostalo je EF. Match iz druge fakultete
+   se v tem svežnju ne da igrati (partByKey vrne null), zato ga pokažemo s povezavo na sveženj te fakultete. */
+const FAC_PATH = { ef: "/", fs: "/fs/" };
+const FAC_NAME = { ef: "Ekonomija", fs: "Strojništvo" };
+const keyFac = (key) => (/^fs-/.test(key || "") ? "fs" : "ef");
+const foreignCh = (c) => !!c && keyFac(c.part_key) !== FACULTY.id;
+const duelHref = (c) => FAC_PATH[keyFac(c.part_key)] + "#/izziv/" + c.id;
 const partByKey = (key) => {
   const [semId, subjId, partId] = (key || "").split("/");
   const sem = DATA.find((s) => s.id === semId); const subj = sem && sem.subjects.find((s) => s.id === subjId); const part = subj && subj.parts.find((p) => p.id === partId);
@@ -3846,6 +3923,7 @@ async function createChallenge(opponentIds, sem, subj, part, mode, winId) {
 }
 /* Vprašanja matcha iz shranjenih ID-jev (vsi igralci dobijo ista, v istem vrstnem redu). */
 function resolveDuel(st) {
+  if (keyFac(st.part_key) !== FACULTY.id) return { error: "Ta match je iz drugega dela indeks. (" + FAC_NAME[keyFac(st.part_key)] + "), zato ga tukaj ni mogoče igrati.", foreign: duelHref({ part_key: st.part_key, id: st.id }) };
   const loc = partByKey(st.part_key);
   if (!loc) return { error: "Tega dela ni več v aplikaciji." };
   const byId = {};
@@ -4171,10 +4249,10 @@ function SocialBanner({ soc, route, go, reload }) {
           </div>
           {c.status === "pending" ? (
             <span style={{ display: "flex", gap: 6 }}>
-              <button onClick={() => respond(c, true)} disabled={busy === c.id} className="ix-pill on"><Check size={13} style={{ verticalAlign: -2 }} /> Sprejmi</button>
+              {foreignCh(c) ? <a href={duelHref(c)} className="ix-pill on" style={{ textDecoration: "none" }}>Odpri ({FAC_NAME[keyFac(c.part_key)]})</a> : <button onClick={() => respond(c, true)} disabled={busy === c.id} className="ix-pill on"><Check size={13} style={{ verticalAlign: -2 }} /> Sprejmi</button>}
               <button onClick={() => respond(c, false)} disabled={busy === c.id} className="ix-pill bad">Zavrni</button>
             </span>
-          ) : <span style={{ display: "flex", gap: 6 }}><button onClick={() => go({ view: "duel", id: c.id })} className="ix-pill on">Odpri</button><button onClick={async () => { if (!(await ixConfirm({ title: "Zapusti match", text: "Zapustim ta match? Zate se ne šteje.", ok: "Zapusti", danger: true }))) return; setBusy(c.id); await supabase.rpc("abandon_challenge", { p_id: c.id }); setBusy(null); reload(); }} disabled={busy === c.id} className="ix-pill" title="Zapusti match">Zapusti</button></span>}
+          ) : <span style={{ display: "flex", gap: 6 }}>{foreignCh(c) ? <a href={duelHref(c)} className="ix-pill on" style={{ textDecoration: "none" }}>Odpri ({FAC_NAME[keyFac(c.part_key)]})</a> : <button onClick={() => go({ view: "duel", id: c.id })} className="ix-pill on">Odpri</button>}<button onClick={async () => { if (!(await ixConfirm({ title: "Zapusti match", text: "Zapustim ta match? Zate se ne šteje.", ok: "Zapusti", danger: true }))) return; setBusy(c.id); await supabase.rpc("abandon_challenge", { p_id: c.id }); setBusy(null); reload(); }} disabled={busy === c.id} className="ix-pill" title="Zapusti match">Zapusti</button></span>}
         </div>
       ))}
     </div>
@@ -4228,7 +4306,7 @@ function ProfileView({ user, soc, socErr, reload, go }) {
   async function saveProfile() {
     setSaving(true); setMsg(null);
     const lv = String(d.letnik || "");
-    const smer = lv === "1" ? "" : (lv === "2" || lv === "3") ? (SMERI.includes(d.smer) ? d.smer : "") : d.smer;
+    const smer = SMER_YEARS.includes(lv) ? (SMERI.includes(d.smer) ? d.smer : "") : lv === "1" ? "" : d.smer;
     const { error } = await supabase.rpc("update_profile", { p_letnik: d.letnik ? +d.letnik : null, p_smer: smer, p_bio: d.bio });
     setSaving(false);
     if (error) { setMsg({ err: rpcErr(error) }); return; }
@@ -4338,13 +4416,13 @@ function ProfileView({ user, soc, socErr, reload, go }) {
               </select>
             </label>
             <div style={{ fontSize: 12.5, color: "var(--ink2)", marginTop: -4 }}>Letnik iz profila je tvoj privzeti letnik: app se ob prijavi odpre na njem.</div>
-            {(String(d.letnik) === "2" || String(d.letnik) === "3") ? (
+            {SMER_YEARS.includes(String(d.letnik)) ? (
               <label style={{ fontSize: 13, color: "var(--ink2)", display: "grid", gap: 4 }}>Smer
                 <select className="ix-input" value={SMERI.includes(d.smer) ? d.smer : ""} onChange={(e) => setD({ ...d, smer: e.target.value })}>
                   <option value="">—</option>
-                  {SMERI.map((sm) => <option key={sm} value={sm}>{sm}</option>)}
+                  {SMERI.map((sm) => <option key={sm} value={sm}>{FACULTY.smerLabels[smerKey(sm)] || sm}</option>)}
                 </select>
-                <span style={{ fontSize: 12 }}>Vsebina, ki velja samo za eno smer, se pokaže le izbrani smeri.</span>
+                <span style={{ fontSize: 12 }}>{FACULTY.smerHard ? "Vidiš samo predmete izbranega programa. Smer v profilu je skupna vsem fakultetam v indeks." : "Vsebina, ki velja samo za eno smer, se pokaže le izbrani smeri."}</span>
               </label>
             ) : String(d.letnik) === "1" ? (
               <div style={{ fontSize: 12.5, color: "var(--ink2)" }}>1. letnik je skupen za obe smeri; smer izbereš, ko nastaviš 2. ali 3. letnik.</div>
@@ -4434,7 +4512,7 @@ function ProfileView({ user, soc, socErr, reload, go }) {
           <div key={c.id} className="ix-row">
             <Swords size={16} color="var(--terra)" />
             <span style={{ flex: 1, fontSize: 14 }}><b>{c.host}</b> te vabi: {SIZE_LABEL[c.size]} · {MODE_LABEL[c.mode]} <span style={{ color: "var(--ink2)" }}>· {c.part_name}</span></span>
-            <button onClick={() => rpc("respond_challenge", { p_id: c.id, p_accept: true }, () => go({ view: "duel", id: c.id }))} className="ix-pill on"><Check size={13} style={{ verticalAlign: -2 }} /> Sprejmi</button>
+            {foreignCh(c) ? <a href={duelHref(c)} className="ix-pill on" style={{ textDecoration: "none" }}>Odpri ({FAC_NAME[keyFac(c.part_key)]})</a> : <button onClick={() => rpc("respond_challenge", { p_id: c.id, p_accept: true }, () => go({ view: "duel", id: c.id }))} className="ix-pill on"><Check size={13} style={{ verticalAlign: -2 }} /> Sprejmi</button>}
             <button onClick={() => rpc("respond_challenge", { p_id: c.id, p_accept: false })} className="ix-pill bad">Zavrni</button>
           </div>
         ))}
@@ -4882,7 +4960,7 @@ function DuelView({ route, go, userId, formulas, soc, setNavGuard }) {
           <div><h2 className="ix-serif" style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>{title}</h2><div className="ix-chip" style={{ marginTop: 2 }}>{st.part_name} · {stLabel}</div></div>
         </div>
         {err && <div style={{ color: "var(--terra)", fontSize: 13, margin: "8px 0" }}>{err}</div>}
-        {res && res.error && st.status !== "done" && <div style={{ color: "var(--terra)", fontSize: 13.5, margin: "8px 0" }}>{res.error}</div>}
+        {res && res.error && st.status !== "done" && <div style={{ color: "var(--terra)", fontSize: 13.5, margin: "8px 0" }}>{res.error}{res.foreign && <> <a href={res.foreign} style={{ color: "var(--terra)", fontWeight: 700 }}>Odpri ga tam</a></>}</div>}
 
         {/* igralci in njihov status (povabilo / lobby) */}
         {(st.status === "pending" || (st.status === "accepted" && !startAt)) && (
@@ -5088,12 +5166,12 @@ function FlashcardsView({ route, go, record }) {
         <div className={"ix-flip-inner" + (flipped ? " flipped" : "")}>
           <div className="ix-face">
             <span className="ix-chip" style={{ marginBottom: 12 }}>Pojem</span>
-            <div className="ix-serif" style={{ fontSize: 24, fontWeight: 600, lineHeight: 1.25 }}>{serifBars(card.front)}</div>
+            <div className="ix-serif" style={{ fontSize: 24, fontWeight: 600, lineHeight: 1.25 }}>{tx(serifBars(card.front))}</div>
             <span className="ix-chip" style={{ marginTop: 18, opacity: .7 }}>klikni za odgovor</span>
           </div>
           <div className="ix-face back">
             <span className="ix-chip" style={{ marginBottom: 12, color: "var(--teal)" }}>Odgovor</span>
-            <div style={{ fontSize: card.svg ? 14.5 : 16.5, lineHeight: 1.5 }}>{card.back}</div>
+            <div style={{ fontSize: card.svg ? 14.5 : 16.5, lineHeight: 1.5 }}>{tx(card.back)}</div>
             {card.svg && <div style={{ marginTop: 12, width: "100%", maxHeight: 150, display: "flex", justifyContent: "center" }} dangerouslySetInnerHTML={{ __html: card.svg }} />}
           </div>
         </div>
@@ -5468,7 +5546,7 @@ function CommunityCard({ comm, year, mine, mineAll, practiced, myAttempts }) {
       <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 12 }}>
         <Users size={18} color="var(--terra)" />
         <div style={{ fontWeight: 600, fontSize: 15 }}>Ti proti ostalim</div>
-        <span className="ix-chip" style={{ marginLeft: "auto" }}>{comm.active} aktivnih od {comm.registered} registriranih</span>
+        {FACULTY.communityGlobal && <span className="ix-chip" style={{ marginLeft: "auto" }}>{comm.active} aktivnih od {comm.registered} registriranih</span>}
       </div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <Stat big={mine ? mine + "%" : "–"} label={`ti · ${year}. letnik`} />
@@ -5476,8 +5554,8 @@ function CommunityCard({ comm, year, mine, mineAll, practiced, myAttempts }) {
         <Stat big={diff == null ? "–" : (diff > 0 ? "+" : "") + diff} label="razlika (o. t.)" />
       </div>
       <div className="ix-chip" style={{ marginTop: 12, lineHeight: 1.6 }}>
-        {below != null && <>Skupno si boljši od {below} % uporabnikov. </>}
-        Povprečen uporabnik: {perUser} poskusov{myAttempts ? `, ti: ${myAttempts}` : ""}. Povprečja so izračunana iz uspešnosti po kompletih, da množični reševalci ne prevladajo.
+        {FACULTY.communityGlobal && below != null && <>Skupno si boljši od {below} % uporabnikov. </>}
+        {FACULTY.communityGlobal && <>Povprečen uporabnik: {perUser} poskusov{myAttempts ? `, ti: ${myAttempts}` : ""}. </>}Povprečja so izračunana iz uspešnosti po kompletih, da množični reševalci ne prevladajo.
       </div>
     </div>
   );
@@ -5811,7 +5889,7 @@ const isNarrow = () => window.innerWidth <= 760;
    (nov objekt { __html }), zato bi se odprti <details> (npr. časovnica pogodb) ob vsakem izrisu NotesView zaprli –
    ob premiku zaznamka »Nadaljuj branje« ali merjenju časa učenja. Z memo se DOM posodobi le, ko se besedilo spremeni. */
 const HtmlBlock = React.memo(function HtmlBlock({ as = "div", className, html }) {
-  return React.createElement(as, { className, dangerouslySetInnerHTML: { __html: html } });
+  return React.createElement(as, { className, dangerouslySetInnerHTML: { __html: texHtml(html) } });
 });
 function NotesView({ route, go, user }) {
   const sem = DATA.find((s) => s.id === route.sem);

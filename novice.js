@@ -18,9 +18,11 @@ function resolveTo(DATA, to) {
   return part ? { sem, subj, part } : null;
 }
 
-function loadNews(DATA, PRIVATE_RE) {
-  const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'novice.json'), 'utf8'));
-  if (!Array.isArray(list)) throw new Error('novice.json mora biti seznam ([...])');
+/* file: datoteka novic (privzeto novice.json za EF). Id-ji novic so na računu skupni vsem fakultetam (user_metadata.news_read). */
+function loadNews(DATA, PRIVATE_RE, file) {
+  const F = file || 'novice.json';
+  const list = JSON.parse(fs.readFileSync(path.join(__dirname, F), 'utf8'));
+  if (!Array.isArray(list)) throw new Error(F + ' mora biti seznam ([...])');
   const errs = [];
   const seen = new Set();
   const years = new Set(DATA.map((s) => s.year));
@@ -47,7 +49,7 @@ function loadNews(DATA, PRIVATE_RE) {
     const txt = [n.title, n.text].concat(Array.isArray(links) ? links.map((l) => (l && l.label) || '') : []).join(' ');
     if (PRIVATE_RE && PRIVATE_RE.test(txt)) errs.push(at + 'osebno ime v besedilu');
   });
-  if (errs.length) throw new Error('novice.json:\n  ' + errs.join('\n  '));
+  if (errs.length) throw new Error(F + ':\n  ' + errs.join('\n  '));
   return list
     .map((n, i) => ({ n, i }))
     .sort((a, b) => (a.n.date < b.n.date ? 1 : a.n.date > b.n.date ? -1 : a.i - b.i))
