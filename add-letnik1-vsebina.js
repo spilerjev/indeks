@@ -38,6 +38,7 @@ for (const mod of MODULES) {
     if (mp.date) part.date = mp.date;
     if (mp.dates) part.dates = mp.dates;
     if (mp.signup) part.signup = mp.signup;
+    if (mp.week) part.week = true; else delete part.week;
     if (mp.audio) part.audio = mp.audio;   // zvočne razlage (sklop Poslušaj), glej letnik1-src/poslusaj.js
     part.decks = part.decks || [];
     IDS.upsertDecks(part.decks, mp.decks, TAKEN, mod.id + '/' + mp.id);

@@ -15,7 +15,7 @@ module.exports = [
     { id: 'izpit', dates: ['2027-01-20', '2027-02-03'] },
   ] },
   { id: 'uvod', parts: [
-    { id: 'k2', date: '2027-01-07T11:00' },
+    { id: 'k2', date: '2027-01-07', week: true },   // skupine pišejo različne dni v tem tednu
     { id: 'izpit', dates: ['2027-01-22', '2027-02-05'] },
   ] },
   { id: 'mng', parts: [
