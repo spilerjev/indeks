@@ -3,8 +3,8 @@
     "id": "2026-12-10-poslusaj-1-kolokvij",
     "date": "2026-12-10",
     "year": 1,
-    "title": "Podcasti za 1. kolokvije: Mikro, Uvod in Matematika",
-    "text": "Novo v Poslušaj: Mikroekonomija 1 (3 epizode za 1. kolokvij: ekonomist in trg, elastičnost in posegi države, potrošnik), Uvod v poslovanje (3: gospodarjenje in sredstva, stroški in kalkulacije, poslovni izid in kazalniki) in Matematika (3: funkcije in odvodi, dve spremenljivki in integrali, finančna matematika). Izpitni del vsakega od teh predmetov ima zdaj epizode obeh kolokvijev po vrsti.",
+    "title": "Podcasti za prve kolokvije: Mikroekonomija 1, Poslovanje in Matematika",
+    "text": "Novo v Poslušaj: Mikroekonomija 1 (3 epizode za 1. kolokvij: ekonomist in trg, elastičnost in posegi države, potrošnik), Uvod v poslovanje (3: gospodarjenje in sredstva, stroški in kalkulacije, poslovni izid in kazalniki) in Matematika (3: funkcije in odvodi, dve spremenljivki in integrali, finančna matematika). Pri izpitu imajo vsi trije predmeti zdaj epizode obeh kolokvijev po vrsti.",
     "links": [
       {
         "label": "Mikroekonomija 1",
@@ -92,7 +92,7 @@
     "date": "2026-12-08",
     "year": 2,
     "title": "Ekonomika EU: snov po kolokviju",
-    "text": "Za delni in celotni izpit: zapiski po temah (rast in dinamični učinki, trg dela in migracije, pravo in institucije, odločanje, EMS, EMU, ECB, fiskalna pravila, proračun EU), 142 novih vprašanj, 17 računskih nalog in 44 kartic. Institucije in pravila so preverjeni za stanje konec 2026.",
+    "text": "Za delni in celotni izpit: zapiski po temah (rast in dinamični učinki, trg dela in migracije, pravo in institucije, odločanje, EMS, EMU, ECB, fiskalna pravila, proračun EU), 142 novih vprašanj, 17 računskih nalog in 44 kartic. Podatki o institucijah in pravilih ustrezajo stanju ob koncu leta 2026.",
     "links": [
       {
         "label": "Ekonomika EU - izpit",
@@ -136,7 +136,7 @@
     "date": "2026-12-07",
     "year": 1,
     "title": "Podcasti za 2. semester 1. letnika",
-    "text": "Novo v Poslušaj: Makroekonomija (4 epizode), Uvod v računovodstvo (4), Osnove statistike (4; prvi kolokvij ima epizodo 1, drugi epizodi 1–2) in Informatika (5; prvi kolokvij 1–2, drugi 3, tretji 4–5). Vse epizode so razlage iz zapiskov z lastnimi primeri, poslušaš lahko tudi ob ugasnjenem zaslonu.",
+    "text": "Novo v Poslušaj: Makroekonomija (4 epizode), Uvod v računovodstvo (4), Osnove statistike (4; prvi kolokvij ima epizodo 1, drugi epizodi 1–2) in Informatika (5; prvi kolokvij 1–2, drugi 3, tretji 4–5). Vse epizode so razlage iz zapiskov z lastnimi primeri. Poslušaš jih lahko tudi ob ugasnjenem zaslonu.",
     "links": [
       {
         "label": "Makroekonomija",
@@ -165,7 +165,7 @@
     "date": "2026-12-03",
     "year": 2,
     "title": "Podcasti za 2. letnik so v Poslušaj",
-    "text": "Pogovorne razlage snovi, narejene iz zapiskov, so na voljo pri šestih predmetih: Statistična analiza (9 epizod), Poslovne finance 1 (8), Ekonomika EU in Slovenija (9), Temelji trženja (5), Management proizvodnih in storitvenih procesov (4, 1. kolokvij) in Mikroekonomija 2 (4, 2. kolokvij). App si zapomni, kje si ostal.",
+    "text": "Pogovorne razlage snovi, narejene iz zapiskov, so na voljo pri šestih predmetih: Statistična analiza (9 epizod), Poslovne finance 1 (8), Ekonomika EU in Slovenija (9), Temelji trženja (5), Management proizvodnih in storitvenih procesov (4, 1. kolokvij) in Mikroekonomija 2 (4, 2. kolokvij). Aplikacija si zapomni, kje si ostal.",
     "links": [
       {
         "label": "Statistična analiza",
@@ -203,7 +203,7 @@
     "id": "2026-12-02-poslusaj-1-letnik",
     "date": "2026-12-02",
     "year": 1,
-    "title": "Podcasti za 2. kolokvije v 1. letniku",
+    "title": "Podcasti za druge kolokvije v 1. letniku",
     "text": "Novo v Poslušaj: Pravo družb in poslovno pravo (3 epizode za 2. kolokvij), Mikroekonomija 1 (3), Uvod v poslovanje (3), Matematika (2) in Temelji managementa (5 epizod za izpit). Poslušaš lahko tudi ob ugasnjenem zaslonu.",
     "links": [
       {
