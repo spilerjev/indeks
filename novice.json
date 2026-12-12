@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-12-12-poslusaj-davki-tfpr",
+    "date": "2026-12-12",
+    "year": 2,
+    "title": "Podcasti za Davke in Računovodstvo (2. semester)",
+    "text": "Novo v Poslušaj za 2. semester: Davki in poslovanje podjetij (6 epizod: javne finance in načela, incidenca in davčni postopek, dohodnina in prispevki, DDV in trošarine, davek od dohodkov pravnih oseb, premoženje in neenakost) ter Temelji finančnega in poslovodnega računovodstva (4 epizode: izkazi in DDV v knjigah, osnovna sredstva in zaloge, terjatve, kapital in denarni tokovi, poslovodno računovodstvo). Epizode za Podjetništvo in Ravnanje z ljudmi pri delu sledijo.",
+    "links": [
+      {
+        "label": "Davki · Izpit",
+        "to": "#/y2s2/davki/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Računovodstvo · Izpit",
+        "to": "#/y2s2/tfpr/izpit",
+        "open": "audio"
+      }
+    ]
+  },
+  {
     "id": "2026-12-10-poslusaj-1-kolokvij",
     "date": "2026-12-10",
     "year": 1,
