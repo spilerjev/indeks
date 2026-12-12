@@ -1,0 +1,98 @@
+{
+ "id": "fs-zgled",
+ "name": "ZGLED: testni predmet (ni prava vsebina)",
+ "tier": "C",
+ "smer": "rrp",
+ "parts": [
+  {
+   "id": "k1",
+   "name": "1. kolokvij",
+   "type": "kolokvij",
+   "notes": "<h2>O tem zgledu</h2>\n<div class=\"tip\">To je <b>testni predmet</b> za preizkus svežnja FS (matematični zapis, slike, kviz). Zamenja ga prava vsebina.</div>\n<h2>Ravnotežje togega telesa v ravnini</h2>\n<p>Telo miruje, ko sta vsota sil in vsota momentov enaki nič:</p>\n<p>$$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum M_A = 0$$</p>\n<ul><li>Točko $A$ za momentno enačbo izberi v podpori z največ neznankami, da odpadejo iz enačbe.</li>\n<li>Zvezno obremenitev $q$ na dolžini $a$ nadomesti z rezultanto $R = q \\cdot a$ v težišču lika obremenitve (pri enakomerni na sredini, $a/2$).</li>\n<li>Moment sile okoli točke: $M = F \\cdot d$, kjer je $d$ pravokotna razdalja od točke do nosilke sile; pozitivno v nasprotni smeri urinega kazalca.</li></ul>\n<h2>Podpore</h2>\n<ul><li><b>Nepomična podpora</b>: dve neznanki ($A_x$, $A_y$).</li><li><b>Pomična podpora</b>: ena neznanka, pravokotno na podlago.</li><li><b>Vpetje</b>: tri neznanke ($A_x$, $A_y$, $M_A$).</li></ul>",
+   "decks": [
+    {
+     "id": "fs-zgled-k1-osnove",
+     "name": "Zgled: ravnotežje, nosilec in paličje",
+     "calc": true,
+     "questions": [
+      {
+       "id": "i43b13e8083",
+       "q": "Prostoležeči nosilec na sliki (razpon 6 m) nosi točkovno silo 12 kN na razdalji 2 m od podpore A in enakomerno zvezno obremenitev 4 kN/m na zadnjih 3 m. Kolikšna je reakcija v podpori B?",
+       "options": [
+        "13 kN",
+        "11 kN",
+        "12 kN",
+        "8 kN"
+       ],
+       "correct": 0,
+       "explanation": "Momentna enačba okoli A (rezultanta zvezne obremenitve $R = 4 \\cdot 3 = 12$ kN deluje 4,5 m od A): $$B_y \\cdot 6 - 12 \\cdot 2 - 12 \\cdot 4{,}5 = 0 \\;\\Rightarrow\\; B_y = \\frac{78}{6} = 13\\ \\text{kN}$$ Iz $\\sum F_y = 0$ sledi še $A_y = 24 - 13 = 11$ kN.",
+       "wrong": {
+        "11 kN": "To je reakcija v A ($A_y$), ne v B.",
+        "12 kN": "Polovica vseh navpičnih sil (24 kN / 2) velja samo za simetrično obremenitev."
+       }
+      },
+      {
+       "id": "i52cf2bf4d9",
+       "q": "Kolikšna je rezultanta enakomerne zvezne obremenitve $q = 4\\ \\text{kN/m}$ na dolžini $a = 3\\ \\text{m}$ in kje prijemlje?",
+       "options": [
+        "$R = 12\\ \\text{kN}$, na sredini ($a/2$)",
+        "$R = 12\\ \\text{kN}$, na začetku obremenitve",
+        "$R = 1{,}33\\ \\text{kN}$, na sredini ($a/2$)",
+        "$R = 6\\ \\text{kN}$, v tretjini ($a/3$)"
+       ],
+       "correct": 0,
+       "explanation": "$R = q \\cdot a = 4 \\cdot 3 = 12$ kN. Pri enakomerni obremenitvi je težišče pravokotnika na sredini, $a/2 = 1{,}5$ m od začetka. (V tretjini prijemlje rezultanta trikotne obremenitve, ki je $R = q\\,a/2$.)"
+      },
+      {
+       "id": "idc80833f0c",
+       "q": "Trikotno paličje na sliki ima podpori A in B 4 m narazen, vozlišče C je 2 m nad sredino. V C deluje sila 10 kN navzdol. Kolikšna je sila v spodnji palici 1 (A–B)?",
+       "options": [
+        "5 kN (natezna)",
+        "5 kN (tlačna)",
+        "7,07 kN (tlačna)",
+        "10 kN (natezna)"
+       ],
+       "correct": 0,
+       "explanation": "Poševni palici oklepata z vodoravnico $45^\\circ$. Vozlišče C: $2\\,N_{AC} \\sin 45^\\circ = -10$, zato $N_{AC} = N_{BC} = -7{,}07$ kN (tlak). Vozlišče A: $N_{AB} + N_{AC} \\cos 45^\\circ = 0 \\Rightarrow N_{AB} = +5$ kN, palica je natezna.",
+       "wrong": {
+        "7,07 kN (tlačna)": "To je sila v poševnih palicah 2 in 3, ne v spodnji palici."
+       }
+      },
+      {
+       "id": "ib088271447",
+       "q": "Breme visi na dveh enakih vrveh, ki z vodoravnico oklepata 30° (slika). Teža bremena je G = 200 N. Kolikšna je sila v vsaki vrvi?",
+       "options": [
+        "200 N",
+        "100 N",
+        "115,5 N",
+        "400 N"
+       ],
+       "correct": 0,
+       "explanation": "Vodoravni komponenti se izničita, navpični nosita težo: $$2F \\sin 30^\\circ = G \\;\\Rightarrow\\; F = \\frac{G}{2 \\sin 30^\\circ} = \\frac{200}{2 \\cdot 0{,}5} = 200\\ \\text{N}$$ Pri plitvem kotu je sila v vrvi lahko večja od polovice teže, pri $30^\\circ$ je enaka celi teži.",
+       "wrong": {
+        "100 N": "To bi veljalo za navpični vrvi ($\\sin 90^\\circ = 1$).",
+        "115,5 N": "Uporabljen je $\\cos 30^\\circ$ namesto $\\sin 30^\\circ$: kot je merjen od vodoravnice."
+       }
+      }
+     ]
+    }
+   ],
+   "flashcards": [
+    {
+     "id": "fs-zgled-k1-kartice",
+     "name": "Zgled: ravnotežje",
+     "cards": [
+      {
+       "front": "Pogoji ravnovesja v ravnini",
+       "back": "$\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M_A = 0$ (tri enačbe za tri neznanke)"
+      },
+      {
+       "front": "Rezultanta enakomerne zvezne obremenitve",
+       "back": "$R = q \\cdot a$, prijemlje na sredini dolžine $a$"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

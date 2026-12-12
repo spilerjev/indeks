@@ -15,6 +15,13 @@ module.exports = {
   html: 'docs/fs/index.html',         // ustvari build-web.js iz htmlHead spodaj
   katexDir: 'docs/fs/katex',          // katex.min.css + pisave woff2 (brez CDN)
   privateNames: [],                   // TODO lastnik: imena pedagogov FS (PRIVACY_CHECK); ne ugibaj
+  sitePath: 'fs/',
+  menu: { label: 'Fakulteta za strojništvo', short: 'FS' },
+  /* PREDOGLED (12. 12. 2026): dokler je public false, se FS v meniju fakultet ne pokaže in /fs/ kaže samo obvestilo »v pripravi«,
+     razen v brskalniku, ki ga je odklenila povezava /fs/?kljuc=<koda>. V repozitoriju je samo SHA-256 kode; kodo ima lastnik.
+     To skrije vmesnik, NE datotek (repozitorij in strežnik sta javna). Za javno objavo: public: true, nato zgradi OBA svežnja. */
+  public: false,
+  previewKeyHash: '91577a4719fe0ae7326b71abe89711cfd5dd32e7830903e8bc38b6f51379adae',
   htmlHead: {
     description: 'Študijski pripomoček za Fakulteto za strojništvo UL - kvizi, zapiski, kartice.',
     url: 'https://indeksapp.com/fs/',
@@ -44,6 +51,6 @@ module.exports = {
     rankedFormulas: [],
     katex: true,                      // $...$ in $$...$$ v vprašanjih, možnostih, razlagah, zapiskih, karticah in formulah
     communityGlobal: false,           // community_stats šteje vse fakultete skupaj; FS prikaže le povprečje po svojih kompletih
-    links: [{ label: 'Ekonomija (EF UL)', href: '../' }],
+    links: [],                        // povezave na druge fakultete zdaj ureja meni fakultet (menu/public zgoraj)
   },
 };

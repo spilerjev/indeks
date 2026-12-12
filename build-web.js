@@ -35,7 +35,7 @@ function facultyHtml() {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://indeksapp.com/og.png">
   <meta name="theme-color" content="#f2ede3">
-${fac.app.katex ? '  <link rel="stylesheet" href="katex/katex.min.css">\n  <style>.ix-tex .katex{font-size:1.08em;}.ix-texd{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;}.ix-texd .katex-display{margin:.5em 0;}</style>\n' : ''}  <style>html,body{margin:0;padding:0;background:#efe7d8;}</style>
+${fac.app.preview ? '  <meta name="robots" content="noindex, nofollow">\n' : ''}${fac.app.katex ? '  <link rel="stylesheet" href="katex/katex.min.css">\n  <style>.ix-tex .katex{font-size:1.08em;}.ix-texd{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;}.ix-texd .katex-display{margin:.5em 0;}</style>\n' : ''}  <style>html,body{margin:0;padding:0;background:#efe7d8;}</style>
   <script>try{if(JSON.parse(localStorage.getItem('indeks.theme'))==='dark'){document.documentElement.style.background='#1a1714';}}catch(e){}</script>
 </head>
 <body>

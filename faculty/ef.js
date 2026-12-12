@@ -13,6 +13,9 @@ module.exports = {
   outJs: 'docs/preview.js',
   html: 'docs/index.html',            // ročno vzdrževan; build-web.js zamenja samo preview.js?v=
   privateNames: [],                   // dodatna osebna imena za PRIVACY_CHECK (skupna so v build.js)
+  sitePath: '',                       // pot svežnja na strani (koren); iz nje faculty/index.js izračuna povezave v meniju fakultet
+  menu: { label: 'Ekonomska fakulteta', short: 'EF' },   // vnos v meniju za izbiro fakultete (FacMenu v predlogi)
+  public: true,                       // false = predogled: v meniju in na svoji poti viden samo s kodo (previewKeyHash)
   app: {
     id: 'ef',
     name: 'Ekonomska fakulteta UL',

@@ -12,6 +12,7 @@ const path = require('path');
 function load(dir) {
   const D = dir || __dirname;
   const figs = {}, attach = [], fills = {};
+  if (!fs.existsSync(D)) return { figs, attach, fills };   // fakulteta še nima grafov (npr. figures/fs pred prvim predmetom s slikami)
   fs.readdirSync(D).filter((f) => f.endsWith('.js') && f !== 'index.js' && f !== 'lib.js').sort().forEach((f) => {
     const m = require(path.join(D, f));
     Object.entries(m.figs || {}).forEach(([id, svg]) => {

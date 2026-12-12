@@ -53,7 +53,6 @@
   "i40162d9cb3": "836bc608885b",
   "i419ec63db6": "aee5cdd2613a",
   "i43760849ed": "02af2e894849",
-  "i43b13e8083": "11204b1b2588",
   "i4646fd5974": "d09f3fc990d0",
   "i4b7f973968": "86b4c8362fb6",
   "i4b9104390d": "699ffc8aa568",
@@ -61,7 +60,6 @@
   "i4f842bc5d5": "314b7dc8cb5e",
   "i52247d0dfb": "d4a19c4b6cfe",
   "i52a39c1101": "935eed1de931",
-  "i52cf2bf4d9": "6dd13db73a07",
   "i550d0d61d0": "5878d03fd9e1",
   "i55667e0c0d": "d6ed0b2d48fc",
   "i5656e8a38e": "83a814435450",
@@ -115,7 +113,6 @@
   "ia9f8747aa6": "0734ce39f577",
   "iab1a6851fd": "879d89a93326",
   "iaef8fd3f1e": "57ba18f7d156",
-  "ib088271447": "72ef8960a9c9",
   "ib376c00fff": "1a9442507f74",
   "ib38e119752": "732bf2b46b91",
   "ib5be1b55a6": "68665d8977c2",
@@ -148,7 +145,6 @@
   "id9b5917ede": "eeb6b7f3a013",
   "ida519959fc": "3e6b85fd18c7",
   "idc26db4d02": "f9ced570ed04",
-  "idc80833f0c": "5d8e8c730880",
   "idd458e242a": "2bd58b4b33f2",
   "ide8f71b136": "1e1fc0ca2e08",
   "ideb9f05ee0": "057974301050",
@@ -181,5 +177,22 @@
   "iff14f10729": "dadd9c83be34",
   "iffc266102c": "4be4db8de19f"
  },
- "retired": {}
+ "retired": {
+  "i43b13e8083": {
+   "datum": "2026-12-12",
+   "razlog": "zgledni predmet fs-zgled, odstranjen pred prvo objavo FS (12. 12. 2026)"
+  },
+  "i52cf2bf4d9": {
+   "datum": "2026-12-12",
+   "razlog": "zgledni predmet fs-zgled, odstranjen pred prvo objavo FS (12. 12. 2026)"
+  },
+  "ib088271447": {
+   "datum": "2026-12-12",
+   "razlog": "zgledni predmet fs-zgled, odstranjen pred prvo objavo FS (12. 12. 2026)"
+  },
+  "idc80833f0c": {
+   "datum": "2026-12-12",
+   "razlog": "zgledni predmet fs-zgled, odstranjen pred prvo objavo FS (12. 12. 2026)"
+  }
+ }
 }

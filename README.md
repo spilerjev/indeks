@@ -37,6 +37,9 @@ node assign-ids.js fs                      # id novim FS vprašanjem -> ids-mani
 - Matematični zapis (samo FS): `$...$` v vrstici, `$$...$$` samostojno, `\$` = znak dolarja. Build pade ob izrazu, ki se ne prevede (`tex-lint.js`). KaTeX je v `docs/fs/preview.js`, CSS in pisave v `docs/fs/katex/`.
 - Zaščite (id, PRIVACY_CHECK, sources-lint) veljajo za oba svežnja; noben id vprašanja ne sme biti v obeh manifestih (preverita oba builda).
 - Supabase: v Authentication -> URL Configuration -> Redirect URLs mora biti `https://indeksapp.com/fs/`.
+- Meni za izbiro fakultete (`FacMenu` v predlogi; uvodna stran, stran letnika, pri neprijavljenih v glavi): seznam je iz `menu`, `sitePath` in `public` v `faculty/*.js`. Izbira odpre sveženj druge fakultete in si jo zapomni (`indeks.faks`); goli naslov korena strani nato preusmeri nanjo. Spremembo teh nastavitev vidita OBA svežnja, zato po njej zgradi oba.
+- Predogled (`public: false`, zdaj FS): fakulteta ni v meniju in njena pot kaže samo obvestilo »v pripravi«, razen v brskalniku, ki ga je odklenila povezava `/fs/?kljuc=<koda>` (ali vnos kode na tej strani). V repozitoriju je samo SHA-256 kode (`previewKeyHash`); stran dobi `noindex`. To skrije vmesnik, ne datotek. Javna objava: `public: true`, nato zgradi oba svežnja.
+- Zgled predmeta s slikami (nosilec, diagram prostega telesa, paličje): `figures/zgledi/fs-zgled.js` in `fs-zgled-predmet.json`. Ni del gradnje.
 
 ## Novice (»Kaj je novega«)
 

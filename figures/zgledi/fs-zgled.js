@@ -1,5 +1,6 @@
-/* FS UL - grafi za ZGLEDNI predmet fs-zgled (samo preizkus cevovoda; zamenja ga prava vsebina, npr. Statika in kinematika).
-   Številke na slikah so iz istih podatkov, kot jih uporabi izračun (beamReactions, trussSolve), zato se ujemajo z odgovori. */
+/* ZGLED za grafe FS (nosilec, diagram prostega telesa, paličje) - NI del gradnje: figures/index.js bere samo figures/ (EF) in
+   figures/fs (FS), podmape zgledi ne. Pripadajoči zgledni predmet (vprašanja s slikami, $...$, računska z given) je v
+   fs-zgled-predmet.json. Za pravi predmet: skopiraj v figures/fs/<predmet>.js, zamenjaj subj in id grafov (začetek »fs-«). */
 const { beam, fbd, truss } = require('../lib');
 
 const NOSILEC = { L: 6, supports: [{ name: 'A', x: 0, type: 'pin' }, { name: 'B', x: 6, type: 'roller' }], loads: [{ type: 'F', x: 2, F: 12 }, { type: 'q', x0: 3, x1: 6, q: 4 }] };

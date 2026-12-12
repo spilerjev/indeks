@@ -92,6 +92,51 @@ const store = (() => {
     set(k, v) { k = skey(k); try { if (ok) { localStorage.setItem(k, JSON.stringify(v)); return; } } catch (e) {} mem[k] = v; },
   };
 })();
+/* ---- Izbira fakultete (FacMenu) in predogled ----
+   FACULTY.faculties = vse fakultete s povezavo na njihov sveženj (faculty/index.js). Fakulteta z open:false je v PREDOGLEDU:
+   v meniju se pokaže in njen sveženj se odpre samo v brskalniku, ki ga je odklenila koda (povezava ?kljuc=<koda> ali vnos na
+   zaklenjeni strani, FacLocked). V svežnju je samo SHA-256 kode. To skrije vmesnik, NE datotek (stran in repozitorij sta javna).
+   Ključa sta skupna vsem svežnjem (nista v STORE_LOCAL); izbris računa ju pobriše kot vse »indeks.«. */
+const FACS = FACULTY.faculties || [];
+const FAC_OPEN_KEY = "indeks.faks.odprto";   // { fs: 1 } - odklenjeni predogledi v tem brskalniku
+const FAC_LAST_KEY = "indeks.faks";          // fakulteta, nazadnje izbrana v meniju (koren strani nanjo preusmeri)
+const facAccess = (() => {
+  let open = store.get(FAC_OPEN_KEY, {}) || {};
+  let checking = false;
+  const subs = new Set();
+  const emit = () => subs.forEach((f) => f());
+  const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map((x) => x.toString(16).padStart(2, "0")).join("");
+  const tryKey = async (key) => {
+    key = String(key || "").trim();
+    if (!key) return false;
+    let hit = false;
+    try { const h = await sha(key); FACS.forEach((f) => { if (f.keyHash && f.keyHash === h) { open = { ...open, [f.id]: 1 }; hit = true; } }); } catch (e) {}
+    if (hit) { store.set(FAC_OPEN_KEY, open); emit(); }
+    return hit;
+  };
+  try {   // koda v povezavi: odstrani jo iz naslova, nato preveri
+    const u = new URL(window.location.href), k = u.searchParams.get("kljuc");
+    if (k != null) {
+      u.searchParams.delete("kljuc");
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+      if (k) { checking = true; tryKey(k).then(() => { checking = false; emit(); }); }
+    }
+  } catch (e) {}
+  return { visible: (f) => !!f && (f.open || !!open[f.id]), isChecking: () => checking, tryKey, sub: (f) => { subs.add(f); return () => subs.delete(f); } };
+})();
+const facList = () => FACS.filter((f) => f.id === FACULTY.id || facAccess.visible(f));   // fakultete, ki jih ta brskalnik vidi v meniju
+/* Koren strani (privzeta fakulteta) preusmeri na fakulteto, nazadnje izbrano v meniju - samo pri golem naslovu
+   (brez #poti in ?parametrov), da povezave iz e-pošte, povabila v match in globoke povezave ostanejo, kjer so. */
+const FAC_REDIRECT = (() => {
+  try {
+    if (!FACS.length || FACULTY.id !== FACS[0].id) return false;
+    const f = FACS.find((x) => x.id === store.get(FAC_LAST_KEY, null));
+    if (!f || f.id === FACULTY.id || !facAccess.visible(f)) return false;
+    if (window.location.search || !/^#?\/?$/.test(window.location.hash)) return false;
+    window.location.replace(f.href);
+    return true;
+  } catch (e) { return false; }
+})();
 const STATS_KEY = "indeks.stats.v1";
 const MIX_KEY = "indeks.mixuse.v1";
 const READ_KEY = "indeks.readpos.v1";
@@ -1120,6 +1165,7 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 .ix-sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:11px;}
 .ix-notes{font-size:15px;line-height:1.62;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;}
 .ix-notes img,.ix-notes svg,.ix-notes figure{max-width:100%;height:auto;box-sizing:border-box;}
+.ix-notes .katex svg{height:inherit;max-width:none;}
 .ix-notes h2{font-family:'Fraunces',serif;font-size:21px;font-weight:900;margin:28px 0 12px;color:var(--terra);letter-spacing:-.01em;}
 .ix-notes h2:first-child{margin-top:0;}
 .ix-sec-head{width:100%;text-align:left;background:none;border:none;padding:14px 16px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;color:var(--ink);font:inherit;}
@@ -1282,6 +1328,15 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 .ix-root .ix-tlink:hover{color:var(--terra);text-decoration-color:var(--terra);}
 .ix-root .ix-pill{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap;}
 .ix-root .ix-pill.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+.ix-root .ix-facm{position:relative;display:inline-block;z-index:30;}
+.ix-root .ix-facm-btn{display:inline-flex;align-items:center;gap:7px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap;}
+.ix-root .ix-facm-btn:hover{border-color:var(--ink2);}
+.ix-root .ix-facm-pop{position:absolute;z-index:40;top:calc(100% + 6px);min-width:300px;max-width:calc(100vw - 36px);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.16);}
+.ix-root .ix-facm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:9px;padding:10px 10px;cursor:pointer;color:var(--ink);font-size:14px;font-family:inherit;}
+.ix-root .ix-facm-item:hover{background:var(--paper2);}
+.ix-root .ix-facm-item[aria-checked="true"]{font-weight:700;}
+@media (max-width:560px){.ix-root .ix-header{position:relative;}.ix-root .ix-facm.c{position:static;}.ix-root .ix-facm.c .ix-facm-pop{left:0!important;right:0!important;min-width:0;max-width:none;}}
+.ix-root .ix-facm-tag{margin-left:8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:700;}
 .ix-root .ix-pill.bad{color:var(--red);}
 .ix-root .ix-pill:disabled{opacity:.5;cursor:default;}
 .ix-badge{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;border-radius:999px;background:var(--terra);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-sizing:border-box;}
@@ -1875,7 +1930,103 @@ function hashToRoute(hash) {
   return { ...r, view: "part" };
 }
 
+function useFacAccess() {
+  const [, bump] = useState(0);
+  useEffect(() => facAccess.sub(() => bump((x) => x + 1)), []);
+  return facAccess;
+}
+
+/* Meni za izbiro fakultete. Pokaže se šele, ko brskalnik vidi vsaj dve fakulteti (javni ali odklenjeni s kodo).
+   Izbira odpre sveženj druge fakultete (ločena stran: / ali /fs/); račun, prijava in statistika so skupni. */
+function FacMenu({ compact, style }) {
+  useFacAccess();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const down = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const key = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", down); document.addEventListener("touchstart", down); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("touchstart", down); document.removeEventListener("keydown", key); };
+  }, [open]);
+  const list = facList();
+  if (list.length < 2) return null;
+  const cur = list.find((f) => f.id === FACULTY.id) || list[0];
+  const pick = (f) => {
+    if (f.id === FACULTY.id) { setOpen(false); return; }
+    store.set(FAC_LAST_KEY, f.id);
+    window.location.href = f.href;
+  };
+  return (
+    <div ref={ref} className={"ix-facm" + (compact ? " c" : "")} style={style}>
+      <button className="ix-facm-btn" aria-haspopup="menu" aria-expanded={open} aria-label={"Fakulteta: " + cur.label + ". Izberi drugo fakulteto"} title="Izberi fakulteto" onClick={() => setOpen((o) => !o)}>
+        {!compact && <GraduationCap size={15} />}<span>{compact ? cur.short : cur.label}</span><ChevronDown size={14} />
+      </button>
+      {open && (
+        <div className="ix-facm-pop" role="menu" style={compact ? { right: 0 } : { left: 0 }}>
+          <div className="ix-chip" style={{ padding: "5px 10px 7px" }}>Fakulteta</div>
+          {list.map((f) => (
+            <button key={f.id} role="menuitemradio" aria-checked={f.id === FACULTY.id} className="ix-facm-item" onClick={() => pick(f)}>
+              <span style={{ flex: 1 }}><span style={{ whiteSpace: "nowrap" }}>{f.label}</span>{!f.open && <span className="ix-facm-tag">predogled</span>}</span>
+              {f.id === FACULTY.id && <Check size={15} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* Sveženj fakultete v predogledu brez kode: samo obvestilo, pot nazaj in vnos kode. */
+function FacLocked() {
+  const dark = store.get("indeks.theme", "light") === "dark";
+  const [code, setCode] = useState("");
+  const [bad, setBad] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const back = FACS.find((f) => f.open && f.id !== FACULTY.id);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy || !code.trim()) return;
+    setBusy(true);
+    const ok = await facAccess.tryKey(code);
+    setBusy(false); setBad(!ok);
+  };
+  return (
+    <div className={"ix-root" + (dark ? " ix-dark" : "")} style={{ minHeight: "100vh" }}>
+      <style>{CSS}</style>
+      <div style={{ maxWidth: 540, margin: "0 auto", padding: "56px 18px 60px" }}>
+        <div className="ix-serif" style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 44 }}>
+          <span style={{ width: 38, height: 38, borderRadius: 11, background: "var(--ink)", color: "var(--paper)", display: "grid", placeItems: "center" }}><GraduationCap size={21} /></span>
+          <span style={{ fontWeight: 900, fontSize: 23, letterSpacing: "-.02em" }}>indeks<span style={{ color: "var(--terra)" }}>.</span></span>
+        </div>
+        <h1 className="ix-serif" style={{ fontSize: 36, fontWeight: 900, lineHeight: 1.06, letterSpacing: "-.025em", margin: 0 }}>
+          {FACULTY.name}<br /><span style={{ color: "var(--terra)" }}>je še v pripravi.</span>
+        </h1>
+        <p style={{ color: "var(--ink2)", marginTop: 14, fontSize: 15, lineHeight: 1.55 }}>
+          Ta del indeks. še ni objavljen. Ko bo, ga najdeš v meniju za izbiro fakultete.
+        </p>
+        {back && <a href={back.href} className="ix-btn" style={{ display: "inline-block", marginTop: 10, background: "var(--ink)", color: "var(--paper)", border: "1px solid var(--ink)", padding: "11px 18px", textDecoration: "none", fontSize: 14 }}>Odpri indeks. · {back.label}</a>}
+        <form onSubmit={submit} className="ix-card" style={{ marginTop: 40, padding: "16px 18px" }}>
+          <label htmlFor="ix-fac-code" className="ix-chip" style={{ display: "block", marginBottom: 9 }}>Imaš kodo za predogled?</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <input id="ix-fac-code" className="ix-input" value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Koda" style={{ flex: "1 1 180px" }} />
+            <button type="submit" className="ix-btn" disabled={busy} style={{ background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--line)", padding: "9px 16px", fontSize: 14 }}>Odpri</button>
+          </div>
+          {bad && <div role="alert" style={{ color: "var(--red)", fontSize: 13.5, marginTop: 9 }}>Koda ni pravilna.</div>}
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
+  const acc = useFacAccess();
+  if (FAC_REDIRECT) return null;
+  if (FACULTY.preview && !acc.visible(FACS.find((f) => f.id === FACULTY.id))) return acc.isChecking() ? null : <FacLocked />;
+  return <AppMain />;
+}
+
+function AppMain() {
   const [route, setRouteState] = useState(() => hashToRoute(window.location.hash));
   const routeRef = useRef(route);
   routeRef.current = route;
@@ -2134,6 +2285,7 @@ function Welcome({ user, go }) {
           Izberi letnik, za katerega se učiš.
         </p>
       </div>
+      {user && <FacMenu style={{ marginBottom: 18 }} />}
 
       <div className="ix-fade" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: 12, marginBottom: 34, animationDelay: "80ms" }}>
         {YEARS.map((y) => {
@@ -2241,6 +2393,8 @@ function Footer() {
 }
 
 function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formulas, onToggleFormulas, user, onSignOut, onProfile, badge, profileName, charId, photo, newsCount, onNews, newsOn }) {
+  useFacAccess();
+  const facMenu = facList().length > 1;   // prijavljeni imajo meni fakultet na uvodni strani in na strani letnika (v glavi zanj na telefonu ni prostora)
   return (
     <header className="ix-header" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: home ? 26 : 18 }}>
       <button onClick={onHome} className="ix-serif"
@@ -2258,6 +2412,7 @@ function Header({ onHome, home, dark, onToggleTheme, gloss, onToggleGloss, formu
             {PHOTOS_ON && photo ? <Pic photo={photo} name={profileName} size={20} /> : BATTLE_ON && charId ? <CharArt id={charId} size={20} /> : <UserRound size={14} />}<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{profileName || displayName(user)}</span>
             {badge > 0 && <span className="ix-badge">{badge}</span>}
           </button>
+        : facMenu ? <FacMenu compact style={{ marginLeft: "auto" }} />
         : <span className="ix-chip" style={{ marginLeft: "auto" }}>{FACULTY.chip}</span>}
       <button onClick={onNews} className="ix-hbtn" aria-label={newsCount > 0 ? "Kaj je novega, neprebranih: " + newsCount : "Kaj je novega"} title="Kaj je novega"
         style={{ position: "relative", background: newsOn ? "var(--ink)" : "var(--paper2)", border: "1px solid var(--line)", borderRadius: 10, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: newsOn ? "var(--paper)" : "var(--ink)" }}>
@@ -2418,6 +2573,7 @@ function Home({ go, stats, year, setYear, comm, userId, news }) {
         </p>
       </div>
 
+      <FacMenu style={{ display: "block", marginBottom: 16 }} />
       {YEARS.length > 1 && <div className="ix-fade" style={{ marginBottom: 22 }}><YearSwitch year={year} setYear={setYear} /></div>}
       {(SMER_WITH_DATA.length > 1 || (FACULTY.smerHard && SMER_WITH_DATA.length > 0 && SMER_WITH_DATA.indexOf(mySmer()) < 0)) && (
         <div className="ix-fade" style={{ marginBottom: 22, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
