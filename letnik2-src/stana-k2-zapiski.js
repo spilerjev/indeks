@@ -35,6 +35,29 @@ const K2 = `
 - **Neparametrični** preizkusi te predpostavke nimajo. Primerni so za urejenostne spremenljivke, pri izrazitih osamelcih in kadar je mediana boljša srednja vrednost kot aritmetična sredina.
 - Slabost neparametričnih: če predpostavke parametričnega preizkusa približno veljajo, imajo **manjšo moč** (težje zaznajo resnično razliko).
 
+### Kako v nalogi prepoznaš pravi preizkus
+V nalogi praviloma ne piše, kateri preizkus uporabiti. Najprej določi **enoto**, **spremenljivke in njihov tip** ter **koliko vzorcev** imaš, šele nato izberi preizkus.
+
+| Kaj opisuje naloga | Preizkus |
+|---|---|
+| ena številska spremenljivka, primerjava z mejno ali obljubljeno vrednostjo | t (ali z, če je σ znan) za eno sredino |
+| iste enote izmerjene dvakrat (prej in potem, levo in desno) | t za dvojice na razlikah |
+| dve ločeni skupini enot, ena številska spremenljivka | Welchev t (Student le, če so variance izrecno enake) |
+| tri ali več skupin, ena številska spremenljivka | enofaktorska ANOVA (F) |
+| zahteva glede izenačenosti, razpršenosti, natančnosti | χ² za varianco (ena skupina) ali F (dve skupini) |
+| »delež«, »odstotek« enot z lastnostjo, velik vzorec | z za delež |
+| dve opisni spremenljivki, »ali sta povezani« | χ² (kontingenca; 2 × 2 = asociacija) |
+| ena opisna spremenljivka, »ali je porazdelitev enakomerna / takšna, kot trdijo« | χ² skladnosti |
+| dve številski spremenljivki, »ali sta linearno povezani« | t za korelacijski koeficient (ali za b₁) |
+| številska Y pojasnjena z več spremenljivkami | multipla regresija (F za model, t za koeficiente) |
+
+### Predpostavke na enem mestu
+- **Preizkusi o sredinah (t, ANOVA):** spremenljivka je v populaciji vsaj približno normalno porazdeljena; pri ANOVA še enake variance v skupinah. Pri velikih vzorcih je normalnost manj pomembna.
+- **Preizkusi o varianci (χ², F):** normalnost je zelo pomembna; F za dve varianci je na odstopanja posebej občutljiv.
+- **Delež (z):** n · Π₀ > 5 in n · (1 − Π₀) > 5.
+- **χ² za opisne spremenljivke:** neodvisna opazovanja (vsaka enota enkrat) in dovolj velike pričakovane frekvence (Cochranovo pravilo spodaj).
+- **Regresija:** linearnost, normalno porazdeljene napake, homoskedastičnost, neodvisne napake; pri multipli še n > k in brez pretirane multikolinearnosti.
+
 ## Preizkus domneve o eni aritmetični sredini
 
 ### Standardni odklon populacije je znan (z)
@@ -76,6 +99,7 @@ const K2 = `
 | standardna napaka razlike | s_skupni · √((n₁ + n₂) / (n₁ · n₂)) | √(s₁²/n₁ + s₂²/n₂) |
 | skupna varianca | s² = ((n₁ − 1)s₁² + (n₂ − 1)s₂²) / (n₁ + n₂ − 2) | je ne računamo |
 | stopinje prostosti | n₁ + n₂ − 2 | po Welchevi formuli, **zaokroženo navzdol** |
+- **Welcheve stopinje prostosti:** m = (s₁²/n₁ + s₂²/n₂)² / [(s₁²/n₁)² / (n₁ − 1) + (s₂²/n₂)² / (n₂ − 1)]. Vrednost **vedno zaokrožimo navzdol** (bolj previdno, večja kritična vrednost).
 
 - **Če v nalogi ni izrecno rečeno, da sta varianci enaki, ravnamo, kot da nista**, in uporabimo Welchev preizkus. Ta da zanesljiv sklep tudi, kadar sta varianci v resnici enaki.
 - Enakosti varianc ni priporočljivo najprej preverjati s posebnim preizkusom: z več zaporednimi preizkusi izgubimo nadzor nad skupno verjetnostjo napake 1. vrste.
@@ -104,6 +128,10 @@ const K2 = `
 
 - **F = s_k² / s_e²**. Kritično območje je **vedno samo na desni**: H₀ zavrnemo, če je F večji od kritične vrednosti F(m₁, m₂, α).
 - ANOVA pove le, **ali** se sredine razlikujejo, ne pa **katere**. Za to sledi post-hoc analiza (primerjave po parih s popravkom, npr. Bonferroni).
+- **Homogenost varianc** preverimo z **Levenovim preizkusom** (H₀: variance v skupinah so enake). Če H₀ ne zavrnemo, je predpostavka ANOVA sprejemljiva.
+- **Post-hoc analiza:** Bonferronijev popravek pri večkratnih primerjavah po parih (vsaka primerjava pri strožji ravni α / število primerjav) ali razvrstitev skupin v **homogene podmnožice** (skupine, med katerimi ni značilnih razlik).
+- **Sklep piši previdno:** »vsaj ena povprečna vrednost se razlikuje«, ne »vse se razlikujejo«.
+- V računalniškem izpisu ANOVA (funkcija aov, nato summary) prebereš stopinje prostosti (Df), vsote kvadratov (Sum Sq), oceni varianc (Mean Sq), F in p-vrednost. Skupino najprej pretvoriš v faktor.
 
 > **Zgled (tri izmene).** Število sestavljenih izdelkov na uro, po pet delavcev v vsaki izmeni: jutranja 12, 14, 11, 15, 13; popoldanska 16, 15, 18, 17, 14; nočna 13, 12, 14, 11, 15.
 > - Povprečja skupin: 13, 16 in 13; skupno povprečje 14.
@@ -127,6 +155,11 @@ const K2 = `
 - **F = s₁² / s₂²**, **m₁ = n₁ − 1**, **m₂ = n₂ − 1**. Predpostavka: normalna porazdelitev v obeh populacijah.
 - Pri dvostranskem preizkusu ima kritično območje dva dela. Spodnjo kritično mejo dobimo kot **obratno vrednost** zgornje meje z **zamenjanima** stopinjama prostosti: F(m₁, m₂, 1 − α) = 1 / F(m₂, m₁, α).
 - Ta preizkus je zelo občutljiv na odstopanje od normalne porazdelitve. Sorodna preizkusa sta Levenov in Bartlettov.
+> **Zgled (dve pekarni).** Teža hlebcev: pekarna A n₁ = 10, s₁² = 36 g²; pekarna B n₂ = 13, s₂² = 16 g². Ali je izenačenost teže v pekarnah enaka?
+> - H₀: σ₁² = σ₂², H₁: σ₁² ≠ σ₂²; F = 36 / 16 = **2,25**; m₁ = 9, m₂ = 12.
+> - Zgornja kritična meja F(9, 12, 0,025) = 3,44; spodnja = 1 / F(12, 9, 0,025) = 1 / 3,87 = **0,26**.
+> - 0,26 < 2,25 < 3,44, zato H₀ **ne moremo zavrniti** (p = 0,19): razlike v izenačenosti teže ne moremo potrditi.
+> - Past: spodnje meje ne odčitaš kot 1 / 3,44, ampak z **zamenjanima** stopinjama prostosti.
 
 ### Delež (z, velik vzorec)
 - Vzorčni delež **p = n_a / n**, domnevni delež v populaciji Π₀.
@@ -155,12 +188,26 @@ const K2 = `
 - **Povezanost** je usklajeno gibanje vrednosti dveh spremenljivk. **Odvisnost** je vzročno-posledična povezanost: ena spremenljivka vpliva na drugo.
 - Povezanost ne dokazuje vzročnosti. Navidezno povezanost lahko povzroči tretja spremenljivka.
 - Vrsta analize glede na tip spremenljivk: številski → korelacija (Pearson) in regresija; urejenostni → korelacija rangov (Spearman); imenski → kontingenca.
+| Kaj zanima | Spremenljivke | Metoda |
+|---|---|---|
+| povezanost (spremenljivki enakovredni) | številski | Pearsonova korelacija |
+| povezanost | urejenostni | Spearmanova korelacija rangov |
+| povezanost | imenski | kontingenca (χ²) |
+| odvisnost (ena je pojasnjevana) | številska od številskih | regresijska analiza |
+| odvisnost | številska od opisne | preizkus skupin (t), ANOVA |
+| odvisnost | opisna od številskih | logit in probit modeli |
+
+- **Deterministična (funkcijska)** odvisnost: vrednost Y natančno določajo vrednosti X. **Stohastična (regresijska)**: Y = f(X) + slučajna napaka; zakonitost se pokaže šele na večjem številu enot, ko se individualni vplivi izničijo.
+- Statistično odvisnosti ne dokažemo; dobimo pa podlago za razumevanje pojava in boljše odločanje.
 
 ### Kontingenčna tabela in pričakovane frekvence
 - V kontingenčni tabeli so **opazovane frekvence** f za vse kombinacije kategorij dveh opisnih spremenljivk.
 - **Pričakovana frekvenca** je frekvenca, ki bi jo v polju pričakovali, če spremenljivki ne bi bili povezani: **f′ = (vsota vrstice · vsota stolpca) / n**.
 - **χ² = Σ (f − f′)² / f′**, sešteto po vseh poljih; **m = (K − 1)(G − 1)**, kjer sta K in G števili kategorij.
 - H₀: spremenljivki nista povezani. Kritično območje je samo na desni. Velik χ² pomeni velika odstopanja od nepovezanosti.
+- **Cochranovo pravilo:** pričakovana frekvenca naj bo **vsaj 5 v vsaj 80 % polj** in v **nobenem polju manjša od 1**. Če pravilo ni izpolnjeno, ima preizkus manjšo moč; povečamo vzorec ali **združimo kategorije**.
+- Predpostavka: opazovanja so **neodvisna**, vsako enoto štejemo samo enkrat.
+- χ² pove le, **ali** sta spremenljivki povezani, ne pa **kako**. Vsebino povezanosti razbereš iz **relativnih struktur** (npr. deleži po vrsticah: kateri način plačila je pri kateri skupini pogostejši).
 
 > **Zgled (način plačila in starost).** 200 kupcev: mlajši (100) plačajo z gotovino 20, s kartico 45, s telefonom 35; starejši (100) z gotovino 40, s kartico 45, s telefonom 15.
 > - Vsote stolpcev 60, 90, 50; pričakovane frekvence v obeh vrsticah 30, 45, 25.
@@ -171,11 +218,17 @@ const K2 = `
 - Poseben primer kontingence z najmanjšo tabelo; m = 1, kritična vrednost pri α = 0,05 je 3,84.
 - Pravilo: **v vseh poljih naj bo pričakovana frekvenca vsaj 5**.
 - **Yatesov popravek** od vsakega absolutnega odstopanja odšteje 0,5: χ² = Σ (|f − f′| − 0,5)² / f′. Prepreči podcenjevanje p-vrednosti pri majhnih vzorcih, lahko pa je pretiran.
+> **Zgled (obisk vaj in kolokvij).** 60 študentov: med 34, ki so redno hodili na vaje, jih je kolokvij opravilo 26; med 26, ki niso, 12.
+> - Vsote: vrstici 34 in 26, stolpca (opravil / ni opravil) 38 in 22. Pričakovane frekvence: 34 · 38 / 60 = 21,53; 12,47; 16,47; 9,53 (vse ≥ 5).
+> - Z Yatesovim popravkom: χ² = Σ (|f − f′| − 0,5)² / f′ = **4,60**; m = 1; kritična vrednost 3,84 → H₀ zavrnemo (p = 0,032).
+> - Brez popravka bi dobili 5,83 (p = 0,016): popravek χ² zmanjša.
+> - Kako: delež uspešnih je pri rednih obiskovalcih 26 / 34 = 76 %, pri ostalih 12 / 26 = 46 %.
 
 ### Preizkus skladnosti porazdelitve
 - Ena opisna spremenljivka; preverjamo, ali se opazovana porazdelitev ujema s predpostavljeno (npr. enakomerno).
 - Pričakovana frekvenca kategorije: **f′ = n · (predpostavljena verjetnost)**; pri enakomerni porazdelitvi f′ = n / K.
 - **χ² = Σ (f − f′)² / f′**, **m = K − 1**.
+- Za **zvezne** spremenljivke (razvrščene v razrede) lahko uporabimo tudi neparametrični **Kolmogorov-Smirnovov** preizkus.
 
 > **Zgled (klici po dnevih).** Klicni center je v tednu prejel 300 klicev: pon 72, tor 55, sre 50, čet 58, pet 65. Pri enakomerni porazdelitvi pričakujemo 60 na dan.
 > - χ² = (144 + 25 + 100 + 4 + 25) / 60 = **4,97**; m = 4; kritična vrednost 9,49.
@@ -210,6 +263,11 @@ const K2 = `
 - Za **urejenostne** spremenljivke ali kadar nas motijo osamelci. Vrednosti nadomestimo z rangi.
 - **r_S = 1 − 6 · Σ d² / (n³ − n)**, kjer je d razlika rangov iste enote pri obeh spremenljivkah.
 - Razlaga je enaka kot pri Pearsonovem koeficientu. Sorodna mera je Kendallov koeficient, ki šteje usklajene in neusklajene pare.
+- **Preizkus** H₀: ρ_S = 0 pri n ≥ 10: t = r_S · √(n − 2) / √(1 − r_S²), m = n − 2 (neparametričen preizkus).
+
+> **Zgled (dva ocenjevalca).** Ocenjevalca razvrstita šest prijav: rangi prvega 1, 2, 3, 4, 5, 6, drugega 2, 1, 4, 3, 6, 5. Razlike so ±1, Σ d² = 6.
+> - r_S = 1 − 6 · 6 / (216 − 6) = **0,83**: močna pozitivna povezanost rangov (ocenjevalca se večinoma strinjata).
+> - Pri 12 prijavah in r_S = 0,62 bi bil t = 0,62 · √10 / √(1 − 0,3844) = **2,50** > 2,228 (m = 10, α = 0,05): povezanost je značilna (p = 0,032).
 
 ## Enostavna linearna regresija
 
@@ -232,6 +290,13 @@ const K2 = `
 ### Preizkusi v regresiji
 - **Regresijski koeficient:** H₀: β₁ = 0 (Y ni linearno odvisen od X). **t = b₁ / se(b₁)**, **se(b₁) = s_e / √Σ (x − x̄)²**, **m = n − 2**.
 - **Model kot celota:** F = pojasnjena varianca / nepojasnjena varianca, m₁ = 1 in m₂ = n − 2. Pri enostavni regresiji je **F = t²** in oba preizkusa dasta isti sklep, enak tudi preizkusu o korelacijskem koeficientu.
+| Vir variabilnosti Y | Vsota kvadratov | m | Ocena variance |
+|---|---|---|---|
+| pojasnjena (regresija) | k_R = Σ (ŷ − ȳ)² | 1 (v multipli k) | s_R² = k_R / m₁ |
+| nepojasnjena (ostanki) | k_e = Σ (y − ŷ)² | n − 2 (v multipli n − k − 1) | s_e² = k_e / m₂ |
+| skupaj | k_Y = Σ (y − ȳ)² | n − 1 | |
+
+- F = s_R² / s_e². Pri zgledu z oglaševanjem spodaj: k_R = 105,66, k_e = 4,34, F = 105,66 / (4,34 / 4) = **97,3** ≈ t² = 9,9²; kritična vrednost F(1, 4) = 7,71.
 
 > **Zgled (oglaševanje in prodaja).** Šest mesecev: stroški oglaševanja x = 1, 2, 3, 4, 5, 6 (tisoč €), prodaja y = 12, 15, 15, 20, 22, 24 (tisoč €).
 > - x̄ = 3,5; ȳ = 18; Σ (x − x̄)² = 17,5; Σ (y − ȳ)(x − x̄) = 43; Σ (y − ȳ)² = 110.
@@ -245,6 +310,13 @@ const K2 = `
 - slučajne napake so **normalno porazdeljene** s povprečjem 0 (preverimo s histogramom standardiziranih ostankov; vrednosti zunaj intervala od −3 do 3 so osamelci);
 - **homoskedastičnost:** varianca napak je enaka pri vseh vrednostih X (v grafikonu ostankov je enakomeren pas; »pahljača« pomeni heteroskedastičnost);
 - napake so med seboj **neodvisne**.
+- Ukrepi ob kršitvah: dodamo manjkajočo pojasnjevalno spremenljivko, spremenljivke **logaritmiramo**, po premisleku izločimo izstopajočo enoto in jo obravnavamo posebej; pri heteroskedastičnosti lahko uporabimo robustne standardne napake.
+
+### Kako zapišeš razlago
+- **b₁:** »Če se [X] poveča za 1 [enoto X], se [Y] v povprečju poveča/zmanjša za [b₁] [enot Y].«
+- **r:** »Linearna povezanost med [Y] in [X] je pozitivna/negativna in [moč po lestvici].«
+- **r²:** »Z linearnim vplivom [X] pojasnimo [r² · 100] % variabilnosti [Y].«
+- **Sklep preizkusa:** »Pri α = … zavrnemo H₀ (oziroma je ne moremo zavrniti) in sklepamo, da …« – vedno z besedami naloge.
 
 ## Multipla regresija
 
@@ -256,6 +328,9 @@ const K2 = `
 ### Umetna (slamnata) spremenljivka
 - Opisno lastnost z dvema vrednostma vključimo kot spremenljivko z vrednostma **0 in 1**.
 - Njen koeficient pove, za koliko se Y **v povprečju razlikuje** med skupino z vrednostjo 1 in skupino z vrednostjo 0, pri enakih ostalih spremenljivkah.
+- Skupina z vrednostjo 0 je **bazna (referenčna)**. Umetna spremenljivka premakne le **konstanto**: pri x_D = 1 je konstanta b₀ + b_D, nakloni ostanejo enaki.
+- Opisna spremenljivka z **m kategorijami** potrebuje **m − 1 umetnih spremenljivk**; izpuščena kategorija je bazna. Z m spremenljivkami bi nastala popolna multikolinearnost (**past umetnih spremenljivk**). Primer: vrsta vozila (kolo, skuter, avto) → dve spremenljivki, skuter (0/1) in avto (0/1); kolo je bazno.
+- Če želimo, da ima skupina tudi drugačen naklon, dodamo **zmnožek** umetne in številske spremenljivke (x_D · x_j).
 
 ### Kakovost in preizkusi
 - **Koeficient multiple determinacije R²:** delež variabilnosti Y, ki ga pojasnijo vse pojasnjevalne spremenljivke skupaj. Z dodajanjem spremenljivk se R² nikoli ne zmanjša.
@@ -263,11 +338,21 @@ const K2 = `
 - **Preizkus modela kot celote (F):** H₀: β₁ = β₂ = … = β_k = 0; **m₁ = k**, **m₂ = n − k − 1**. Zavrnitev pomeni, da je vsaj en koeficient različen od 0.
 - **Preizkus posameznega koeficienta (t):** H₀: β_j = 0; t = b_j / se(b_j), **m = n − k − 1**. Če H₀ ne zavrnemo, spremenljivka ob prisotnosti ostalih ne prispeva značilno in jo lahko izpustimo.
 - **Koeficient parcialne korelacije:** povezanost med Y in eno pojasnjevalno spremenljivko, ko iz obeh izločimo vpliv ostalih.
+  - Izračunamo ga kot korelacijo **ostankov**: ostanke regresije Y na ostale spremenljivke koreliramo z ostanki regresije x_j na ostale spremenljivke.
+- **Koeficient multiple korelacije R = √R²:** moč linearne povezanosti med Y in vsemi pojasnjevalnimi skupaj (razlaga po lestvici, brez predznaka).
+- Pred ocenjevanjem pogledamo **matriko razsevnih grafikonov** (Y z vsako x_j) in **korelacijsko matriko** (kvadratna, simetrična, na diagonali 1). Korelacija z dihotomno spremenljivko (0/1) je **točkovna biserialna korelacija**.
+
+### Izbira boljšega modela
+- parcialni koeficienti so **značilni** (neznačilno spremenljivko obdržimo le, če to zahteva vsebina);
+- čim **večji delež pojasnjene variabilnosti** (višji popravljeni R², nižji s_e);
+- **načelo varčnosti (parsimoničnosti):** model naj bo toliko zapleten, kot je potrebno, in ne bolj.
 
 ### Multikolinearnost
 - Pojasnjevalne spremenljivke so med seboj močno povezane, zato modela ne moremo zanesljivo ločiti na posamezne vplive.
 - Značilen znak: **visok R² in hkrati neznačilni posamezni koeficienti**.
 - Mera: **VIF_j = 1 / (1 − r_j²)**, kjer je r_j² determinacijski koeficient regresije spremenljivke x_j na ostale pojasnjevalne. Vrednosti pod 5 običajno ne pomenijo težave.
+- **VIF > 5** pomeni pretirano multikolinearnost: problematično spremenljivko izpustimo ali spremenljivke združimo. Primer: r_j² = 0,84 → VIF = 1 / 0,16 = **6,25** (preveč).
+- Nekaj multikolinearnosti je vedno prisotne, ker pojasnjevalne spremenljivke praviloma niso neodvisne.
 
 ### Kako bereš računalniški izpis
 | V izpisu | Kaj pomeni |
@@ -287,6 +372,12 @@ const K2 = `
 > - R² = 5400 / 7200 = **0,75**; popravljeni R² = 1 − 0,25 · 39 / 36 = **0,73**.
 > - F = (5400 / 3) / (1800 / 36) = 1800 / 50 = **36**; m₁ = 3, m₂ = 36; kritična vrednost 2,87. Model kot celota je značilen.
 > - s_e = √50 = 7,07 kWh; posamezni koeficient je značilen (α = 0,05), če je |t| > 2,03.
+> **Zgled (čas dostave paketov).** Kurirska služba za 50 dostav oceni model: čas dostave (min) = 8,0 + 2,4 · razdalja (km) + 1,8 · število postankov + 6,5 · dež (1 = dežuje, 0 = ne). Skupna vsota kvadratov 4800, pojasnjena 3600.
+> - R² = 3600 / 4800 = **0,75**; popravljeni R² = 1 − (1200 / 46) / (4800 / 49) = **0,73**; s_e = √(1200 / 46) = 5,1 min.
+> - F = (3600 / 3) / (1200 / 46) = **46**; m₁ = 3, m₂ = 46; kritična vrednost 2,81 → model kot celota je značilen.
+> - Dež: b = 6,5, se = 2,48 → t = **2,62** > 2,013 (m = 46): v dežju je dostava pri enaki razdalji in enakem številu postankov v povprečju 6,5 min daljša (značilno, p = 0,012).
+> - Postanki: b = 1,8, se = 1,2 → t = **1,5** < 2,013 (p = 0,14): ob ostalih spremenljivkah niso značilni; po načelu varčnosti jih lahko izpustimo, če jih vsebina ne zahteva.
+> - Razdalja: vsak dodaten km pomeni v povprečju 2,4 min daljšo dostavo, ceteris paribus.
 `;
 
 const IZPIT = `
