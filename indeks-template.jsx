@@ -1683,7 +1683,7 @@ const GLOSSARY = [
   { t: "Resurs", s: "resurs", subj: "mpsp", d: "Sredstvo, ki sodeluje pri večkratni izvedbi procesa (stroj, delavec, prostor). Vložek: sodeluje enkrat (material)." },
   { t: "Vložek in izložek", s: "izložek", subj: "mpsp", d: "Vložki (materiali, podatki) se v procesu preoblikujejo v izložke (izdelke ali storitve z uporabno vrednostjo)." },
   { t: "Konkurenčne prednostne naloge", s: "prednostne naloge", subj: "mpsp", d: "Strateški cilji izdelave: stroški, kakovost, fleksibilnost, dobava (hitrost, zanesljivost)." },
-  { t: "Vzvodi", s: "vzvod", subj: "mpsp", d: "Štiri skupine odločitev izdelavne strategije: procesi, zmogljivosti, tehnologija in organizacija. Z njimi dosegamo konkurenčne prednostne naloge." },
+  { t: "Vzvodi", s: "vzvod", subj: "mpsp", d: "Štirje vzvodi izdelavnega procesa: zmogljivosti, materialni tokovi, informacijski tokovi ter sposobnost (natančnost) procesa. Z njimi dosegamo konkurenčne prednostne naloge." },
   { t: "Spider diagram", s: "spider", subj: "mpsp", d: "Radarski diagram za primerjavo konkurentov po dimenzijah konkuriranja (cena, kakovost, hitrost, prilagodljivost ...)." },
   { t: "Dejavniki kvalificiranja", s: "kvalificiranj", subj: "mpsp", d: "Lastnosti, ki morajo biti »dovolj dobre«, da stranka podjetje sploh upošteva; za razliko od dejavnikov zmagovanja." },
   { t: "Pretok in pretočni čas", s: "pretočni", subj: "mpsp", d: "Pretok = število enot na časovno enoto (P). Pretočni čas = čas, ki ga enota preživi v procesu (PČ). Z = P · PČ." },
