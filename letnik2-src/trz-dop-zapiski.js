@@ -357,6 +357,9 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 - **Ni vsak digitalni medij interaktiven in ni vsak interaktiven medij digitalen.**
 - Sem spadajo **mobilno trženje**, spletne skupnosti in neposredno trženje, kadar vključuje interakcijo. Omogoča večjo individualizacijo.
 - Všečki in sledilci so šele začetek: vrednost nastane z vodenjem dialoga in poglabljanjem odnosa.
+- **Uporabniško ustvarjene vsebine (UGC):** javno dostopne vsebine, ki jih ustvarijo uporabniki (ocene, komentarji, fotografije, posnetki); mešanica dejstev, mnenj in čustev, ki je podjetje ne nadzoruje.
+- **Vsebine, ki jih ustvari znamka (BGC):** povezane z izdelkom ali nepovezane (npr. zabavne vsebine znamke).
+- UGC, povezane z znamko, so lahko **nesponzorirane** (spontane objave porabnikov) ali **sponzorirane** (plačano sodelovanje, npr. z vplivneži). Nesponzorirane so pogosto bolj verodostojne, a jih znamka ne nadzoruje.
 
 ### Trženje na osnovi sodobnih tehnologij (pregled)
 - **Podatki in umetna inteligenca:** napovedovanje vedenja, personalizirane ponudbe in vsebine, avtomatizirano komuniciranje (klepetalni roboti), samodejno prilagajanje cen.

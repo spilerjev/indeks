@@ -32,6 +32,34 @@ const NOTES = `
 - Pri mesečnem planu primerjamo **agregatno** potrebno in razpoložljivo zmogljivost (pogosto samo na ozkih grlih).
 - Pri operativnem planu izvajamo **grobo planiranje zmogljivosti**: hiter preizkus izvedljivosti plana na kritičnih resursih.
 - Na ravni MRP izvajamo **podrobno planiranje zmogljivosti**: obremenitev vseh resursov na podlagi plana lansiranja nalogov.
+## Dolgoročno planiranje fiksnih zmogljivosti: strategije
+
+### Tri odločitve
+- **Katera vrsta** zmogljivosti (ročni, mehanizirani ali avtomatizirani procesi; izbira po obsegu in širini programa, pogosto s prelomnimi točkami stroškov).
+- **Kdaj in za koliko** povečati zmogljivost.
+- **Kje** jo locirati (posamezna lokacija ali mreža obratov in skladišč).
+
+### Kdaj: prehitevanje ali sledenje povpraševanju
+| | Prehitevanje povpraševanja | Sledenje povpraševanju |
+|---|---|---|
+| bistvo | zmogljivost dodamo, preden jo povpraševanje potrebuje | zmogljivost dodamo, ko jo povpraševanje že preseže |
+| primerno, ko | povpraševanje hitro raste, nepokrito povpraševanje je zelo drago, priložnost izriniti konkurenco | je presežna zmogljivost zelo draga, povpraševanje je zelo negotovo |
+| slabost | neizkoriščena zmogljivost (oportunitetni strošek), večje tveganje ob napačni napovedi | izgubljen del povpraševanja, možna trajna izguba tržnega deleža |
+
+### Za koliko: velike ali majhne enote
+- **Ekonomije obsega:** stroški postavitve rastejo počasneje od velikosti obrata (**pravilo šestih desetin**: stroški ∝ zmogljivost^0,6), specializirani procesi znižajo stroške na enoto.
+- **Disekonomije obsega:** višji stroški distribucije iz enega velikega obrata, večja kompleksnost in birokracija, večja izpostavljenost tveganjem.
+
+> **Zgled (pravilo šestih desetin).** Obrat z zmogljivostjo 10 000 enot stane 4 mio €. Obrat z dvakratno zmogljivostjo stane približno 4 · 2^0,6 = 4 · 1,516 = **6,06 mio €**: za 100 % več zmogljivosti plačamo le okoli 52 % več.
+
+## Ponovitev analize procesa: pretočni čas in variabilnost
+- **Teoretični pretočni čas** je najkrajši možni čas za eno enoto (le aktivnosti na kritični poti). **Dejanski pretočni čas** = teoretični + čakanje (pa še priprava, kontrola, transport).
+- **Učinkovitost pretočnega časa = teoretični / dejanski pretočni čas.** V storitvah je pogosto nekaj odstotkov.
+- **Variabilnost** časov med prihodi in časov izvedbe povzroča čakalne vrste; čakanje hitro narašča, ko se izkoriščenost bliža 100 %. Zato potrebujemo **varnostno zmogljivost** (zmogljivost nad pričakovanim povpraševanjem).
+- **Združevanje zmogljivosti** (ena skupna vrsta za več izvajalcev namesto ločenih vrst) skrajša čakanje pri isti zmogljivosti.
+- Pretočni čas skrajšamo z manj dela na kritičnih aktivnostih (hitreje, odstranimo delo brez dodane vrednosti), s premikom dela na nekritične aktivnosti (več vzporednosti) in z manj čakanja (manj variabilnosti, več zmogljivosti).
+
+> **Zgled (vloga za posojilo).** Obdelava vloge zahteva 45 minut dela, stranka pa odgovor dobi po treh delovnih dneh (3 · 8 h = 1 440 min). Učinkovitost pretočnega časa = 45 / 1 440 = **3,1 %**: skoraj ves čas vloga čaka.
 
 ## Mesečno (agregatno) planiranje izdelave
 

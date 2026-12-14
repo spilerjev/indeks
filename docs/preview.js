@@ -5461,7 +5461,15 @@ Za bolj tvegan projekt uporabimo vi\u0161jo, za manj tveganega ni\u017Ejo stopnj
 </li><li>
 <b>Subjektivni pristop:</b> projekte razvrstimo v razrede tveganja in WACC podjetja za vsak razred popravimo za nekaj odstotnih to\u010Dk (npr. +3 o. t. za nov trg, \u22122 o. t. za nadomestitev obstoje\u010De opreme).
 </li></ul>
-<div class="tip"><b>Zgled (stro\u0161ek kapitala projekta).</b> Primerljiva podjetja imajo beto 1,2; r_f = 3 %, tr\u017Ena premija 5 %. r_E = 3 + 1,2 \xB7 5 = <b>9 %</b>. Projekt bo financiran 60 % z lastni\u0161kim kapitalom in 40 % z dolgom po 5 %, davek 20 %: WACC = 0,6 \xB7 9 + 0,4 \xB7 5 \xB7 0,8 = 5,4 + 1,6 = <b>7,0 %</b>.</div>
+<div class="tip"><b>Zgled (stro\u0161ek kapitala projekta).</b> Primerljiva podjetja imajo beto 1,2; r_f = 3 %, tr\u017Ena premija 5 %. r_E = 3 + 1,2 \xB7 5 = <b>9 %</b>. Projekt bo financiran 60 % z lastni\u0161kim kapitalom in 40 % z dolgom po 5 %, davek 20 %: WACC = 0,6 \xB7 9 + 0,4 \xB7 5 \xB7 0,8 = 5,4 + 1,6 = <b>7,0 %</b>.<br><b>Zgled (razredi tveganja).</b> WACC podjetja je 10 %; za nadomestitev opreme uporablja 7 %, za raz\u0161iritev obstoje\u010De dejavnosti 10 %, za novo dejavnost 15 %. Projekt v novi dejavnosti ima IRR 12 %: z enotnim WACC bi ga sprejeli (12 % &gt; 10 %), z razredom tveganja ga zavrnemo (12 % &lt; 15 %). Nadomestitev z IRR 8 % bi z enotnim WACC zavrnili, z razredom pa sprejeli.</div>
+</div>
+<div class="note-card"><h3>Trajnostni projekti in notranja cena ogljika</h3>
+<ul><li>
+Metoda ostane enaka (NSV iz dodatnih denarnih tokov), spremeni se le nabor koristi: podjetje lahko izognjenim izpustom pripi\u0161e <b>notranjo (sen\u010Dno) ceno ogljika</b> in tako upo\u0161teva koristi, ki jih trg \u0161e ne pla\u010Da.
+</li><li>
+Tak\u0161ni projekti so pogosto <b>mejni</b>, zato je pri njih posebej pomembna analiza ob\u010Dutljivosti (npr. na ceno energije).
+</li></ul>
+<div class="tip"><b>Zgled (toplotna \u010Drpalka v obratu).</b> Izdatek 300 000 \u20AC, prihranek po davku 40 000 \u20AC na leto 10 let, WACC 8 % (DFA = 6,7101). NSV = \u2212300 000 + 40 000 \xB7 6,7101 = <b>\u221231 597 \u20AC</b>. \u010Ce podjetje izognjenim 60 t CO\u2082 na leto pripi\u0161e notranjo ceno 80 \u20AC/t, je dodatna korist 4 800 \u20AC na leto, SV = 32 208 \u20AC, raz\u0161irjena NSV = <b>+611 \u20AC</b>: projekt postane (komaj) sprejemljiv.</div>
 </div>
 <div class="note-card"><h3>Analiza ob\u010Dutljivosti</h3>
 <ul><li>
@@ -5540,6 +5548,10 @@ Vloga investicijske banke: <b>prevzem izdaje</b> (<em>underwriting</em>; banka o
 </li><li>
 <b>Stro\u0161ki izdaje:</b> razlika med ceno za vlagatelje in zneskom, ki ga dobi podjetje (provizija), neposredni stro\u0161ki (pravni, borzni, revizijski), posredni stro\u0161ki (\u010Das uprave), <b>podcenjenost</b> ob prvi izdaji (\xBBdenar, ostal na mizi\xAB) in padec te\u010Daja ob objavi izdaje (negativen signal zaradi asimetrije informacij).
 </li><li>
+<b>Opcija green shoe:</b> \u010De je povpra\u0161evanje ve\u010Dje od ponudbe, lahko banke pri izdajatelju kupijo dodatne delnice (do 15 % izdaje) po ceni izdaje.
+</li><li>
+Pri majhnih izdajah so neposredni stro\u0161ki sorazmerno najve\u010Dji (lahko \u010Detrtina zbranega zneska); skupaj s podcenjenostjo so stro\u0161ki javne ponudbe v povpre\u010Dju <b>blizu 30 %</b>.
+</li><li>
 Prednosti kotacije: la\u017Eji dostop do kapitala, tr\u017Ena cena kot merilo vrednosti, likvidnost in razpr\u0161itev premo\u017Eenja lastnikov. Slabosti: razkritja in stro\u0161ki poro\u010Danja, izguba nadzora in mo\u017Enost prevzema.
 </li></ul>
 <div class="tip"><b>Zgled (stro\u0161ki izdaje).</b> Podjetje izda 2 mio delnic po 15 \u20AC. Provizija banke je 5 % bruto zneska, drugi stro\u0161ki 0,4 mio \u20AC. Neto priliv = 30 \xB7 0,95 \u2212 0,4 = <b>28,1 mio \u20AC</b>; stro\u0161ki izdaje zna\u0161ajo 1,9 mio \u20AC oziroma <b>6,33 %</b> bruto zneska.</div>
@@ -5558,6 +5570,10 @@ Prednosti kotacije: la\u017Eji dostop do kapitala, tr\u017Ena cena kot merilo vr
 <b>Presihajo\u010Di sklad</b> (<em>sinking fund</em>): podjetje dolg odpla\u010Duje postopoma - z odpoklicem dela izdaje po nominalni vrednosti (\u017Ereb) ali z nakupom na trgu, kar je ceneje (\u010De obveznice kotirajo nad nominalno vrednostjo, podjetje kupi po nominalni z \u017Erebom, sicer na trgu).
 </li><li>
 <b>Refinanciranje</b> se spla\u010Da, \u010De je sedanja vrednost prihrankov pri obrestih (po davkih) ve\u010Dja od stro\u0161kov pred\u010Dasnega popla\u010Dila in nove izdaje (po davkih).
+</li><li>
+<b>Trajnostno vezano financiranje:</b> posojila in obveznice, pri katerih se mar\u017Ea oziroma kupon <b>zni\u017Ea</b>, \u010De podjetje dose\u017Ee dogovorjene merljive trajnostne cilje, in <b>zvi\u0161a</b>, \u010De jih ne. Cilji morajo biti preverljivi, sicer grozi o\u010Ditek zelenega zavajanja.
+</li><li>
+<b>Alternativni viri:</b> mno\u017Ei\u010Dno financiranje (lastni\u0161ko ali dol\u017Eni\u0161ko), platforme za posojanje, <b>zasebni dolg</b> (skladi posojajo neposredno podjetjem) in financiranje v okviru prodajnih platform. Za mala in srednja podjetja ostaja banka glavni vir; alternative pridejo v po\u0161tev, ko \u0161teje hitrost ali je projekt nenavaden.
 </li></ul>
 </div>
 <h2>Struktura kapitala</h2>
@@ -9880,6 +9896,12 @@ Uporaba omre\u017Ene informacijske infrastrukture za <b>interakcijo med podjetje
 Sem spadajo <b>mobilno tr\u017Eenje</b>, spletne skupnosti in neposredno tr\u017Eenje, kadar vklju\u010Duje interakcijo. Omogo\u010Da ve\u010Djo individualizacijo.
 </li><li>
 V\u0161e\u010Dki in sledilci so \u0161ele za\u010Detek: vrednost nastane z vodenjem dialoga in poglabljanjem odnosa.
+</li><li>
+<b>Uporabni\u0161ko ustvarjene vsebine (UGC):</b> javno dostopne vsebine, ki jih ustvarijo uporabniki (ocene, komentarji, fotografije, posnetki); me\u0161anica dejstev, mnenj in \u010Dustev, ki je podjetje ne nadzoruje.
+</li><li>
+<b>Vsebine, ki jih ustvari znamka (BGC):</b> povezane z izdelkom ali nepovezane (npr. zabavne vsebine znamke).
+</li><li>
+UGC, povezane z znamko, so lahko <b>nesponzorirane</b> (spontane objave porabnikov) ali <b>sponzorirane</b> (pla\u010Dano sodelovanje, npr. z vplivne\u017Ei). Nesponzorirane so pogosto bolj verodostojne, a jih znamka ne nadzoruje.
 </li></ul>
 </div>
 <div class="note-card"><h3>Tr\u017Eenje na osnovi sodobnih tehnologij (pregled)</h3>
@@ -13520,6 +13542,40 @@ Pri operativnem planu izvajamo <b>grobo planiranje zmogljivosti</b>: hiter preiz
 Na ravni MRP izvajamo <b>podrobno planiranje zmogljivosti</b>: obremenitev vseh resursov na podlagi plana lansiranja nalogov.
 </li></ul>
 </div>
+<h2>Dolgoro\u010Dno planiranje fiksnih zmogljivosti: strategije</h2>
+<div class="note-card"><h3>Tri odlo\u010Ditve</h3>
+<ul><li>
+<b>Katera vrsta</b> zmogljivosti (ro\u010Dni, mehanizirani ali avtomatizirani procesi; izbira po obsegu in \u0161irini programa, pogosto s prelomnimi to\u010Dkami stro\u0161kov).
+</li><li>
+<b>Kdaj in za koliko</b> pove\u010Dati zmogljivost.
+</li><li>
+<b>Kje</b> jo locirati (posamezna lokacija ali mre\u017Ea obratov in skladi\u0161\u010D).
+</li></ul>
+</div>
+<div class="note-card"><h3>Kdaj: prehitevanje ali sledenje povpra\u0161evanju</h3>
+<div class="tbl"><table><thead><tr><th></th><th>Prehitevanje povpra\u0161evanja</th><th>Sledenje povpra\u0161evanju</th></tr></thead><tbody><tr><td>bistvo</td><td>zmogljivost dodamo, preden jo povpra\u0161evanje potrebuje</td><td>zmogljivost dodamo, ko jo povpra\u0161evanje \u017Ee prese\u017Ee</td></tr><tr><td>primerno, ko</td><td>povpra\u0161evanje hitro raste, nepokrito povpra\u0161evanje je zelo drago, prilo\u017Enost izriniti konkurenco</td><td>je prese\u017Ena zmogljivost zelo draga, povpra\u0161evanje je zelo negotovo</td></tr><tr><td>slabost</td><td>neizkori\u0161\u010Dena zmogljivost (oportunitetni stro\u0161ek), ve\u010Dje tveganje ob napa\u010Dni napovedi</td><td>izgubljen del povpra\u0161evanja, mo\u017Ena trajna izguba tr\u017Enega dele\u017Ea</td></tr></tbody></table></div>
+</div>
+<div class="note-card"><h3>Za koliko: velike ali majhne enote</h3>
+<ul><li>
+<b>Ekonomije obsega:</b> stro\u0161ki postavitve rastejo po\u010Dasneje od velikosti obrata (<b>pravilo \u0161estih desetin</b>: stro\u0161ki \u221D zmogljivost^0,6), specializirani procesi zni\u017Eajo stro\u0161ke na enoto.
+</li><li>
+<b>Disekonomije obsega:</b> vi\u0161ji stro\u0161ki distribucije iz enega velikega obrata, ve\u010Dja kompleksnost in birokracija, ve\u010Dja izpostavljenost tveganjem.
+</li></ul>
+<div class="tip"><b>Zgled (pravilo \u0161estih desetin).</b> Obrat z zmogljivostjo 10 000 enot stane 4 mio \u20AC. Obrat z dvakratno zmogljivostjo stane pribli\u017Eno 4 \xB7 2^0,6 = 4 \xB7 1,516 = <b>6,06 mio \u20AC</b>: za 100 % ve\u010D zmogljivosti pla\u010Damo le okoli 52 % ve\u010D.</div>
+</div>
+<h2>Ponovitev analize procesa: preto\u010Dni \u010Das in variabilnost</h2>
+<ul><li>
+<b>Teoreti\u010Dni preto\u010Dni \u010Das</b> je najkraj\u0161i mo\u017Eni \u010Das za eno enoto (le aktivnosti na kriti\u010Dni poti). <b>Dejanski preto\u010Dni \u010Das</b> = teoreti\u010Dni + \u010Dakanje (pa \u0161e priprava, kontrola, transport).
+</li><li>
+<b>U\u010Dinkovitost preto\u010Dnega \u010Dasa = teoreti\u010Dni / dejanski preto\u010Dni \u010Das.</b> V storitvah je pogosto nekaj odstotkov.
+</li><li>
+<b>Variabilnost</b> \u010Dasov med prihodi in \u010Dasov izvedbe povzro\u010Da \u010Dakalne vrste; \u010Dakanje hitro nara\u0161\u010Da, ko se izkori\u0161\u010Denost bli\u017Ea 100 %. Zato potrebujemo <b>varnostno zmogljivost</b> (zmogljivost nad pri\u010Dakovanim povpra\u0161evanjem).
+</li><li>
+<b>Zdru\u017Eevanje zmogljivosti</b> (ena skupna vrsta za ve\u010D izvajalcev namesto lo\u010Denih vrst) skraj\u0161a \u010Dakanje pri isti zmogljivosti.
+</li><li>
+Preto\u010Dni \u010Das skraj\u0161amo z manj dela na kriti\u010Dnih aktivnostih (hitreje, odstranimo delo brez dodane vrednosti), s premikom dela na nekriti\u010Dne aktivnosti (ve\u010D vzporednosti) in z manj \u010Dakanja (manj variabilnosti, ve\u010D zmogljivosti).
+</li></ul>
+<div class="tip"><b>Zgled (vloga za posojilo).</b> Obdelava vloge zahteva 45 minut dela, stranka pa odgovor dobi po treh delovnih dneh (3 \xB7 8 h = 1 440 min). U\u010Dinkovitost preto\u010Dnega \u010Dasa = 45 / 1 440 = <b>3,1 %</b>: skoraj ves \u010Das vloga \u010Daka.</div>
 <h2>Mese\u010Dno (agregatno) planiranje izdelave</h2>
 <div class="note-card"><h3>Namen</h3>
 <ul><li>
