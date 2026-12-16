@@ -134,7 +134,7 @@ const CFG = {
     { id: 'mpsp-izpit12', name: 'Naloge v slogu izpita: zaloge, MRP, planiranje, kakovost', from: ['mpsp-izpit', 'mpsp-izpit2'] },
     'mpsp-izpit3',
     { id: 'mpsp-v56', name: 'Planiranje zmogljivosti, drevo odločanja, simulacija, lokacija', from: ['mpsp-v56-teorija', 'mpsp-v56-drevo'] },
-    'mpsp-v56-rac',
+    'mpsp-v56-rac', 'mpsp-rac-zmogljivosti-lokacija',
   ],
 };
 

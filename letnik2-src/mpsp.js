@@ -147,3 +147,8 @@ module.exports = {
   p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
   p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }
+
+// Dopolnitev 2 (16. 12. 2026): računski komplet o dolgoročnem planiranju zmogljivosti (izpit) in kartice (izpit; razmestitev
+// in napovedovanje v k1). Vir mpsp-dop2.js; komplete in kartice doda v del iz polja part (dop2.js). Kompletov k1 namerno
+// ne deli v izpit (odločitev lastnika o delnem izpitu še odprta).
+require('../dop2').attach(module.exports, require('./mpsp-dop2'), {});
