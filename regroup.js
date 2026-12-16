@@ -7,18 +7,25 @@ const SPLIT_OVER = 36;
 const CFG = {
   's1/mikro/k1': [
     { id: 'mikro-k1-trg', name: 'Razmišljati kot ekonomist, trg in ravnotežje', from: ['mikro-k1-ekonomist', 'mikro-k1-ponudba'] },
+    'mikro-k1-ekonomist-dodatno', 'mikro-k1-trg-dodatno',
     { id: 'mikro-k1-elast', name: 'Elastičnost, vloga države in potrošnik (+ povezovanje)', from: ['mikro-k1-elasticnost', 'mikro-k1-potrosnik', 'mikro-k1-povezi'] },
+    'mikro-k1-potrosnik-dodatno', 'mikro-k1-povprasevanje-teorija',
     'mikro-k1-stari',
     { id: 'mikro-k1-rac', name: 'Računske naloge (tudi v slogu kolokvija)', from: ['mikro-k1-racunske', 'mikro-k1-stari-rac'], calc: true },
+    'mikro-k1-ekonomist-rac', 'mikro-k1-povprasevanje-elasticnosti',
   ],
   's1/mikro/k2': [
     { id: 'mikro-k2-proiz', name: 'Proizvodnja in proizvodni stroški', from: ['mikro-k2-proizvodnja', 'mikro-k2-stroski'] },
+    'mikro-k2-proizvodnja-teorija', 'mikro-k2-stroski-teorija',
     { id: 'mikro-k2-konk', name: 'Popolna konkurenca (+ povezovanje)', from: ['mikro-k2-konkurenca', 'mikro-k2-povezi'] },
-    'mikro-k2-racunske',
+    'mikro-k2-konkurenca-teorija',
+    'mikro-k2-racunske', 'mikro-k2-proizvodnja-rac', 'mikro-k2-stroski-rac', 'mikro-k2-konkurenca-rac',
   ],
   's1/mikro/izpit': [
     { id: 'mikro-iz-strukture', name: 'Tržne strukture in trg dela (+ povezovanje)', from: ['mikro-iz-monopol', 'mikro-iz-oligopol', 'mikro-iz-delo', 'mikro-iz-povezi'] },
+    'mikro-iz-monopol-teorija', 'mikro-iz-oligopol-teorija', 'mikro-iz-delo-teorija',
     { id: 'mikro-iz-rac', name: 'Računske naloge (celotna snov)', from: ['mikro-iz-racunske', 'mikro-iz-k1'], calc: true },
+    'mikro-iz-monopol-rac', 'mikro-iz-oligopol-rac', 'mikro-iz-delo-rac',
   ],
   's1/mng/izpit': [
     { id: 'mng-uvod2', name: 'Uvod v management (+ povezovanje)', from: ['mng-uvod', 'mng-povezi'] },

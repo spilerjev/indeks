@@ -22,4 +22,5 @@ function subject(id, bloki, notesOpts) {
 
 module.exports = [
   subject('mng', ['vse']),
+  subject('mikro', ['k12', 'k3'], { NOTES_K1: { copyTo: ['izpit'] }, NOTES_K2: { copyTo: ['izpit'] } }),   // izpit nosi kopijo zapiskov k1 in k2
 ];
