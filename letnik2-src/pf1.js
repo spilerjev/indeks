@@ -265,7 +265,8 @@ module.exports = {
       flashcards: [{ id: 'pf1-c-tvm-vfi', name: 'Časovna vrednost, obveznice, delnice', cards: p3.kartice.map(([front, back]) => ({ front, back })) },
         { id: 'pf1-c-tveganje', name: 'Tveganje, CAPM, stroški kapitala', cards: v36.kartice.map(([front, back]) => ({ front, back })) }],
     },
-    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO, decks: [
+    // izpitna roka (VIS, 16. 11. 2026); kompleti in kartice k1/k2 tudi v izpitu (isti id, share-decks.js)
+    { id: 'izpit', name: 'Izpit', type: 'izpit', dates: ['2027-01-25', '2027-02-09'], shareFrom: ['k1', 'k2'], audio: AUDIO, decks: [
         { id: 'pf1-iz-teorija', name: 'Teorija v slogu izpita', questions: require('./pf1-stari').teorija },
         { id: 'pf1-iz-racunske', name: 'Računske v slogu izpita', calc: true, questions: require('./pf1-stari').racunske },
         { id: 'pf1-iz-teorija2', name: 'Teorija v slogu izpita (2. sklop)', questions: require('./pf1-stari2').teorija },

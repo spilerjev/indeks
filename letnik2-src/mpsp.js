@@ -131,7 +131,8 @@ module.exports = {
         { id: 'mpsp-c-3', name: 'Razmestitev in napovedovanje', cards: v3.kartice.map(([front, back]) => ({ front, back })) }],
     },
     { id: 'k2', name: '2. kolokvij', type: 'kolokvij' },
-    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO, decks: [{ id: 'mpsp-izpit', name: 'Vaje v slogu izpita', questions: izpit },
+    // izpitna roka (VIS, 16. 11. 2026); kompletov kolokvija namerno NE deli (delni izpit, odločitev lastnika še odprta)
+    { id: 'izpit', name: 'Izpit', type: 'izpit', dates: ['2027-01-18', '2027-02-01'], audio: AUDIO, decks: [{ id: 'mpsp-izpit', name: 'Vaje v slogu izpita', questions: izpit },
       { id: 'mpsp-v56-drevo', name: 'Drevo odločanja (dopolni drevo)', questions: v56.drevo },
       { id: 'mpsp-v56-teorija', name: 'Planiranje zmogljivosti, simulacija, lokacija (ni za kolokvij)', questions: v56.teorija },
       { id: 'mpsp-v56-rac', name: 'Računske: prelomne točke, zamenjava stroja, drevo, simulacija, lokacija', calc: true, questions: v56.rac }, { id: 'mpsp-izpit3', name: 'Vaje v slogu izpita (2. sklop)', questions: require('./mpsp-stari2') }, { id: 'mpsp-izpit2', name: 'Vaje v slogu izpita: zaloge, MRP, planiranje, kakovost', questions: require('./mpsp-stari') }] },

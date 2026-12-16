@@ -100,7 +100,7 @@ const CFG = {
   ],
   'y2s1/stana/k2': [
     { id: 'stana-domneve2', name: 'Osnove preizkušanja domnev (+ povezovanje)', from: ['stana-domneve', 'stana-k2-povezi'] },
-    'stana-sredine', 'stana-anova-var', 'stana-hi2', 'stana-regresija', 'stana-multipla',
+    'stana-sredine', 'stana-anova-var', 'stana-hi2', 'stana-regresija', 'stana-multipla', 'stana-k2-dodatno',
     'stana-2pp-stari',
     'stana-rac-domneve', 'stana-rac-sredine', 'stana-rac-hi-kor', 'stana-rac-regresija',
   ],
@@ -109,7 +109,7 @@ const CFG = {
     { id: 'trz-vred-povp', name: 'Vrednost, zadovoljstvo, merjenje povpraševanja in tržni delež', from: ['trz-vrednost', 'trz-povprasevanje'] },
     'trz-strategija', 'trz-okolje', 'trz-raziskave', 'trz-vedenje', 'trz-ciljno',
     { id: 'trz-vaje', name: 'Lastni primeri: Vizorka, Medvrt in Akord', from: ['trz-glass', 'trz-vaje-argeta-duo'] },
-    'trz-zci-novi', 'trz-cena', 'trz-cenovne-strategije', 'trz-trzne-poti', 'trz-komuniciranje', 'trz-komuniciranje-neposredno', 'trz-rac-cena',
+    'trz-zci-novi', 'trz-cena', 'trz-cenovne-strategije', 'trz-trzne-poti', 'trz-komuniciranje', 'trz-komuniciranje-neposredno', 'trz-sodobne-tehnologije', 'trz-rac-cena',
   ],
   'y2s1/eeu/k1': [
     'eeu-povojna', 'eeu-pristopi', 'eeu-krogi', 'eeu-vzhod', 'eeu-vaje1',
@@ -138,10 +138,26 @@ const CFG = {
   ],
 };
 
+/* Del z deljenimi kompleti (shareFrom, glej share-decks.js): najprej enaki sklopi kot v izvornih delih (isti vidni ID,
+   tudi sklopi, ki v izvoru niso v konfiguraciji), nato lastni sklopi dela po njegovi konfiguraciji ali vrstnem redu. */
+function sharedCfg(sem, subj, part, rawIds) {
+  const out = [], srcIds = new Set();
+  for (const sid of part.shareFrom) {
+    const c = CFG[`${sem.id}/${subj.id}/${sid}`] || [];
+    const named = new Set(c.flatMap((it) => (typeof it === 'string' ? [it] : it.from)));
+    out.push(...c);
+    (rawIds[sid] || []).forEach((id) => { srcIds.add(id); if (!named.has(id)) out.push(id); });
+  }
+  const own = CFG[`${sem.id}/${subj.id}/${part.id}`];
+  return [...out, ...(own || (rawIds[part.id] || []).filter((id) => !srcIds.has(id)))];
+}
+
 function regroup(data) {
-  for (const sem of data) for (const subj of sem.subjects) for (const part of subj.parts) {
+  for (const sem of data) for (const subj of sem.subjects) {
+  const rawIds = Object.fromEntries(subj.parts.map((p) => [p.id, (p.decks || []).map((d) => d.id)]));   // pred združevanjem
+  for (const part of subj.parts) {
     const key = `${sem.id}/${subj.id}/${part.id}`;
-    const cfg = CFG[key];
+    const cfg = Array.isArray(part.shareFrom) && part.shareFrom.length ? sharedCfg(sem, subj, part, rawIds) : CFG[key];
     const byId = {}; (part.decks || []).forEach((d) => { byId[d.id] = d; });
     const used = new Set();
     let out = [];
@@ -169,6 +185,7 @@ function regroup(data) {
       } else final.push(d);
     }
     part.decks = final;
+  }
   }
   return data;
 }

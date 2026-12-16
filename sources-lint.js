@@ -33,6 +33,8 @@ const ALLOW = [
   ["pravo/izpit:notes", "Omejitve: zakonita licenca (odplačno: učbeniki, pregledi tiska), prosta uporaba", "snov: zakonita licenca po ZASP (kopija zapiskov k2)"],
   ["pravo/k2/pk2-pren#13.explanation", "uporaba po zakonu (čitanke in učbeniki, pregledi tiska) - posega le", "snov: zakonita licenca po ZASP"],
   ["mikro/k1/mikro-k1-rac#10.q", "vzame 20 minut, ena stran povzetka učbenika pa 1 uro. Koliko je oportunitetni", "izmišljena računska naloga"],
+  ["pravo/izpit/pk2-pren#13.explanation", "uporaba po zakonu (čitanke in učbeniki, pregledi tiska) - posega le", "snov: zakonita licenca po ZASP (deljen komplet k2)"],
+  ["mikro/izpit/mikro-k1-rac#10.q", "vzame 20 minut, ena stran povzetka učbenika pa 1 uro. Koliko je oportunitetni", "izmišljena računska naloga (deljen komplet k1)"],
   ["mng/izpit/mng-kont#9.options[1]", "uporabljati originalni, nepopisani učbenik", "šaljiva napačna možnost"],
   ["inf/k1:notes", "poteka predmet Izpit 75 točk + vaje 25 točk , za oceno 6 skupaj vsaj", "organizacija ocene (sestavni del ocene)"],
   ["inf/izpit:notes", "poteka predmet Izpit 75 točk + vaje 25 točk , za oceno 6 skupaj vsaj", "organizacija ocene (kopija zapiskov k1)"],

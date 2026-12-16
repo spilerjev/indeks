@@ -361,12 +361,61 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 - **Vsebine, ki jih ustvari znamka (BGC):** povezane z izdelkom ali nepovezane (npr. zabavne vsebine znamke).
 - UGC, povezane z znamko, so lahko **nesponzorirane** (spontane objave porabnikov) ali **sponzorirane** (plačano sodelovanje, npr. z vplivneži). Nesponzorirane so pogosto bolj verodostojne, a jih znamka ne nadzoruje.
 
-### Trženje na osnovi sodobnih tehnologij (pregled)
-- **Podatki in umetna inteligenca:** napovedovanje vedenja, personalizirane ponudbe in vsebine, avtomatizirano komuniciranje (klepetalni roboti), samodejno prilagajanje cen.
-- **Mobilno in lokacijsko trženje:** ponudba glede na kraj in trenutek.
-- **Navidezna in obogatena resničnost:** preizkus izdelka pred nakupom, doživetja znamke.
-- **Vplivneži in vsebinsko trženje** na družbenih omrežjih.
-- Izzivi: varstvo zasebnosti in osebnih podatkov, zaupanje, etična raba podatkov.
+## Trženje na osnovi sodobnih tehnologij
+
+### Kaj se spremeni
+- Digitalne tehnologije trženju prinesejo tri stvari hkrati: **podatke o posameznem porabniku**, **dvosmerno komunikacijo** (porabnik odgovarja, ocenjuje in ustvarja) in **odziv v realnem času** (ponudba se spremeni glede na kraj, trenutek in vedenje).
+- Splet se je razvijal od **spleta za branje** (podjetje objavi, porabnik bere) prek **spleta za sodelovanje** (družbena omrežja, ocene, vsebine porabnikov) do zamisli **Web 3.0**: decentraliziranih storitev, pri katerih imajo uporabniki večji nadzor nad podatki in lahko imajo v lasti digitalne dobrine.
+- Tehnologija sama ni strategija: tudi pri novih orodjih ostaja izhodišče ciljni porabnik, vrednost zanj in dolgoročni odnos.
+
+### Vsebine porabnikov in vsebine znamke
+| Vrsta | Kdo ustvari | Zgled (izmišljena znamka Planika, oprema za pohodnike) |
+|---|---|---|
+| vsebina znamke, povezana z izdelkom | znamka | video o tem, kako pravilno nastaviti nahrbtnik |
+| vsebina znamke, nepovezana z izdelkom | znamka | serija posnetkov o lepih poteh, nahrbtnik se ne omenja |
+| nesponzorirana UGC, povezana z znamko | porabnik, brez plačila | pohodnica sama objavi fotografijo s Planikinim nahrbtnikom |
+| sponzorirana UGC | porabnik ali vplivnež, plačano | vplivnež za plačilo objavi pohod s Planikino opremo |
+| UGC, nepovezana z znamko | porabnik | fotografije razgledov brez kakršne koli znamke |
+- **Prednost UGC:** večja verodostojnost in doseg, nizki stroški, vpogled v to, kako porabniki izdelek res uporabljajo.
+- **Tveganje UGC:** znamka nad vsebino nima nadzora; negativne objave se širijo enako hitro kot pozitivne.
+- Znamka UGC **spodbuja** (izzivi, oznake, natečaji), jo **spremlja in se nanjo odziva**, za ponovno uporabo vsebine v oglasih pa potrebuje dovoljenje avtorja. Sponzorirano objavo je treba **jasno označiti kot oglas**.
+
+### Personalizacija
+- **Personalizacija:** podjetje na podlagi podatkov o posamezniku (pretekli nakupi, brskanje, lokacija) samo prilagodi ponudbo, vsebino ali sporočilo. Zgled: spletna knjigarna vsakemu kupcu pokaže drug izbor priporočil.
+- **Kustomizacija (prilagajanje po meri):** porabnik **sam** izbere ali sestavi lastnosti izdelka, npr. barvo, velikost in napis na kolesarski majici. Pri množičnem prilagajanju to podjetje omogoča v velikem obsegu.
+- Personalizacija je skrajna oblika ciljnega trženja: segment z enim porabnikom (trženje »eden za enega«).
+- **Paradoks personalizacije in zasebnosti:** porabniki želijo ponudbe po svoji meri, hkrati pa jih skrbi zbiranje podatkov, ki jih personalizacija zahteva. Pretirana personalizacija deluje vsiljivo. Pri osebnih podatkih velja Splošna uredba o varstvu podatkov (GDPR): podjetje potrebuje pravno podlago (npr. privolitev) in mora povedati, kaj z njimi počne.
+
+### Spletne skupnosti in mobilno trženje
+- **Spletna skupnost znamke** povezuje ljudi, ki jih druži zanimanje za znamko ali dejavnost. Člani si pomagajo med seboj, predlagajo izboljšave in so pogosto najbolj zvesti porabniki.
+- **Mobilno trženje** porabnika doseže prek telefona: aplikacije, potisna obvestila, sporočila, mobilna plačila.
+- **Lokacijsko trženje** ponudbo prilagodi kraju: ko član programa zvestobe vstopi v nakupovalno središče, dobi kupon za trgovino v njem. Potreben je pristanek porabnika.
+
+### Navidezna in obogatena resničnost
+| | Navidezna resničnost (VR) | Obogatena resničnost (AR) |
+|---|---|---|
+| Okolje | povsem računalniško ustvarjeno, uporabnik je vanj »potopljen« | resnično okolje, ki mu dodamo digitalne elemente |
+| Naprava | praviloma očala ali čelada za VR | najpogosteje kamera telefona ali tablice |
+| Zgled | navidezni ogled počitniškega apartmaja pred rezervacijo | aplikacija trgovine s pohištvom postavi navidezen kavč v kupčevo dnevno sobo |
+- Uporaba v trženju: **preizkus pred nakupom** (oblačila, očala, ličila, pohištvo), navidezni prodajni saloni, doživetja znamke na dogodkih, usposabljanje prodajalcev.
+- Korist za porabnika je manj negotovosti pred nakupom, za podjetje pa manj vračil in bolj zapomnljiva izkušnja.
+
+### Metaverzum
+- **Metaverzum** so trajni, skupni tridimenzionalni navidezni svetovi, v katerih se ljudje kot **avatarji** srečujejo, igrajo, obiskujejo dogodke in kupujejo, tudi **digitalne izdelke** (oblačila in opremo za avatarje).
+- Trženjske možnosti: navidezne trgovine in razstave, svetovi znamke, koncerti in dogodki, prodaja digitalnih različic izdelkov, včasih povezanih s fizičnim izdelkom.
+- Omejitve: občinstvo je razdrobljeno in pogosto mlado, tehnologija in navade se hitro spreminjajo, zanimanje je nihalo. Smiselno je predvsem, kadar ciljna skupina v teh svetovih res preživlja čas.
+
+### Umetna inteligenca
+- **Napovedna analitika:** iz podatkov oceni verjetno prihodnje vedenje, npr. katere naročnike bo verjetno izgubil ponudnik pretočnih vsebin, da jim pravočasno ponudi ugodnost.
+- **Priporočilni sistemi** in personalizirane vsebine (kaj pokazati komu in kdaj).
+- **Pogovorni vmesniki** (klepetalni roboti) za odgovore porabnikom kadar koli.
+- **Generativna UI** pripravi osnutke besedil, slik in posnetkov za oglase ter različice za posamezne segmente.
+- **Dinamično oblikovanje cen** glede na povpraševanje, zaloge in čas.
+- Tveganja: napačni ali izmišljeni odgovori, pristranskost podatkov, vprašanja avtorskih pravic in uporabe podobe resničnih oseb, izguba zaupanja. Evropski akt o umetni inteligenci (od avgusta 2026) zahteva, da je globoki ponaredek označen kot umetno ustvarjen, ponudniki generativnih sistemov pa morajo izdelke strojno berljivo označiti.
+
+### Izzivi
+- **Zasebnost in varstvo podatkov**, **zaupanje** (prikrito oglaševanje, ponarejene ocene), **etična raba podatkov** in **digitalni razkorak** med skupinami porabnikov.
+- Merilo uspeha ni število všečkov ali tehnoloških novosti, ampak vrednost za porabnika in dolgoročni odnos z njim.
 `;
 
 module.exports = { NOTES };

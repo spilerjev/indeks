@@ -23,6 +23,8 @@ if (!sem) throw new Error('Ni semestra y2s1 - najprej zaženi add-letnik2.js');
 
 const IDS = require('./ids-lib');   // stalni id vprašanj: iz modula (withId), sicer podedovan iz starega kompleta, sicer nov
 const TAKEN = IDS.takenIds(data);
+const SHARE = require('./share-decks');   // deljeni kompleti (shareFrom): kopije stran pred harden, na koncu na novo
+SHARE.unshare(data);
 const upsert = (list, items) => {
   for (const it of items || []) {
     const i = list.findIndex((x) => x.id === it.id);
@@ -40,7 +42,8 @@ for (const mod of MODULES) {
   if (mod.smer) subj.smer = mod.smer; else delete subj.smer;   // 'poslovna' | 'ekonomska' (glej subjVisible v predlogi)
   subj.parts = mod.parts.map((mp) => {
     const ex = subj.parts.find((p) => p.id === mp.id) || {};
-    const part = { ...ex, id: mp.id, name: mp.name, type: mp.type, ...(mp.date ? { date: mp.date } : {}), ...(mp.signup ? { signup: mp.signup } : {}), ...(mp.audio ? { audio: mp.audio } : {}), decks: ex.decks ? [...ex.decks] : [] };
+    const part = { ...ex, id: mp.id, name: mp.name, type: mp.type, ...(mp.date ? { date: mp.date } : {}), ...(mp.dates ? { dates: mp.dates } : {}), ...(mp.signup ? { signup: mp.signup } : {}), ...(mp.audio ? { audio: mp.audio } : {}), decks: ex.decks ? [...ex.decks] : [] };
+    if (mp.shareFrom) part.shareFrom = mp.shareFrom; else delete part.shareFrom;   // izpit pokaže komplete in kartice kolokvijev (share-decks.js)
     IDS.upsertDecks(part.decks, mp.decks, TAKEN, mod.id + '/' + mp.id);
     if (mp.flashcards) { part.flashcards = part.flashcards ? [...part.flashcards] : []; upsert(part.flashcards, mp.flashcards); }
     if (mp.notes) {
@@ -82,4 +85,5 @@ for (const subj of sem.subjects.filter((su) => SEL.has(su.id))) {
 }
 
 require('./id-patches').applyIdPatches(data);   // popravki po stalnem id (id-patches-data.json)
+SHARE.share(data, console.log);   // vedno zadnje: kopije deljenih kompletov iz končnih izvornih kompletov
 fs.writeFileSync(DATA_PATH, JSON.stringify(data));

@@ -293,7 +293,8 @@ module.exports = {
         { id: 'trz-c-3', name: 'Ciljno trženje (STP)', cards: p5.kartice.map(([front, back]) => ({ front, back })) }],
     },
     {
-      id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO,
+      // izpitna roka (VIS, 16. 11. 2026); kompleti in kartice kvizov tudi v izpitu (isti id, share-decks.js)
+      id: 'izpit', name: 'Izpit', type: 'izpit', dates: ['2027-01-20', '2027-02-03'], shareFrom: ['kvizi'], audio: AUDIO,
       decks: [{ id: 'trz-izpit-pn', name: 'Trditve v slogu izpita (P/N)', questions: izpitPN },
         { id: 'trz-izpit-kombo', name: 'Kaj je pravilno? (kombinacije v slogu izpita)', questions: require('./trz-stari').kombinacije },
         { id: 'trz-izpit-pn2', name: 'Trditve v slogu izpita (P/N) - 2. sklop', questions: require('./trz-stari').pn },
@@ -308,4 +309,11 @@ module.exports = {
   const dop = require('./trz-dop'), p = module.exports.parts.find((x) => x.id === 'kvizi');
   p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
   p.flashcards.push(...dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}
+// Dopolnitev (16. 12. 2026): trženje na osnovi sodobnih tehnologij (UGC/BGC, personalizacija, VR/AR, metaverzum, UI).
+// Zapiski so v trz-dop-zapiski.js (blok <!--dop-->).
+{
+  const teh = require('./trz-tehnologije'), p = module.exports.parts.find((x) => x.id === 'kvizi');
+  p.decks.push(...teh.decks);
+  p.flashcards.push(...teh.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }

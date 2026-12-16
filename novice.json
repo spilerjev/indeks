@@ -1,5 +1,51 @@
 [
   {
+    "id": "2026-12-16-izpiti-trzenje-stana",
+    "date": "2026-12-16",
+    "year": 2,
+    "title": "Izpiti z vso snovjo, nova vprašanja za Trženje in Statistično analizo",
+    "text": "Izpitni del pri Poslovnih financah 1, Statistični analizi, Temeljih trženja in Mikroekonomiji 2 zdaj vsebuje tudi vse komplete in kartice kolokvijev oziroma kvizov, zato mešani kviz in ranked zajameta celotno snov. Osvojena vprašanja se štejejo tudi tam. Novo: Trženje na osnovi sodobnih tehnologij (zapiski, 12 vprašanj, 4 kartice) in pri 2. kolokviju Statistične analize osnove preizkušanja domnev v zapiskih ter 14 vprašanj (Kendall, K-S, biserialna korelacija, post-hoc, izbira modela). Dodani so datumi izpitnih rokov.",
+    "links": [
+      {
+        "label": "Trženje · Kvizi",
+        "to": "#/y2s1/trz/kvizi"
+      },
+      {
+        "label": "Statistična analiza · 2. kolokvij",
+        "to": "#/y2s1/stana/k2"
+      },
+      {
+        "label": "Poslovne finance 1 · Izpit",
+        "to": "#/y2s1/pf1/izpit"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16-izpiti-1-letnik",
+    "date": "2026-12-16",
+    "year": 1,
+    "title": "Izpitni deli zdaj zajemajo snov obeh kolokvijev",
+    "text": "Pri Pravu, Mikroekonomiji 1, Poslovanju in Matematiki izpitni del zdaj vsebuje vse komplete in kartice obeh kolokvijev, zato mešani kviz in ranked pri izpitu zajameta celotno snov. Osvojena vprašanja s kolokvijev se štejejo tudi v napredek pri izpitu; rezultati po posameznih kompletih se v izpitu vodijo posebej.",
+    "links": [
+      {
+        "label": "Pravo · Izpit",
+        "to": "#/s1/pravo/izpit"
+      },
+      {
+        "label": "Mikroekonomija 1 · Izpit",
+        "to": "#/s1/mikro/izpit"
+      },
+      {
+        "label": "Poslovanje · Izpit",
+        "to": "#/s1/uvod/izpit"
+      },
+      {
+        "label": "Matematika · Izpit",
+        "to": "#/s1/mat/izpit"
+      }
+    ]
+  },
+  {
     "id": "2026-12-12-poslusaj-davki-tfpr",
     "date": "2026-12-12",
     "year": 2,

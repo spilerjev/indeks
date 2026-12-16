@@ -10,6 +10,8 @@ const DATA_PATH = path.join(__dirname, 'data.json');
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const IDS = require('./ids-lib');   // stalni id vprašanj: iz modula (withId), sicer podedovan iz starega kompleta, sicer nov
 const TAKEN = IDS.takenIds(data);
+const SHARE = require('./share-decks');   // deljeni kompleti: kopije stran pred upsert in harden, na koncu na novo
+SHARE.unshare(data);
 let n = 0;
 for (const id of ids) {
   let src = null, sid = null, pid = null;
@@ -64,5 +66,6 @@ if (process.argv.includes('--notes')) {
       console.log('  zapiski: ' + su.id + '/' + p.id);
     }
 }
+SHARE.share(data, console.log);
 fs.writeFileSync(DATA_PATH, JSON.stringify(data));
 console.log('Vpisano: ' + n + ' vprašanj');

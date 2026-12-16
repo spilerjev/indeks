@@ -533,6 +533,6 @@ module.exports = {
       ],
       flashcards: [{ id: 'mikro2-c-k2', name: 'Ključni pojmi', cards: kartice }],
     },
-    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO },
+    { id: 'izpit', name: 'Izpit', type: 'izpit', shareFrom: ['k2'], audio: AUDIO },   // kompleti in kartice k2 tudi v izpitu (isti id, share-decks.js)
   ],
 };

@@ -241,7 +241,8 @@ module.exports = {
         { id: 'eeu-c-vaje2', name: 'Mednarodna menjava, carine, integracije', cards: v2.kartice.map(([front, back]) => ({ front, back })) },
         { id: 'eeu-c-v3', name: 'Računske formule, WTO', cards: v3.kartice.map(([front, back]) => ({ front, back })) }],
     },
-    { id: 'izpit', name: 'Delni / celotni izpit', type: 'izpit', decks: [
+    // izpitna roka (VIS, 16. 11. 2026); kompletov kolokvija namerno NE deli (delni izpit, odločitev lastnika še odprta)
+    { id: 'izpit', name: 'Delni / celotni izpit', type: 'izpit', dates: ['2027-01-27', '2027-02-11'], decks: [
       { id: 'eeu-izpit-stari', name: 'Institucije, EMU, širitve (vaje v slogu izpita)', questions: require('./eeu-izpit') },
       { id: 'eeu-izpiti-2017-2020', name: 'Vaje v slogu celotnega izpita (z rešitvami)', questions: require('./eeu-izpiti') },
     ] },

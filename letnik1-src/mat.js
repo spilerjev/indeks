@@ -260,6 +260,7 @@ module.exports = {
     },
     {
       id: 'izpit', name: 'Izpit', type: 'izpit', notesMd: NOTES_K1 + NOTES_K2,
+      shareFrom: ['k1', 'k2'],   // kompleti in kartice kolokvijev tudi v izpitu (isti id, share-decks.js)
       decks: [{ id: 'mat-slucajne', name: 'Slučajne spremenljivke', calc: true, questions: slucajne }],
     },
   ],

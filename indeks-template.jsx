@@ -1246,7 +1246,10 @@ const subjQ = (s) => {
   s.parts.forEach((p) => p.decks.forEach((d) => d.questions.forEach((q) => seen.add(q.q))));
   return seen.size;
 };
-const subjCards = (s) => s.parts.reduce((n, p) => n + partCards(p), 0);
+const subjCards = (s) => {   // deljen komplet kartic (isti ID v kolokviju in izpitu) šteje enkrat, kot subjQ
+  const seen = new Set();
+  return s.parts.reduce((n, p) => n + (p.flashcards || []).reduce((m, d) => (seen.has(d.id) ? m : (seen.add(d.id), m + d.cards.length)), 0), 0);
+};
 const subjHasNotes = (s) => s.parts.some((p) => p.notes);
 const partEmpty = (p) => p.decks.length === 0 && (p.flashcards || []).length === 0 && !p.notes;
 

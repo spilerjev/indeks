@@ -22,6 +22,10 @@ const ALIAS = IDS.loadAlias();
   const errs = IDS.checkIds(RAW, IDS.loadManifest(), ALIAS);
   if (errs.length) { console.error('GRADNJA USTAVLJENA - napake id (' + errs.length + '):\n  ' + errs.slice(0, 40).join('\n  ') + (errs.length > 40 ? '\n  ...' : '')); process.exit(1); }
 }
+{ // DELJENI KOMPLETI (shareFrom, share-decks.js): kopija v izpitu mora biti enaka izvoru
+  const errs = require('./share-decks').checkShared(RAW);
+  if (errs.length) { console.error('GRADNJA USTAVLJENA - deljeni kompleti niso usklajeni (zaženi node share-decks.js):\n  ' + errs.slice(0, 40).join('\n  ')); process.exit(1); }
+}
 const DATA = privacyCheck(require('./regroup')(RAW));   // sklopi po temah (regroup.js)
 { // LINT VIROV: brez pripisov predavanj, vaj, pedagogov, učbenika, Canvasa, prosojnic (sources-lint.js, CLAUDE.md)
   const { bad, unused } = require('./sources-lint').sourceLint(DATA);

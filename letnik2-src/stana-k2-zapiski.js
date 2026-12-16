@@ -3,6 +3,38 @@
    (kritične vrednosti iz porazdelitev t, χ² in F). Brez sklicev na interne vire (CLAUDE.md). */
 
 const K2 = `
+## Osnove preizkušanja domnev: napaki, značilnost, moč in p-vrednost
+
+### Domnevi in kritično območje
+- **Ničelna domneva H₀** vedno vsebuje enačaj (=, ≤ ali ≥). **Alternativna domneva H₁** je trditev, ki jo želimo z vzorcem dokazati.
+- **Dvostranski preizkus** (H₁: μ ≠ μ₀) ima kritično območje na obeh straneh, **enostranski** (H₁: μ > μ₀ ali μ < μ₀) samo na strani, ki jo napoveduje H₁.
+- **Kritična vrednost** loči območje, kjer H₀ zavrnemo, od območja, kjer je ne moremo zavrniti. Določi jo izbrana stopnja značilnosti α.
+- Sklep vedno velja za populacijo, ne za vzorec: vzorec je le dokaz, na katerem temelji odločitev.
+
+### Dve vrsti napak
+| Odločitev | H₀ v populaciji drži | H₀ v populaciji ne drži |
+|---|---|---|
+| H₀ zavrnemo | **napaka 1. vrste** (verjetnost α) | pravilna odločitev (moč 1 − β) |
+| H₀ ne zavrnemo | pravilna odločitev (verjetnost 1 − α) | **napaka 2. vrste** (verjetnost β) |
+- **Stopnja značilnosti α** je največja verjetnost napake 1. vrste, ki jo dopustimo. Izberemo jo **pred** izračunom, običajno 5 % ali 1 %.
+- Pri istem vzorcu velja: če α zmanjšamo (kritično mejo odmaknemo), se β poveča. **Obe napaki hkrati zmanjšamo le z večjim vzorcem.**
+- **Moč preizkusa (1 − β)** je verjetnost, da napačno H₀ res zavrnemo. Moč je večja, ko je resnična razlika od μ₀ večja, ko je vzorec večji, ko je razpršenost manjša in ko je α večji.
+- Zato ob nezavrnitvi ne pišemo »H₀ drži«: morda je bila razlika premajhna ali vzorec premajhen, da bi jo zaznali.
+
+### p-vrednost
+- **p-vrednost** je verjetnost, da bi ob veljavni H₀ dobili tako ali še bolj skrajen vzorčni rezultat (v smeri H₁), kot smo ga dobili. Hkrati je **najmanjša α, pri kateri bi H₀ še zavrnili**.
+- Pravilo: **p ≤ α → H₀ zavrnemo**, p > α → H₀ ne moremo zavrniti. Pravilo je enakovredno primerjavi s kritično vrednostjo.
+- p-vrednost **ni** verjetnost, da H₀ drži, in ne pove, kako velika ali pomembna je razlika.
+- Če je vzorčna ocena na strani, ki jo napoveduje H₁, je enostranska p-vrednost polovica dvostranske. Programi (npr. R) privzeto izpišejo dvostransko.
+- **Statistično značilno ni isto kot vsebinsko pomembno:** pri zelo velikem vzorcu postane značilna tudi zanemarljivo majhna razlika.
+
+> **Zgled (čas popravila).** Servis koles trdi, da popravilo traja povprečno največ 40 minut. Sumimo, da traja dlje. Na vzorcu 36 popravil je povprečje 43 minut, standardni odklon populacije je znan, σ = 9 minut.
+> - H₀: μ ≤ 40, H₁: μ > 40 (enostranski preizkus, kritično območje na desni).
+> - se(ȳ) = 9 / √36 = 1,5; z = (43 − 40) / 1,5 = **2,00**.
+> - Pri α = 5 % je kritična vrednost 1,645. Ker je 2,00 > 1,645, H₀ zavrnemo: s tveganjem 5 % trdimo, da popravilo v povprečju traja več kot 40 minut.
+> - p-vrednost = P(Z > 2,00) = **0,0228**. Pri α = 1 % (kritična vrednost 2,326) H₀ ne bi zavrnili, ker je p > 0,01.
+> - Moč pri α = 5 %, če je resnično povprečje 44 minut: H₀ zavrnemo, ko je ȳ > 40 + 1,645 · 1,5 = 42,47 minute. β = P(ȳ ≤ 42,47 | μ = 44) = P(Z ≤ −1,022) = **0,153**, moč = **0,847**.
+
 ## Kako izbereš preizkus
 
 ### Štirje koraki, ki so pri vseh preizkusih enaki
@@ -130,6 +162,8 @@ V nalogi praviloma ne piše, kateri preizkus uporabiti. Najprej določi **enoto*
 - ANOVA pove le, **ali** se sredine razlikujejo, ne pa **katere**. Za to sledi post-hoc analiza (primerjave po parih s popravkom, npr. Bonferroni).
 - **Homogenost varianc** preverimo z **Levenovim preizkusom** (H₀: variance v skupinah so enake). Če H₀ ne zavrnemo, je predpostavka ANOVA sprejemljiva.
 - **Post-hoc analiza:** Bonferronijev popravek pri večkratnih primerjavah po parih (vsaka primerjava pri strožji ravni α / število primerjav) ali razvrstitev skupin v **homogene podmnožice** (skupine, med katerimi ni značilnih razlik).
+- **Bonferroni:** pri k skupinah je k(k − 1)/2 primerjav po parih. Vsako izvedemo pri ravni α / število primerjav, da skupna verjetnost napake 1. vrste ne preseže α. Popravek je preprost, a strog (konzervativen): pri veliko primerjavah težje zazna resnične razlike. Zgled: 4 skupine → 6 primerjav, pri skupni α = 5 % je raven za posamezno primerjavo 0,05 / 6 ≈ 0,0083.
+- **Gabrielov preizkus** primerja pare skupin s porazdelitvijo studentiziranega maksimalnega modula in izpiše **homogene podmnožice** sredin. Uporaben je tudi, ko skupine niso enako velike; če se velikosti skupin zelo razlikujejo, postane preveč popustljiv (liberalen), torej prepogosto pokaže razliko.
 - **Sklep piši previdno:** »vsaj ena povprečna vrednost se razlikuje«, ne »vse se razlikujejo«.
 - V računalniškem izpisu ANOVA (funkcija aov, nato summary) prebereš stopinje prostosti (Df), vsote kvadratov (Sum Sq), oceni varianc (Mean Sq), F in p-vrednost. Skupino najprej pretvoriš v faktor.
 
@@ -263,6 +297,7 @@ V nalogi praviloma ne piše, kateri preizkus uporabiti. Najprej določi **enoto*
 - Za **urejenostne** spremenljivke ali kadar nas motijo osamelci. Vrednosti nadomestimo z rangi.
 - **r_S = 1 − 6 · Σ d² / (n³ − n)**, kjer je d razlika rangov iste enote pri obeh spremenljivkah.
 - Razlaga je enaka kot pri Pearsonovem koeficientu. Sorodna mera je Kendallov koeficient, ki šteje usklajene in neusklajene pare.
+- **Kendallov τ:** par enot je **usklajen**, če ima enota, ki je višje po prvi spremenljivki, višji rang tudi po drugi, in **neusklajen**, če je obratno. Brez vezi je τ = (U − N) / (n(n − 1)/2), kjer je U število usklajenih in N število neusklajenih parov. Zgled: 6 izdelkov, 15 parov, 12 usklajenih in 3 neusklajeni → τ = 9 / 15 = **0,6**. Razpon je od −1 do 1, kot pri Spearmanovem koeficientu.
 - **Preizkus** H₀: ρ_S = 0 pri n ≥ 10: t = r_S · √(n − 2) / √(1 − r_S²), m = n − 2 (neparametričen preizkus).
 
 > **Zgled (dva ocenjevalca).** Ocenjevalca razvrstita šest prijav: rangi prvega 1, 2, 3, 4, 5, 6, drugega 2, 1, 4, 3, 6, 5. Razlike so ±1, Σ d² = 6.
