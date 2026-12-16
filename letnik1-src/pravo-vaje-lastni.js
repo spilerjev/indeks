@@ -326,7 +326,7 @@ const k2 = [
 module.exports = {
   id: 'pravo',
   parts: [
-    { id: 'k1', decks: [{ id: 'pk1-vaje', name: 'Praktični primeri', questions: k1 }] },
-    { id: 'k2', decks: [{ id: 'pk2-vaje', name: 'Praktični primeri', questions: k2 }] },
+    { id: 'k1', decks: [{ id: 'pk1-vaje', name: 'Praktični primeri: 1. kolokvij', questions: k1 }] },
+    { id: 'k2', decks: [{ id: 'pk2-vaje', name: 'Praktični primeri: 2. kolokvij', questions: k2 }] },
   ],
 };
