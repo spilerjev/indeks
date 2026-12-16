@@ -83,13 +83,15 @@ function applyOne(html, spec, label) {
   toks.forEach((t, i) => { if (t.t === 'unit' && t.key === spec.key) { t.dead = true; if (!t.into && !(t.title in marked)) marked[t.title] = i; } });
   const live = (title) => toks.map((t, i) => (!t.dead && t.t === 'sec' && t.title === title ? i : -1)).filter((i) => i >= 0);
   const liveUnit = (title) => toks.findIndex((t) => !t.dead && t.t === 'unit' && !t.into && t.title === title);
+  const consumed = new Set();   // isti obstoječi razdelek lahko nadomesti več novih: mesto dobi prvi, ostali gredo za njim
   const place = news.map((s) => {
     const srcs = (spec.replace[s.title] || []).map(norm);
     const idx = [];
     if (s.title in marked) idx.push(marked[s.title]);
     for (const old of srcs) {
       const hit = live(old);
-      if (!hit.length && !(s.title in marked)) throw new Error(`dop2 ${label}/${spec.key}: za »${s.title}« ni razdelka »${old}«`);
+      if (!hit.length && !(s.title in marked) && !consumed.has(old)) throw new Error(`dop2 ${label}/${spec.key}: za »${s.title}« ni razdelka »${old}«`);
+      consumed.add(old);
       if (hit.length > 1) console.warn(`  ! dop2 ${label}/${spec.key}: razdelek »${old}« je ${hit.length}-krat, nadomeščeni so vsi`);
       for (const i of hit) { toks[i].dead = true; idx.push(i); }
     }
