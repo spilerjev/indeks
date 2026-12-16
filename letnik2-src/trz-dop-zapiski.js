@@ -365,7 +365,7 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 
 ### Kaj se spremeni
 - Digitalne tehnologije trženju prinesejo tri stvari hkrati: **podatke o posameznem porabniku**, **dvosmerno komunikacijo** (porabnik odgovarja, ocenjuje in ustvarja) in **odziv v realnem času** (ponudba se spremeni glede na kraj, trenutek in vedenje).
-- Splet se je razvijal od **spleta za branje** (podjetje objavi, porabnik bere) prek **spleta za sodelovanje** (družbena omrežja, ocene, vsebine porabnikov) do zamisli **Web 3.0**: decentraliziranih storitev, pri katerih imajo uporabniki večji nadzor nad podatki in lahko imajo v lasti digitalne dobrine.
+- Splet se je razvijal od **spleta za branje** (podjetje objavi, porabnik bere) prek **spleta za branje in pisanje** (družbena omrežja, ocene, vsebine porabnikov) do zamisli **Web 3.0: »beri – piši – poseduj«**. Porabnik postaja lastnik podatkov in digitalnih dobrin (npr. prek veriženja blokov in NFT) in tudi sam deluje kot znamka, zato morajo znamke porabnikom še bolj prisluhniti. Veliko vprašanj tega razvoja je še odprtih.
 - Tehnologija sama ni strategija: tudi pri novih orodjih ostaja izhodišče ciljni porabnik, vrednost zanj in dolgoročni odnos.
 
 ### Vsebine porabnikov in vsebine znamke
@@ -382,7 +382,7 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 
 ### Personalizacija
 - **Personalizacija:** podjetje na podlagi podatkov o posamezniku (pretekli nakupi, brskanje, lokacija) samo prilagodi ponudbo, vsebino ali sporočilo. Zgled: spletna knjigarna vsakemu kupcu pokaže drug izbor priporočil.
-- **Kustomizacija (prilagajanje po meri):** porabnik **sam** izbere ali sestavi lastnosti izdelka, npr. barvo, velikost in napis na kolesarski majici. Pri množičnem prilagajanju to podjetje omogoča v velikem obsegu.
+- **Prilagajanje po meri (kustomizacija):** porabnik **sam** izbere ali sestavi lastnosti izdelka, npr. barvo, velikost in napis na kolesarski majici. Pri množičnem prilagajanju to podjetje omogoča v velikem obsegu.
 - Personalizacija je skrajna oblika ciljnega trženja: segment z enim porabnikom (trženje »eden za enega«).
 - **Paradoks personalizacije in zasebnosti:** porabniki želijo ponudbe po svoji meri, hkrati pa jih skrbi zbiranje podatkov, ki jih personalizacija zahteva. Pretirana personalizacija deluje vsiljivo. Pri osebnih podatkih velja Splošna uredba o varstvu podatkov (GDPR): podjetje potrebuje pravno podlago (npr. privolitev) in mora povedati, kaj z njimi počne.
 
@@ -397,6 +397,7 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 | Okolje | povsem računalniško ustvarjeno, uporabnik je vanj »potopljen« | resnično okolje, ki mu dodamo digitalne elemente |
 | Naprava | praviloma očala ali čelada za VR | najpogosteje kamera telefona ali tablice |
 | Zgled | navidezni ogled počitniškega apartmaja pred rezervacijo | aplikacija trgovine s pohištvom postavi navidezen kavč v kupčevo dnevno sobo |
+- VR se uporablja npr. v igrah, turizmu, arhitekturi, medicini in usposabljanju, AR pri navigaciji, v muzejih, pri vzdrževanju in popravilih ter v izobraževanju.
 - Uporaba v trženju: **preizkus pred nakupom** (oblačila, očala, ličila, pohištvo), navidezni prodajni saloni, doživetja znamke na dogodkih, usposabljanje prodajalcev.
 - Korist za porabnika je manj negotovosti pred nakupom, za podjetje pa manj vračil in bolj zapomnljiva izkušnja.
 
@@ -406,12 +407,13 @@ Usklajeno s strategijo podjetja, prilagojeno ciljni skupini in mediju, temelji n
 - Omejitve: občinstvo je razdrobljeno in pogosto mlado, tehnologija in navade se hitro spreminjajo, zanimanje je nihalo. Smiselno je predvsem, kadar ciljna skupina v teh svetovih res preživlja čas.
 
 ### Umetna inteligenca
+- UI se v trženju uporablja na več področjih: **vsebinsko trženje** (vsebine, personalizacija, zvestoba), **doživljajsko trženje** (klepetalni roboti, navidezni pomočniki), **trženjske operacije** (napovedna analitika, avtomatizacija), **trženjske raziskave** (analiza vedenja, oblikovanje person) in **integrirano digitalno trženje** (ciljanje, personalizirane vsebine, merjenje uspešnosti).
 - **Napovedna analitika:** iz podatkov oceni verjetno prihodnje vedenje, npr. katere naročnike bo verjetno izgubil ponudnik pretočnih vsebin, da jim pravočasno ponudi ugodnost.
 - **Priporočilni sistemi** in personalizirane vsebine (kaj pokazati komu in kdaj).
 - **Pogovorni vmesniki** (klepetalni roboti) za odgovore porabnikom kadar koli.
 - **Generativna UI** pripravi osnutke besedil, slik in posnetkov za oglase ter različice za posamezne segmente.
 - **Dinamično oblikovanje cen** glede na povpraševanje, zaloge in čas.
-- Tveganja: napačni ali izmišljeni odgovori, pristranskost podatkov, vprašanja avtorskih pravic in uporabe podobe resničnih oseb, izguba zaupanja. Evropski akt o umetni inteligenci (od avgusta 2026) zahteva, da je globoki ponaredek označen kot umetno ustvarjen, ponudniki generativnih sistemov pa morajo izdelke strojno berljivo označiti.
+- Tveganja: napačni ali izmišljeni odgovori, pristranskost podatkov, vprašanja avtorskih pravic in uporabe podobe resničnih oseb, izguba zaupanja. Evropski akt o umetni inteligenci zahteva, da je globoki ponaredek označen kot umetno ustvarjen, ponudniki generativnih sistemov pa morajo izdelke strojno berljivo označiti.
 
 ### Izzivi
 - **Zasebnost in varstvo podatkov**, **zaupanje** (prikrito oglaševanje, ponarejene ocene), **etična raba podatkov** in **digitalni razkorak** med skupinami porabnikov.

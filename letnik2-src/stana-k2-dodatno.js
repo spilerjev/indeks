@@ -12,7 +12,7 @@ module.exports = [
     'Na štetju usklajenih in neusklajenih parov enot',
     'Na razliki med opazovanimi in pričakovanimi frekvencami'], 2,
     'Kendallov τ primerja vse pare enot: par je usklajen, če ima enota z višjim rangom po prvi spremenljivki višji rang tudi po drugi. Vsoto kvadratov razlik rangov uporablja Spearmanov koeficient, kovarianco Pearsonov, frekvence pa χ² preizkus.'),
-  Q('if91f5a9a72', 'Pet degustatorjev razvrsti pet vin. Med vsemi 10 pari vin je 7 parov usklajenih in 3 neusklajeni (vezi ni). Koliko je Kendallov τ?', [
+  Q('if91f5a9a72', 'Dva degustatorja vsak po svoje razvrstita istih pet vin. Med vsemi 10 pari vin je 7 parov usklajenih in 3 neusklajeni (vezi ni). Koliko je Kendallov τ med njunima razvrstitvama?', [
     '0,70',
     '0,40',
     '0,30',

@@ -22,7 +22,7 @@ const vprasanja = [
     'Sponzorirana vsebina, ki jo ustvarijo porabniki',
     'Uporabniško ustvarjena vsebina, nepovezana z znamko',
     'Vsebina znamke, nepovezana z izdelkom'], 3,
-    'Posnetke ustvari banka sama (vsebina znamke, BGC), z njenimi storitvami pa niso povezani. Namen je zabava in krepitev odnosa z ciljno skupino, ne predstavitev izdelka.'),
+    'Posnetke ustvari banka sama (vsebina znamke, BGC), z njenimi storitvami pa niso povezani. Namen je zabava in krepitev odnosa s ciljno skupino, ne predstavitev izdelka.'),
   Q('i546b435a2a', 'Kaj je za znamko hkrati glavna prednost in glavno tveganje nesponzorirane uporabniško ustvarjene vsebine?', [
     'Visoki stroški priprave, a popoln nadzor nad sporočilom',
     'Velika verodostojnost, a znamka nad vsebino nima nadzora',
@@ -30,17 +30,17 @@ const vprasanja = [
     'Pravna varnost uporabe, a nizka verodostojnost sporočila'], 1,
     'Porabniki spontanim objavam drugih porabnikov bolj zaupajo kot oglasom. Ker pa jih ustvarjajo porabniki, znamka ne more določiti, kaj in kako bodo napisali; negativne objave se širijo enako hitro.'),
   Q('i85d9784435', 'Spletna knjigarna Bralnica vsakemu kupcu na podlagi njegovih preteklih nakupov in brskanja prikaže drugačen izbor priporočenih knjig. Kako imenujemo ta pristop?', [
-    'Kustomizacija, ker kupec sam sestavi svoj izbor',
+    'Prilagajanje po meri, ker kupec sam sestavi izbor',
     'Množično trženje z enotno ponudbo za vse kupce',
     'Personalizacija, ker ponudbo prilagodi podjetje',
     'Demografsko segmentiranje po starosti kupcev'], 2,
-    'Pri personalizaciji podjetje samo prilagodi ponudbo posamezniku na podlagi podatkov o njem. Pri kustomizaciji (prilagajanju po meri) porabnik sam izbere ali sestavi lastnosti izdelka.'),
+    'Pri personalizaciji podjetje samo prilagodi ponudbo posamezniku na podlagi podatkov o njem. Pri prilagajanju po meri (kustomizaciji) porabnik sam izbere ali sestavi lastnosti izdelka.'),
   Q('i3963b962b1', 'Kolesarska trgovina omogoča, da si kupec na spletni strani sam izbere barvo, velikost in napis na kolesarski majici. Za kaj gre?', [
-    'Za kustomizacijo (prilagajanje po meri)',
+    'Za prilagajanje po meri (kustomizacijo)',
     'Za personalizacijo na podlagi podatkov',
     'Za lokacijsko trženje prek telefona',
     'Za obogateno resničnost pri nakupu'], 0,
-    'Kupec sam določi lastnosti izdelka, zato je to kustomizacija. Če jo podjetje omogoča v velikem obsegu, govorimo o množičnem prilagajanju. Personalizacijo bi na podlagi podatkov izvedlo podjetje.'),
+    'Kupec sam določi lastnosti izdelka, zato je to prilagajanje po meri (kustomizacija). Če jo podjetje omogoča v velikem obsegu, govorimo o množičnem prilagajanju. Personalizacijo bi na podlagi podatkov izvedlo podjetje.'),
   Q('i1991a44ab1', 'Kaj opisuje paradoks personalizacije in zasebnosti?', [
     'Bolj ko je ponudba prilagojena, manj podatkov podjetje potrebuje',
     'Personalizacija je dovoljena le pri porabnikih, ki niso dali privolitve',
@@ -81,7 +81,7 @@ const vprasanja = [
 
 const kartice = [
   ['UGC in BGC', 'UGC: vsebine, ki jih ustvarijo porabniki (nesponzorirane ali sponzorirane, povezane z znamko ali ne). BGC: vsebine znamke, povezane ali nepovezane z izdelkom. UGC: verodostojnost, a brez nadzora; sponzorirano označi kot oglas.'],
-  ['Personalizacija in kustomizacija', 'Personalizacija: ponudbo prilagodi podjetje na podlagi podatkov. Kustomizacija: porabnik sam izbere lastnosti izdelka. Paradoks: porabniki želijo prilagojeno ponudbo, a jih skrbi zbiranje podatkov.'],
+  ['Personalizacija in prilagajanje po meri', 'Personalizacija: ponudbo prilagodi podjetje na podlagi podatkov. Prilagajanje po meri (kustomizacija): porabnik sam izbere lastnosti izdelka. Paradoks: porabniki želijo prilagojeno ponudbo, a jih skrbi zbiranje podatkov.'],
   ['VR in AR', 'VR: povsem ustvarjeno okolje, potopitev (očala). AR: resnično okolje z dodanimi digitalnimi elementi (telefon). Uporaba: preizkus pred nakupom, navidezni saloni, doživetja znamke.'],
   ['Metaverzum in UI v trženju', 'Metaverzum: trajni skupni navidezni svetovi, avatarji, digitalni izdelki. UI: napovedna analitika, priporočila, klepetalni roboti, generativne vsebine, dinamične cene; globoki ponaredki morajo biti označeni.'],
 ];
