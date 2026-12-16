@@ -55,6 +55,8 @@ for (const mod of MODULES) {
     else if (mp.notes) part.notes = mp.notes;
     if (mp.appendNotesMd) part.notes = (part.notes || '').split('<!--dodatek-->')[0] + '<!--dodatek-->' + render(mp.appendNotesMd);
     if ((mp.notesMd || mp.notes || mp.appendNotesMd) && part.notes) part.notes = applyFixes(part.notes, mod.id + '/' + mp.id, NOTES_FIXES, 'post', (m) => console.warn(m));
+    // dopolnitev 2 (dop2.js, modul z-dop2.js): novi razdelki z oznako <!--nov:del--> nadomestijo ali dopolnijo obstoječe, idempotentno
+    if (mp.dop2Notes) part.notes = require('./dop2').applyNotes(part.notes, mp.dop2Notes, mod.id + '/' + mp.id);
     // {{fig:ID}} v zapiskih = graf iz figures/*.js (isti kot v razlagah kvizov), vstavljen kot SVG
     if (part.notes && part.notes.includes('{{fig:')) part.notes = part.notes.replace(/(?:<p>\s*)?\{\{fig:([\w-]+)\}\}(?:\s*<\/p>)?/g, (m, id) => { const svg = FIGS_ALL[id]; if (!svg) { console.warn('  ! zapiski ' + mod.id + '/' + mp.id + ': ni grafa ' + id); return ''; } return '<div class="ix-fig">' + svg + '</div>'; });
   }

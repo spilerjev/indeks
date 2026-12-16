@@ -56,6 +56,8 @@ for (const mod of MODULES) {
     if (mp.appendNotesMd || mp.notesHtml) part.notes = (mp.appendNotesMd ? render(mp.appendNotesMd) : '') + (mp.notesHtml || '') + '<!--/dodatek-->' + (part.notes || '').split('<!--/dodatek-->').pop().split('<!--dodatek-->')[0];
     // brez sklicev na prosojnice, PDF, datoteke in osebe (CLAUDE.md); ZAPISKI.md v School jih lahko obdržijo
     if (part.notes) part.notes = scrubSources(part.notes, mod.id + '/' + mp.id);
+    // dopolnitev 2 (dop2.js): novi razdelki z oznako <!--nov:del-->, idempotentno; zapiski iz School jih ne prepišejo
+    if (mp.dop2Notes) part.notes = require('./dop2').applyNotes(part.notes, mp.dop2Notes, mod.id + '/' + mp.id);
     return part;
   });
   const q = subj.parts.reduce((n, p) => n + p.decks.reduce((m, d) => m + d.questions.length, 0), 0);
