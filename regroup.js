@@ -108,9 +108,11 @@ const CFG = {
   'y2s1/trz/kvizi': [
     { id: 'trz-usm2', name: 'Opredelitev trženja in usmeritve podjetja (+ povezovanje)', from: ['trz-usmeritve', 'trz-povezi'] },
     { id: 'trz-vred-povp', name: 'Vrednost, zadovoljstvo, merjenje povpraševanja in tržni delež', from: ['trz-vrednost', 'trz-povprasevanje'] },
-    'trz-strategija', 'trz-okolje', 'trz-raziskave', 'trz-vedenje', 'trz-ciljno',
+    'trz-povprasevanje-pojmi',
+    'trz-strategija', 'trz-okolje', 'trz-okolje-dejavniki', 'trz-raziskave', 'trz-vedenje', 'trz-ciljno',
     { id: 'trz-vaje', name: 'Lastni primeri: Vizorka, Medvrt in Akord', from: ['trz-glass', 'trz-vaje-argeta-duo'] },
-    'trz-zci-novi', 'trz-cena', 'trz-cenovne-strategije', 'trz-trzne-poti', 'trz-komuniciranje', 'trz-komuniciranje-neposredno', 'trz-sodobne-tehnologije', 'trz-rac-cena',
+    'trz-izdelek-storitve', 'trz-storitve-kakovost', 'trz-bz-identiteta', 'trz-bz-vrednost-strategije', 'trz-primera-solnica-brinka',
+    'trz-zci-novi', 'trz-cena', 'trz-cenovne-strategije', 'trz-trzne-poti', 'trz-komuniciranje', 'trz-komuniciranje-neposredno', 'trz-komuniciranje-osebno-dop', 'trz-sodobne-tehnologije', 'trz-rac-cena', 'trz-rac-trzni-delez',
   ],
   'y2s1/eeu/k1': [
     'eeu-povojna', 'eeu-pristopi', 'eeu-krogi', 'eeu-vzhod', 'eeu-vaje1',

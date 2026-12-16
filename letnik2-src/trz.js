@@ -317,3 +317,15 @@ module.exports = {
   p.decks.push(...teh.decks);
   p.flashcards.push(...teh.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }
+
+// Dopolnitev 2 (16. 12. 2026): izdelek in storitve, blagovne znamke, okolje, merjenje povpraševanja, osebna prodaja (vir
+// trz-dop2.js, zapiski trz-dop2-zapiski.js). Kompleti kvizov so prek shareFrom tudi v izpitu; trz-izpit-izdelek-znamke samo v izpitu.
+require('../dop2').attach(module.exports, require('./trz-dop2'), require('./trz-dop2-zapiski'), {
+  notes: { NOTES_KVIZI: { after: {
+    'Trženje storitev: vrste trženja in kakovost (dopolnilo)': 'Primer storitvenega spleta 7P: kavarne Pražan',
+    'Blagovne znamke: identiteta, lijak, vrednotenje, trajnost in strategije (dopolnilo)': 'Blagovne znamke',
+    'Merjenje povpraševanja (dopolnilo)': 'Trženjsko okolje in trženjske raziskave',
+    'Osebna prodaja in neposredno trženje (dopolnilo)': 'Osebna prodaja, neposredno, od ust do ust in interaktivno trženje',
+  } } },
+});
+
