@@ -283,3 +283,8 @@ module.exports = {
   p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
   p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }
+
+// Dopolnitev 2 (16. 12. 2026): tveganje, viri, struktura kapitala, dividende in obratni kapital (vir pf1-dop2.js). Zapiski
+// pf1-dop2-zapiski.js imajo iste naslove ## kot obstoječa poglavja izpita: podrazdelki se pripnejo na konec teh poglavij.
+require('../dop2').attach(module.exports, require('./pf1-dop2'), require('./pf1-dop2-zapiski'));
+
