@@ -103,6 +103,7 @@ const CFG = {
     'stana-sredine', 'stana-anova-var', 'stana-hi2', 'stana-regresija', 'stana-multipla', 'stana-k2-dodatno',
     'stana-2pp-stari',
     'stana-rac-domneve', 'stana-rac-sredine', 'stana-rac-hi-kor', 'stana-rac-regresija',
+    'stana-r-izpisi', 'stana-rac-varianca-delez-hi2', 'stana-rac-korelacija-regresija',
   ],
   'y2s1/trz/kvizi': [
     { id: 'trz-usm2', name: 'Opredelitev trženja in usmeritve podjetja (+ povezovanje)', from: ['trz-usmeritve', 'trz-povezi'] },

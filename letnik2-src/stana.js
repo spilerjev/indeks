@@ -336,3 +336,16 @@ module.exports = {
       flashcards: [{ id: 'stana-c-izpit', name: 'Časovne vrste', cards: k2r.karticeIzpit.map(([front, back]) => ({ front, back })) }] },
   ],
 };
+
+// Dopolnitev 2 (16. 12. 2026): časovne vrste, dolge naloge v slogu izpita, dodatne računske, branje izpisov R in kartice
+// (vir stana-dop2.js, zapiski stana-dop2-zapiski.js). Domači del je polje part (izpit). Računske P08-P11, izpisi R in kartice
+// multiple regresije so snov 2. kolokvija, zato so v k2 (prek shareFrom tudi v izpitu); samo v izpitu: STANA_K2 = [].
+const STANA_K2 = ['stana-rac-varianca-delez-hi2', 'stana-rac-korelacija-regresija', 'stana-r-izpisi', 'stana-c-multipla-dopolnilo'];
+require('../dop2').attach(module.exports, require('./stana-dop2'), require('./stana-dop2-zapiski'), {
+  partOf: Object.fromEntries(STANA_K2.map((id) => [id, 'k2'])),
+  notes: { NOTES_IZPIT: { after: {
+    'Trend v izpitni nalogi: ocena, kakovost, prelom (dopolnilo)': 'Sestavine časovne vrste in trend',
+    'Periodična komponenta: metoda kvocientov po korakih (dopolnilo)': 'Sezonska sestavina',
+  } } },
+});
+
