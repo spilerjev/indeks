@@ -124,6 +124,7 @@ const CFG = {
     { id: 'eeu-rac-mm-presezki', name: 'Računske: primerjalne prednosti in presežki', from: ['eeu-rac-mm', 'eeu-rac-v3'], calc: true },
     { id: 'eeu-rac-carine-cu', name: 'Računske: carine in carinska unija', from: ['eeu-rac-carine', 'eeu-rac-v4'], calc: true },
     { id: 'eeu-rac-viner', name: 'Računske: ustvarjanje in preusmerjanje trgovine (z rešitvami)', from: ['eeu-rac-v5', 'eeu-maja-rac'], calc: true },
+    'eeu-grafi-carina-becomp',
   ],
   'y2s1/mpsp/k1': [
     { id: 'mpsp-yg2', name: 'Študija primera: strategija in procesi (+ povezovanje)', from: ['mpsp-yg', 'mpsp-k1-povezi'] },

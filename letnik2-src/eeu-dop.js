@@ -849,7 +849,7 @@ module.exports = {
         'Struktura odhodkov se od leta 1988 ni spremenila',
         'Delež kmetijstva je padel, delež kohezije je narasel',
         'Delež kmetijstva je narasel z okrog 20 % na 70 %'], 2,
-        'Kmetijstvo je imelo 1988 okrog 60 % odhodkov, danes okrog tretjino, podobno kot kohezija.'),
+        'Kmetijstvo je imelo 1988 okrog 60 % odhodkov, v VFO 2021-2027 pa okrog 31 % (nekaj več kot 378 od 1 211 mrd EUR v tekočih cenah, brez NextGenerationEU); kohezija je podobno velika postavka.'),
       Q('ia4577903f1', 'Kako je financiran NextGenerationEU?', [
         'S presežki proračunov EU iz prejšnjih let',
         'S posebnimi prispevki članic v višini 5 % BDP',
