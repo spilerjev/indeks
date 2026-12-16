@@ -22,7 +22,8 @@ const CFG = {
   ],
   's1/mng/izpit': [
     { id: 'mng-uvod2', name: 'Uvod v management (+ povezovanje)', from: ['mng-uvod', 'mng-povezi'] },
-    'mng-plan', 'mng-org', 'mng-vod', 'mng-mot', 'mng-kont', 'mng-delni',
+    'mng-uvod-okolje', 'mng-plan', 'mng-plan-strategija', 'mng-org', 'mng-org-koncepti', 'mng-vod', 'mng-vod-modeli', 'mng-mot', 'mng-mot-teorije',
+    'mng-trajnost', 'mng-druzbena-odg', 'mng-avtenticno-vod', 'mng-stres', 'mng-uceca-org', 'mng-sestanki', 'mng-kont', 'mng-kont-sodobni', 'mng-delni',
   ],
   's1/uvod/k1': [
     { id: 'uvp-k1-gosp', name: 'Gospodarjenje in poslovne prvine (+ povezovanje)', from: ['gospodarjenje', 'uvp-k1-povezi'] },
