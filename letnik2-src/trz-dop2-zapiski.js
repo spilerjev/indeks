@@ -102,7 +102,7 @@ Kriteriji izbora (Keller), z izmišljenimi primeri:
 | zaščita | Ga lahko pravno in konkurenčno zaščitimo? | ime, ki ni splošna beseda |
 
 ### Lijak blagovne znamke
-Lijak (Ruzzier in Ruzzier) kaže **dinamičen** pogled na znamko: od podjetnika ali skrbnika (vhod lijaka) do porabnika (izhod).
+Lijak blagovne znamke kaže **dinamičen** pogled na znamko: od podjetnika ali skrbnika (vhod lijaka) do porabnika (izhod).
 - Vse obdaja **vizija**.
 - **Analiza:** industrija, konkurenti, porabniki in lastna analiza.
 - **Zgodba** z vizualnimi elementi.
@@ -110,7 +110,7 @@ Lijak (Ruzzier in Ruzzier) kaže **dinamičen** pogled na znamko: od podjetnika 
 - V središču je **premoženje** znamke, ki nastane v glavah porabnikov.
 
 ### Identitetni model znamke destinacije (države)
-Model (Konečnik Ruzzier in de Chernatony) prenese razmislek o identiteti na kraj, regijo ali državo. Ima tri obroče:
+Identitetni model znamke destinacije prenese razmislek o identiteti na kraj, regijo ali državo. Ima tri obroče:
 - **jedro:** obljuba znamke - funkcionalna, čustvena in izkustvena,
 - **srednji obroč:** šest elementov identitete - poslanstvo, vizija, vrednote, osebnost, razlikovalne prednosti, koristi,
 - **zunanji obroč:** interesne skupine, ki znamko soustvarjajo in jo v praksi izvajajo.

@@ -279,7 +279,7 @@ Raziskave povezujejo avtentično vodenje z: večjim zaupanjem in zavzetostjo sle
 - Uslužno vodenje (Greenleaf) ni isto kot avtentično; psevdotransformacijsko je nasprotje avtentičnega.
 - Pozitivni psihološki kapital: upanje, samoučinkovitost, prožnost, optimizem (ne inteligenca, ne znanje).
 
-> **Zgled (dve vodji v isti situaciji).** Izmišljena vodja razvoja Maja mora timu sporočiti, da projekt zamuja zaradi njene napačne ocene. Pove odkrito, prevzame odgovornost in vpraša tim za predloge (preglednost odnosov, uravnotežena obdelava informacij). Njen kolega Rok v enaki situaciji krivdo prevali na tim, vodstvu pa poroča, da je vse pod nadzorom, in timu obljubi nagrade, ki jih ne namerava dati - ravna psevdotransformacijsko.
+> **Zgled (dve vodji v isti situaciji).** Izmišljena vodja razvoja Nina mora timu sporočiti, da projekt zamuja zaradi njene napačne ocene. Pove odkrito, prevzame odgovornost in vpraša tim za predloge (preglednost odnosov, uravnotežena obdelava informacij). Njen kolega Rok v enaki situaciji krivdo prevali na tim, vodstvu pa poroča, da je vse pod nadzorom, in timu obljubi nagrade, ki jih ne namerava dati - ravna psevdotransformacijsko.
 `;
 
 const STRES = `## Management stresa
