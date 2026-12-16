@@ -44,10 +44,14 @@ const CFG = {
     { id: 'mat-funk-odv', name: 'Funkcije, elastičnost in odvodi', from: ['mat-funkcije', 'mat-odvodi'], calc: true },
     { id: 'mat-dvespr-int', name: 'Funkcije dveh spremenljivk in integrali (+ povezovanje)', from: ['mat-dvespr', 'mat-integrali', 'mat-k1-povezi'], calc: true },
     'mat-financna', 'mat-stari-funkcije', 'mat-stari-financna',
+    'mat-elementarne-pojmi', 'mat-elementarne-rac', 'mat-odvod-pojmi', 'mat-odvod-pravila-rac', 'mat-odvod-diferencial-rac', 'mat-potek-pojmi', 'mat-potek-rac',
+    'mat-taylor-pojmi', 'mat-taylor-rac', 'mat-ekonomske-pojmi', 'mat-ekonomske-rac', 'mat-kompozitum-pojmi', 'mat-kompozitum-rac', 'mat-dve-spr-pojmi', 'mat-dve-spr-rac',
+    'mat-nedoloceni-pojmi', 'mat-nedoloceni-rac', 'mat-doloceni-pojmi', 'mat-doloceni-rac', 'mat-financna-pojmi', 'mat-financna-rac',
   ],
   's1/mat/k2': [
     { id: 'mat-matr-verj', name: 'Matrike, sistemi in verjetnost (+ povezovanje)', from: ['mat-matrike', 'mat-verjetnost', 'mat-k2-povezi'], calc: true },
     'mat-stari-matrike', 'mat-stari-verjetnost',
+    'mat-matrike-pojmi', 'mat-matrike-enacbe-rac', 'mat-determinante-pojmi', 'mat-determinante-rac', 'mat-rang-pojmi', 'mat-rang-rac', 'mat-sistemi-pojmi', 'mat-sistemi-rac',
   ],
   's2/makro/izpit': [
     { id: 'mk12', name: 'Temelji, tržne pomanjkljivosti in BDP', from: ['mk1', 'mk2'] },
