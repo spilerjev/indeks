@@ -4,7 +4,7 @@ const CH4 = `## 4 · Posameznikovo in tržno povpraševanje
 
 ### Od optimuma potrošnika do krivulje povpraševanja (PCC)
 
-- Izhodišče je optimum potrošnika iz 3. poglavja: premica cene se dotika najvišje dosegljive indiferenčne krivulje, MRS = Px/Py.
+- Izhodišče je optimum potrošnika (razdelek o obnašanju potrošnikov): premica cene se dotika najvišje dosegljive indiferenčne krivulje, MRS = Px/Py.
 - Spreminjamo **samo ceno dobrine X**; dohodek M, cena Y in okusi ostanejo enaki (ceteris paribus). Premica cene se suče okoli presečišča z osjo Y (M/Py se ne spremeni).
 - **Krivulja cena-potrošnja (PCC)** poveže optimalne košarice, ki jih potrošnik izbere pri različnih cenah X.
 - Iz vsake točke PCC preberemo par (Px, X) in ga prenesemo v nov graf: tako nastane **krivulja posameznikovega povpraševanja** po X.
@@ -141,7 +141,7 @@ const CH5 = `## 5 · Proizvodnja
 - Proizvodnja spreminja **inpute** (delo, zemlja, kapital) v **outpute** (proizvode in storitve).
 - **Produkcijska funkcija** Q = f(K, L) pove, koliko je **največ** mogoče proizvesti z dano kombinacijo dela L in kapitala K pri dani tehnologiji.
 - **Tehnologija** je nabrano znanje o tem, kako inpute spremeniti v outpute. Nova tehnologija premakne produkcijsko funkcijo (z istimi inputi več proizvoda).
-- Enak obseg je praviloma mogoče doseči z več kombinacijami dejavnikov; katero podjetje izbere, je odvisno od cen dejavnikov (6. poglavje).
+- Enak obseg je praviloma mogoče doseči z več kombinacijami dejavnikov; katero podjetje izbere, je odvisno od cen dejavnikov (glej razdelek o stroških).
 
 ### Kratko in dolgo obdobje
 

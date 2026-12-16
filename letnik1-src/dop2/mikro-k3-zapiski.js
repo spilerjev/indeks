@@ -5,9 +5,9 @@ const IZPIT = `
 ## Kako poteka izpit
 
 - Opis sledi zadnjemu razpoložljivemu učnemu načrtu (študijsko leto 2025/26). **Za tekoče leto strukturo preveri v aktualnem učnem načrtu in obvestilih predmeta.**
-- Izpit je pisni in ima tri dele: **izpit_K1** (snov 1. kolokvija: poglavja 1-4), **izpit_K2** (snov 2. kolokvija: poglavja 5-7) in **izpit_K3** (preostanek: monopol, monopolistična konkurenca, oligopol in kartel, trg dela).
-- Teža v končni oceni: K1 33 %, K2 33 %, izpit_K3 34 %.
-- Kdor je pri obeh kolokvijih dosegel vsaj 50 % točk, piše **samo izpit_K3**. Kdor kolokvija ni opravil ali ga ni pisal, ta del piše na izpitu. Kdor želi popravljati že opravljen kolokvij, piše celoten izpit.
+- Izpit je pisni in ima tri dele: **prvi del** (snov 1. kolokvija: ekonomsko razmišljanje, ponudba in povpraševanje, potrošnik, tržno povpraševanje), **drugi del** (snov 2. kolokvija: proizvodnja, stroški, popolna konkurenca) in **tretji del** (preostanek: monopol, monopolistična konkurenca, oligopol in kartel, trg dela).
+- Teža v končni oceni: prvi del 33 %, drugi del 33 %, tretji del 34 %.
+- Kdor je pri obeh kolokvijih dosegel vsaj 50 % točk, piše **samo tretji del**. Kdor kolokvija ni opravil ali ga ni pisal, ta del piše na izpitu. Kdor želi popravljati že opravljen kolokvij, piše celoten izpit.
 - Kolokviji in bonus točke domačih nalog se upoštevajo le na januarskem in februarskem roku.
 - Za pozitivno oceno potrebuješ **vsaj 50 % pri vsakem delu** in vsaj 50 % vseh možnih točk. Lestvica: 50-60 % ocena 6, 60-70 % ocena 7, 70-80 % ocena 8, 80-90 % ocena 9, od 90 % naprej ocena 10.
 
