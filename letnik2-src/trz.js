@@ -293,7 +293,8 @@ module.exports = {
         { id: 'trz-c-3', name: 'Ciljno trženje (STP)', cards: p5.kartice.map(([front, back]) => ({ front, back })) }],
     },
     {
-      id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO,
+      // izpitna roka (VIS, 16. 11. 2026); kompleti in kartice kvizov tudi v izpitu (isti id, share-decks.js)
+      id: 'izpit', name: 'Izpit', type: 'izpit', dates: ['2027-01-20', '2027-02-03'], shareFrom: ['kvizi'], audio: AUDIO,
       decks: [{ id: 'trz-izpit-pn', name: 'Trditve v slogu izpita (P/N)', questions: izpitPN },
         { id: 'trz-izpit-kombo', name: 'Kaj je pravilno? (kombinacije v slogu izpita)', questions: require('./trz-stari').kombinacije },
         { id: 'trz-izpit-pn2', name: 'Trditve v slogu izpita (P/N) - 2. sklop', questions: require('./trz-stari').pn },
@@ -309,3 +310,22 @@ module.exports = {
   p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
   p.flashcards.push(...dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }
+// Dopolnitev (16. 12. 2026): trženje na osnovi sodobnih tehnologij (UGC/BGC, personalizacija, VR/AR, metaverzum, UI).
+// Zapiski so v trz-dop-zapiski.js (blok <!--dop-->).
+{
+  const teh = require('./trz-tehnologije'), p = module.exports.parts.find((x) => x.id === 'kvizi');
+  p.decks.push(...teh.decks);
+  p.flashcards.push(...teh.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
+}
+
+// Dopolnitev 2 (16. 12. 2026): izdelek in storitve, blagovne znamke, okolje, merjenje povpraševanja, osebna prodaja (vir
+// trz-dop2.js, zapiski trz-dop2-zapiski.js). Kompleti kvizov so prek shareFrom tudi v izpitu; trz-izpit-izdelek-znamke samo v izpitu.
+require('../dop2').attach(module.exports, require('./trz-dop2'), require('./trz-dop2-zapiski'), {
+  notes: { NOTES_KVIZI: { after: {
+    'Trženje storitev: vrste trženja in kakovost (dopolnilo)': 'Primer storitvenega spleta 7P: kavarne Pražan',
+    'Blagovne znamke: identiteta, lijak, vrednotenje, trajnost in strategije (dopolnilo)': 'Blagovne znamke',
+    'Merjenje povpraševanja (dopolnilo)': 'Trženjsko okolje in trženjske raziskave',
+    'Osebna prodaja in neposredno trženje (dopolnilo)': 'Osebna prodaja, neposredno, od ust do ust in interaktivno trženje',
+  } } },
+});
+

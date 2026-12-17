@@ -289,7 +289,7 @@ module.exports = {
   id: 'pravo',
   parts: [
     {
-      id: 'izpit', name: 'Izpit', type: 'izpit',
+      id: 'izpit', name: 'Izpit', type: 'izpit', shareFrom: ['k1', 'k2'],   // kompleti in kartice kolokvijev tudi v izpitu (isti id, share-decks.js)
       notesMd: NOTES_IZPIT,
       prependNotesOf: ['k1', 'k2'],
       decks: [

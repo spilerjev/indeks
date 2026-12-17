@@ -1,5 +1,112 @@
 [
   {
+    "id": "2026-12-16-dopolnitev-ef",
+    "date": "2026-12-16",
+    "title": "Veliko novih vprašanj, kartic in zapiskov za izpite",
+    "text": "1. letnik: pri Managementu, Mikroekonomiji 1 in Matematiki so zapiski predelani po temah in dopolnjeni, dodanih je 690 vprašanj in 161 kartic (pri Matematiki tudi kombinatorika in verjetnost za izpit, pri Mikroekonomiji monopol, oligopol in trg dela). 2. letnik: pri Statistični analizi, Temeljih trženja, Poslovnih financah 1, Ekonomiki EU in Managementu procesov je 461 novih vprašanj, 124 kartic in novi razdelki zapiskov, na primer testi hi-kvadrat in regresija, trženje storitev, skupna kmetijska in kohezijska politika ter kriza evroobmočja.",
+    "links": [
+      {
+        "label": "Management · Izpit",
+        "to": "#/s1/mng/izpit"
+      },
+      {
+        "label": "Mikroekonomija 1 · Izpit",
+        "to": "#/s1/mikro/izpit"
+      },
+      {
+        "label": "Matematika · 1. kolokvij",
+        "to": "#/s1/mat/k1"
+      },
+      {
+        "label": "Statistična analiza · 2. kolokvij",
+        "to": "#/y2s1/stana/k2"
+      },
+      {
+        "label": "Trženje · Kvizi",
+        "to": "#/y2s1/trz/kvizi"
+      },
+      {
+        "label": "Ekonomika EU · Izpit",
+        "to": "#/y2s1/eeu/izpit"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16-izpiti-trzenje-stana",
+    "date": "2026-12-16",
+    "year": 2,
+    "title": "Izpiti z vso snovjo, nova vprašanja za Trženje in Statistično analizo",
+    "text": "Izpitni del pri Poslovnih financah 1, Statistični analizi, Temeljih trženja in Mikroekonomiji 2 zdaj vsebuje tudi vse komplete in kartice kolokvijev oziroma kvizov, zato mešani kviz in ranked zajameta celotno snov. Osvojena vprašanja se štejejo tudi tam. Novo: Trženje na osnovi sodobnih tehnologij (zapiski, 12 vprašanj, 4 kartice) in pri 2. kolokviju Statistične analize osnove preizkušanja domnev v zapiskih ter 14 vprašanj (Kendall, K-S, biserialna korelacija, post-hoc, izbira modela). Dodani so datumi izpitnih rokov.",
+    "links": [
+      {
+        "label": "Trženje · Kvizi",
+        "to": "#/y2s1/trz/kvizi"
+      },
+      {
+        "label": "Statistična analiza · 2. kolokvij",
+        "to": "#/y2s1/stana/k2"
+      },
+      {
+        "label": "Poslovne finance 1 · Izpit",
+        "to": "#/y2s1/pf1/izpit"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-16-izpiti-1-letnik",
+    "date": "2026-12-16",
+    "year": 1,
+    "title": "Izpitni deli zdaj zajemajo snov obeh kolokvijev",
+    "text": "Pri Pravu, Mikroekonomiji 1, Poslovanju in Matematiki izpitni del zdaj vsebuje vse komplete in kartice obeh kolokvijev, zato mešani kviz in ranked pri izpitu zajameta celotno snov. Osvojena vprašanja s kolokvijev se štejejo tudi v napredek pri izpitu; rezultati po posameznih kompletih se v izpitu vodijo posebej.",
+    "links": [
+      {
+        "label": "Pravo · Izpit",
+        "to": "#/s1/pravo/izpit"
+      },
+      {
+        "label": "Mikroekonomija 1 · Izpit",
+        "to": "#/s1/mikro/izpit"
+      },
+      {
+        "label": "Poslovanje · Izpit",
+        "to": "#/s1/uvod/izpit"
+      },
+      {
+        "label": "Matematika · Izpit",
+        "to": "#/s1/mat/izpit"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-12-poslusaj-davki-tfpr",
+    "date": "2026-12-12",
+    "year": 2,
+    "title": "Podcasti za vse štiri predmete 2. semestra",
+    "text": "Novo v Poslušaj za 2. semester: Davki in poslovanje podjetij (6 epizod: javne finance, incidenca in postopek, dohodnina in prispevki, DDV in trošarine, davek od dohodkov pravnih oseb, premoženje in neenakost), Temelji računovodstva (4: izkazi in DDV, osnovna sredstva in zaloge, terjatve in denarni tokovi, poslovodno računovodstvo), Podjetništvo (4: ideja, kupci in MVP, poslovni model, finance in rast) in Ravnanje z ljudmi pri delu (6: ljudje in kultura, izbira kadrov, oblikovanje dela in motivacija, usposabljanje in plače, delovno pravo, kariera in strategija).",
+    "links": [
+      {
+        "label": "Davki · Izpit",
+        "to": "#/y2s2/davki/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Računovodstvo · Izpit",
+        "to": "#/y2s2/tfpr/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Podjetništvo · Izpit",
+        "to": "#/y2s2/podj/izpit",
+        "open": "audio"
+      },
+      {
+        "label": "Ravnanje z ljudmi · Izpit",
+        "to": "#/y2s2/rld/izpit",
+        "open": "audio"
+      }
+    ]
+  },
+  {
     "id": "2026-12-10-poslusaj-1-kolokvij",
     "date": "2026-12-10",
     "year": 1,

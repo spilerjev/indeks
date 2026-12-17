@@ -367,7 +367,7 @@ module.exports = {
       flashcards: [{ id: 'mikro-c-k2', name: 'Formule in pojmi (K2)', cards: kartice.slice(0, 12) }],
     },
     {
-      id: 'izpit', name: 'Izpit (celota)', type: 'izpit',
+      id: 'izpit', name: 'Izpit (celota)', type: 'izpit', shareFrom: ['k1', 'k2'],   // kompleti in kartice kolokvijev tudi v izpitu (isti id, share-decks.js)
       notesMd: NOTES_K2 + NOTES_K3,
       prependNotesOf: 'k1',
       decks: [

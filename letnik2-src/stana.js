@@ -319,13 +319,15 @@ module.exports = {
       { id: 'stana-hi2', name: 'Neparametrični preizkusi in χ²', questions: k2q.hi },
       { id: 'stana-regresija', name: 'Korelacija in enostavna regresija', questions: k2q.regresija },
       { id: 'stana-multipla', name: 'Multipla regresija', questions: k2q.multipla },
+      { id: 'stana-k2-dodatno', name: 'Kendall, K-S, biserialna korelacija, post-hoc in izbira modela', questions: require('./stana-k2-dodatno') },
       { id: 'stana-rac-sredine', name: 'Računske naloge: sredine in ANOVA', calc: true, questions: k2r.racSredine },
       { id: 'stana-rac-hi-kor', name: 'Računske naloge: varianca, delež, χ², korelacija', calc: true, questions: k2r.racOstalo },
       { id: 'stana-rac-regresija', name: 'Računske naloge: regresija', calc: true, questions: k2r.racRegresija },
     ],
       appendNotesMd: k2n.K2,
       flashcards: [{ id: 'stana-c-k2', name: 'Preizkusi domnev in regresija', cards: k2r.karticeK2.map(([front, back]) => ({ front, back })) }] },
-    { id: 'izpit', name: 'Izpit', type: 'izpit', audio: AUDIO, decks: [
+    // izpitna roka (VIS, 16. 11. 2026); kompleti in kartice k1/k2 tudi v izpitu (isti id, share-decks.js)
+    { id: 'izpit', name: 'Izpit', type: 'izpit', dates: ['2027-01-22', '2027-02-05'], shareFrom: ['k1', 'k2'], audio: AUDIO, decks: [
       { id: 'stana-izpit-zgled', name: 'Vaje v slogu izpita (z rešitvami)', questions: require('./stana-izpit') },
       { id: 'stana-casovne', name: 'Časovne vrste, trend in sezona', questions: k2q.casovne },
       { id: 'stana-rac-casovne', name: 'Računske naloge: časovne vrste', calc: true, questions: k2r.racCasovne },
@@ -334,3 +336,16 @@ module.exports = {
       flashcards: [{ id: 'stana-c-izpit', name: 'Časovne vrste', cards: k2r.karticeIzpit.map(([front, back]) => ({ front, back })) }] },
   ],
 };
+
+// Dopolnitev 2 (16. 12. 2026): časovne vrste, dolge naloge v slogu izpita, dodatne računske, branje izpisov R in kartice
+// (vir stana-dop2.js, zapiski stana-dop2-zapiski.js). Domači del je polje part (izpit). Računske P08-P11, izpisi R in kartice
+// multiple regresije so snov 2. kolokvija, zato so v k2 (prek shareFrom tudi v izpitu); samo v izpitu: STANA_K2 = [].
+const STANA_K2 = ['stana-rac-varianca-delez-hi2', 'stana-rac-korelacija-regresija', 'stana-r-izpisi', 'stana-c-multipla-dopolnilo'];
+require('../dop2').attach(module.exports, require('./stana-dop2'), require('./stana-dop2-zapiski'), {
+  partOf: Object.fromEntries(STANA_K2.map((id) => [id, 'k2'])),
+  notes: { NOTES_IZPIT: { after: {
+    'Trend v izpitni nalogi: ocena, kakovost, prelom (dopolnilo)': 'Sestavine časovne vrste in trend',
+    'Periodična komponenta: metoda kvocientov po korakih (dopolnilo)': 'Sezonska sestavina',
+  } } },
+});
+

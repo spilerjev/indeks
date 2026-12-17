@@ -633,12 +633,12 @@ module.exports = {
         { id: 'uvp-k2-produkcija', name: 'Teorija produkcije', questions: produkcija },
         { id: 'uvp-k2-stroski', name: 'Stroški in elastičnost stroškov', questions: stroski },
         { id: 'uvp-k2-prag-opt', name: 'Prag rentabilnosti in optimalni obseg', questions: pragOpt },
-        { id: 'uvp-k2-racunske', name: 'Računske naloge', calc: true, questions: racK2 },
+        { id: 'uvp-k2-racunske', name: 'Računske naloge: 2. kolokvij', calc: true, questions: racK2 },
       ],
       flashcards: [{ id: 'uvp-c-k2', name: 'Formule in pojmi (K2)', cards: kartice.slice(0, 18) }],
     },
     {
-      id: 'izpit', name: 'Izpit', type: 'izpit',
+      id: 'izpit', name: 'Izpit', type: 'izpit', shareFrom: ['k1', 'k2'],   // kompleti in kartice kolokvijev tudi v izpitu (isti id, share-decks.js)
       notesMd: NOTES_IZPIT + NOTES_K2.replace(/## Kako poteka 2\. kolokvij[\s\S]*?(?=\n## 6)/, ''),
       prependNotesOf: 'k1',
       decks: [

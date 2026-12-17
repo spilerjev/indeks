@@ -23,6 +23,8 @@ if (!sem) throw new Error('Ni semestra y2s1 - najprej zaženi add-letnik2.js');
 
 const IDS = require('./ids-lib');   // stalni id vprašanj: iz modula (withId), sicer podedovan iz starega kompleta, sicer nov
 const TAKEN = IDS.takenIds(data);
+const SHARE = require('./share-decks');   // deljeni kompleti (shareFrom): kopije stran pred harden, na koncu na novo
+SHARE.unshare(data);
 const upsert = (list, items) => {
   for (const it of items || []) {
     const i = list.findIndex((x) => x.id === it.id);
@@ -40,7 +42,8 @@ for (const mod of MODULES) {
   if (mod.smer) subj.smer = mod.smer; else delete subj.smer;   // 'poslovna' | 'ekonomska' (glej subjVisible v predlogi)
   subj.parts = mod.parts.map((mp) => {
     const ex = subj.parts.find((p) => p.id === mp.id) || {};
-    const part = { ...ex, id: mp.id, name: mp.name, type: mp.type, ...(mp.date ? { date: mp.date } : {}), ...(mp.signup ? { signup: mp.signup } : {}), ...(mp.audio ? { audio: mp.audio } : {}), decks: ex.decks ? [...ex.decks] : [] };
+    const part = { ...ex, id: mp.id, name: mp.name, type: mp.type, ...(mp.date ? { date: mp.date } : {}), ...(mp.dates ? { dates: mp.dates } : {}), ...(mp.signup ? { signup: mp.signup } : {}), ...(mp.audio ? { audio: mp.audio } : {}), decks: ex.decks ? [...ex.decks] : [] };
+    if (mp.shareFrom) part.shareFrom = mp.shareFrom; else delete part.shareFrom;   // izpit pokaže komplete in kartice kolokvijev (share-decks.js)
     IDS.upsertDecks(part.decks, mp.decks, TAKEN, mod.id + '/' + mp.id);
     if (mp.flashcards) { part.flashcards = part.flashcards ? [...part.flashcards] : []; upsert(part.flashcards, mp.flashcards); }
     if (mp.notes) {
@@ -53,6 +56,8 @@ for (const mod of MODULES) {
     if (mp.appendNotesMd || mp.notesHtml) part.notes = (mp.appendNotesMd ? render(mp.appendNotesMd) : '') + (mp.notesHtml || '') + '<!--/dodatek-->' + (part.notes || '').split('<!--/dodatek-->').pop().split('<!--dodatek-->')[0];
     // brez sklicev na prosojnice, PDF, datoteke in osebe (CLAUDE.md); ZAPISKI.md v School jih lahko obdržijo
     if (part.notes) part.notes = scrubSources(part.notes, mod.id + '/' + mp.id);
+    // dopolnitev 2 (dop2.js): novi razdelki z oznako <!--nov:del-->, idempotentno; zapiski iz School jih ne prepišejo
+    if (mp.dop2Notes) part.notes = require('./dop2').applyNotes(part.notes, mp.dop2Notes, mod.id + '/' + mp.id);
     return part;
   });
   const q = subj.parts.reduce((n, p) => n + p.decks.reduce((m, d) => m + d.questions.length, 0), 0);
@@ -82,4 +87,5 @@ for (const subj of sem.subjects.filter((su) => SEL.has(su.id))) {
 }
 
 require('./id-patches').applyIdPatches(data);   // popravki po stalnem id (id-patches-data.json)
+SHARE.share(data, console.log);   // vedno zadnje: kopije deljenih kompletov iz končnih izvornih kompletov
 fs.writeFileSync(DATA_PATH, JSON.stringify(data));

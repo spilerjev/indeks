@@ -241,7 +241,8 @@ module.exports = {
         { id: 'eeu-c-vaje2', name: 'Mednarodna menjava, carine, integracije', cards: v2.kartice.map(([front, back]) => ({ front, back })) },
         { id: 'eeu-c-v3', name: 'Računske formule, WTO', cards: v3.kartice.map(([front, back]) => ({ front, back })) }],
     },
-    { id: 'izpit', name: 'Delni / celotni izpit', type: 'izpit', decks: [
+    // izpitna roka (VIS, 16. 11. 2026); kompletov kolokvija namerno NE deli (delni izpit, odločitev lastnika še odprta)
+    { id: 'izpit', name: 'Delni / celotni izpit', type: 'izpit', dates: ['2027-01-27', '2027-02-11'], decks: [
       { id: 'eeu-izpit-stari', name: 'Institucije, EMU, širitve (vaje v slogu izpita)', questions: require('./eeu-izpit') },
       { id: 'eeu-izpiti-2017-2020', name: 'Vaje v slogu celotnega izpita (z rešitvami)', questions: require('./eeu-izpiti') },
     ] },
@@ -258,3 +259,16 @@ module.exports.parts.find((p) => p.id === 'izpit').audio = module.exports.parts.
   p.decks.push(...dop.decks.map((k) => ({ id: k.id, name: k.name, ...(k.calc ? { calc: true } : {}), questions: k.questions })));
   p.flashcards = (p.flashcards || []).concat(dop.cards.map((f) => ({ id: f.id, name: f.name, cards: f.cards.map(([front, back]) => ({ front, back })) })));
 }
+
+// Dopolnitev 2 (16. 12. 2026): SKP, kohezija, kriza evroobmočja, konkurenca, Slovenija, migracije in branje grafov (vir
+// eeu-dop2.js, zapiski eeu-dop2-zapiski.js). Domači del iz polja part (izpit; grafi carin in BE-COMP v k1). Delitve k1 v izpit
+// namerno ni (odločitev lastnika še odprta).
+require('../dop2').attach(module.exports, require('./eeu-dop2'), require('./eeu-dop2-zapiski'), {
+  notes: { NOTES_IZPIT: { after: {
+    'Skupna kmetijska politika (SKP)': 'Večletni finančni okvir in proračun EU',
+    'Kriza evroobmočja in mehanizmi reševanja': 'Fiskalna politika in Pakt stabilnosti in rasti',
+    'Politika konkurence in državne pomoči': '$end',
+    'Migracijska in azilna politika EU, cilji EU in SURE': 'Prost pretok delavcev in migracije',
+  } } },
+});
+

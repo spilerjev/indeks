@@ -19,6 +19,8 @@ if (!fs.existsSync(bak)) fs.writeFileSync(bak, JSON.stringify(data));
 
 const IDS = require('./ids-lib');   // stalni id vprašanj: iz modula (withId), sicer podedovan iz starega kompleta, sicer nov
 const TAKEN = IDS.takenIds(data);
+const SHARE = require('./share-decks');   // deljeni kompleti (shareFrom): kopije stran pred harden, na koncu na novo
+SHARE.unshare(data);
 const upsert = (list, items) => {
   for (const it of items || []) {
     const i = list.findIndex((x) => x.id === it.id);
@@ -40,6 +42,7 @@ for (const mod of MODULES) {
     if (mp.signup) part.signup = mp.signup;
     if (mp.week) part.week = true; else delete part.week;
     if (mp.audio) part.audio = mp.audio;   // zvočne razlage (sklop Poslušaj), glej letnik1-src/poslusaj.js
+    if (mp.shareFrom) part.shareFrom = mp.shareFrom;   // izpit pokaže komplete in kartice kolokvijev (share-decks.js)
     part.decks = part.decks || [];
     IDS.upsertDecks(part.decks, mp.decks, TAKEN, mod.id + '/' + mp.id);
     if (mp.flashcards) { part.flashcards = part.flashcards || []; upsert(part.flashcards, mp.flashcards); }
@@ -52,6 +55,8 @@ for (const mod of MODULES) {
     else if (mp.notes) part.notes = mp.notes;
     if (mp.appendNotesMd) part.notes = (part.notes || '').split('<!--dodatek-->')[0] + '<!--dodatek-->' + render(mp.appendNotesMd);
     if ((mp.notesMd || mp.notes || mp.appendNotesMd) && part.notes) part.notes = applyFixes(part.notes, mod.id + '/' + mp.id, NOTES_FIXES, 'post', (m) => console.warn(m));
+    // dopolnitev 2 (dop2.js, modul z-dop2.js): novi razdelki z oznako <!--nov:del--> nadomestijo ali dopolnijo obstoječe, idempotentno
+    if (mp.dop2Notes) part.notes = require('./dop2').applyNotes(part.notes, mp.dop2Notes, mod.id + '/' + mp.id);
     // {{fig:ID}} v zapiskih = graf iz figures/*.js (isti kot v razlagah kvizov), vstavljen kot SVG
     if (part.notes && part.notes.includes('{{fig:')) part.notes = part.notes.replace(/(?:<p>\s*)?\{\{fig:([\w-]+)\}\}(?:\s*<\/p>)?/g, (m, id) => { const svg = FIGS_ALL[id]; if (!svg) { console.warn('  ! zapiski ' + mod.id + '/' + mp.id + ': ni grafa ' + id); return ''; } return '<div class="ix-fig">' + svg + '</div>'; });
   }
@@ -70,4 +75,5 @@ for (const subj of data.filter((s) => s.year === 1).flatMap((s) => s.subjects)) 
 }
 
 require('./id-patches').applyIdPatches(data);   // popravki po stalnem id (id-patches-data.json)
+SHARE.share(data, console.log);   // vedno zadnje: kopije deljenih kompletov iz končnih izvornih kompletov
 fs.writeFileSync(DATA_PATH, JSON.stringify(data));

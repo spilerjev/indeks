@@ -30,6 +30,10 @@ const ALIAS = IDS.loadAlias();   // stari ključi statistike (samo EF); v sveže
   const errs = [...IDS.checkIds(RAW, IDS.loadManifest(fac.path(fac.manifest)), EF ? ALIAS : { alias: {}, copy: {} }, names), ...IDS.crossCheck(), ...(EF ? [] : IDS.prefixCheck(RAW, fac.id + '-'))];
   if (errs.length) stop('napake id (' + errs.length + '):\n  ' + errs.slice(0, 40).join('\n  ') + (errs.length > 40 ? '\n  ...' : ''));
 }
+{ // DELJENI KOMPLETI (shareFrom, share-decks.js): kopija v izpitu mora biti enaka izvoru
+  const errs = require('./share-decks').checkShared(RAW);
+  if (errs.length) stop('deljeni kompleti niso usklajeni (zaženi node share-decks.js):\n  ' + errs.slice(0, 40).join('\n  '));
+}
 let DATA;
 try { DATA = privacyCheck(require('./regroup')(RAW)); } catch (e) { stop(e.message); }   // sklopi po temah (regroup.js)
 { // LINT VIROV: brez pripisov predavanj, vaj, pedagogov, učbenika, Canvasa, prosojnic (sources-lint.js, CLAUDE.md)

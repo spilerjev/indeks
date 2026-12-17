@@ -17,6 +17,13 @@ const NOTES = `
 - **Subjektivni pristop:** projekte razvrstimo v razrede tveganja in WACC podjetja za vsak razred popravimo za nekaj odstotnih točk (npr. +3 o. t. za nov trg, −2 o. t. za nadomestitev obstoječe opreme).
 
 > **Zgled (strošek kapitala projekta).** Primerljiva podjetja imajo beto 1,2; r_f = 3 %, tržna premija 5 %. r_E = 3 + 1,2 · 5 = **9 %**. Projekt bo financiran 60 % z lastniškim kapitalom in 40 % z dolgom po 5 %, davek 20 %: WACC = 0,6 · 9 + 0,4 · 5 · 0,8 = 5,4 + 1,6 = **7,0 %**.
+> **Zgled (razredi tveganja).** WACC podjetja je 10 %; za nadomestitev opreme uporablja 7 %, za razširitev obstoječe dejavnosti 10 %, za novo dejavnost 15 %. Projekt v novi dejavnosti ima IRR 12 %: z enotnim WACC bi ga sprejeli (12 % > 10 %), z razredom tveganja ga zavrnemo (12 % < 15 %). Nadomestitev z IRR 8 % bi z enotnim WACC zavrnili, z razredom pa sprejeli.
+
+### Trajnostni projekti in notranja cena ogljika
+- Metoda ostane enaka (NSV iz dodatnih denarnih tokov), spremeni se le nabor koristi: podjetje lahko izognjenim izpustom pripiše **notranjo (senčno) ceno ogljika** in tako upošteva koristi, ki jih trg še ne plača.
+- Takšni projekti so pogosto **mejni**, zato je pri njih posebej pomembna analiza občutljivosti (npr. na ceno energije).
+
+> **Zgled (toplotna črpalka v obratu).** Izdatek 300 000 €, prihranek po davku 40 000 € na leto 10 let, WACC 8 % (DFA = 6,7101). NSV = −300 000 + 40 000 · 6,7101 = **−31 597 €**. Če podjetje izognjenim 60 t CO₂ na leto pripiše notranjo ceno 80 €/t, je dodatna korist 4 800 € na leto, SV = 32 208 €, razširjena NSV = **+611 €**: projekt postane (komaj) sprejemljiv.
 
 ### Analiza občutljivosti
 - Spreminjamo **eno spremenljivko naenkrat** (npr. ±10 %), vse druge ostanejo na osnovni vrednosti, in vsakič izračunamo NSV.
@@ -88,6 +95,8 @@ const NOTES = `
 - **Zaprta (privatna) izdaja** - znanemu krogu vlagateljev; **javna izdaja** - širokemu krogu; **izdaja s prednostno pravico** (*rights issue*) - najprej obstoječim delničarjem.
 - Vloga investicijske banke: **prevzem izdaje** (*underwriting*; banka odkupi celo izdajo in nosi tveganje neprodanih delnic) ali **komisijska prodaja** (*best effort*; banka le posreduje).
 - **Stroški izdaje:** razlika med ceno za vlagatelje in zneskom, ki ga dobi podjetje (provizija), neposredni stroški (pravni, borzni, revizijski), posredni stroški (čas uprave), **podcenjenost** ob prvi izdaji (»denar, ostal na mizi«) in padec tečaja ob objavi izdaje (negativen signal zaradi asimetrije informacij).
+- **Opcija green shoe:** če je povpraševanje večje od ponudbe, lahko banke pri izdajatelju kupijo dodatne delnice (do 15 % izdaje) po ceni izdaje.
+- Pri majhnih izdajah so neposredni stroški sorazmerno največji (lahko četrtina zbranega zneska); skupaj s podcenjenostjo so stroški javne ponudbe v povprečju **blizu 30 %**.
 - Prednosti kotacije: lažji dostop do kapitala, tržna cena kot merilo vrednosti, likvidnost in razpršitev premoženja lastnikov. Slabosti: razkritja in stroški poročanja, izguba nadzora in možnost prevzema.
 
 > **Zgled (stroški izdaje).** Podjetje izda 2 mio delnic po 15 €. Provizija banke je 5 % bruto zneska, drugi stroški 0,4 mio €. Neto priliv = 30 · 0,95 − 0,4 = **28,1 mio €**; stroški izdaje znašajo 1,9 mio € oziroma **6,33 %** bruto zneska.
@@ -101,6 +110,8 @@ const NOTES = `
 - **Pravica do odpoklica:** podjetje lahko obveznico poplača pred dospetjem (navadno s **premijo za odpoklic**). Koristno, ko obrestne mere padejo - podjetje refinancira dolg ceneje. Vlagatelji zato za odpoklicno obveznico zahtevajo višjo donosnost; namesto YTM izračunamo **donosnost do odpoklica (YTC)**.
 - **Presihajoči sklad** (*sinking fund*): podjetje dolg odplačuje postopoma - z odpoklicem dela izdaje po nominalni vrednosti (žreb) ali z nakupom na trgu, kar je ceneje (če obveznice kotirajo nad nominalno vrednostjo, podjetje kupi po nominalni z žrebom, sicer na trgu).
 - **Refinanciranje** se splača, če je sedanja vrednost prihrankov pri obrestih (po davkih) večja od stroškov predčasnega poplačila in nove izdaje (po davkih).
+- **Trajnostno vezano financiranje:** posojila in obveznice, pri katerih se marža oziroma kupon **zniža**, če podjetje doseže dogovorjene merljive trajnostne cilje, in **zviša**, če jih ne. Cilji morajo biti preverljivi, sicer grozi očitek zelenega zavajanja.
+- **Alternativni viri:** množično financiranje (lastniško ali dolžniško), platforme za posojanje, **zasebni dolg** (skladi posojajo neposredno podjetjem) in financiranje v okviru prodajnih platform. Za mala in srednja podjetja ostaja banka glavni vir; alternative pridejo v poštev, ko šteje hitrost ali je projekt nenavaden.
 
 ## Struktura kapitala
 
