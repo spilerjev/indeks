@@ -17,6 +17,11 @@ module.exports = {
   privateNames: [],                   // TODO lastnik: imena pedagogov FS (PRIVACY_CHECK); ne ugibaj
   sitePath: 'fs/',
   menu: { label: 'Fakulteta za strojništvo', short: 'FS' },
+  /* Programi 1. stopnje (meni fakulteta -> program); id = ključ smer v podatkih (smerHard: program je trd filter). */
+  programs: [
+    { id: 'rrp', label: 'RRP', sub: 'univerzitetni program', ready: true },
+    { id: 'pap', label: 'PAP', sub: 'visokošolski strokovni program', ready: false },
+  ],
   /* PREDOGLED (12. 12. 2026): dokler je public false, se FS v meniju fakultet ne pokaže in /fs/ kaže samo obvestilo »v pripravi«,
      razen v brskalniku, ki ga je odklenila povezava /fs/?kljuc=<koda>. V repozitoriju je samo SHA-256 kode; kodo ima lastnik.
      To skrije vmesnik, NE datotek (repozitorij in strežnik sta javna). Za javno objavo: public: true, nato zgradi OBA svežnja. */

@@ -12,7 +12,7 @@ function load(arg) {
   const up = '../'.repeat((f.sitePath || '').split('/').filter(Boolean).length);
   const faculties = FACULTIES.map((x) => {
     const o = require('./' + x);
-    return { id: o.id, label: o.menu.label, short: o.menu.short, href: (up + (o.sitePath || '')) || './', open: o.public !== false, keyHash: o.public === false ? o.previewKeyHash || null : null };
+    return { id: o.id, label: o.menu.label, short: o.menu.short, href: (up + (o.sitePath || '')) || './', open: o.public !== false, keyHash: o.public === false ? o.previewKeyHash || null : null, programs: o.programs || [] };
   });
   return { ...f, app: { ...f.app, faculties, preview: f.public === false }, path: p };
 }

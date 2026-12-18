@@ -15,6 +15,13 @@ module.exports = {
   privateNames: [],                   // dodatna osebna imena za PRIVACY_CHECK (skupna so v build.js)
   sitePath: '',                       // pot svežnja na strani (koren); iz nje faculty/index.js izračuna povezave v meniju fakultet
   menu: { label: 'Ekonomska fakulteta', short: 'EF' },   // vnos v meniju za izbiro fakultete (FacMenu v predlogi)
+  /* Programi 1. stopnje (meni fakulteta -> program). ready: false = program je v meniju naveden, a še nima vsebine.
+     Vsa sedanja vsebina EF je UPEŠ; semester brez oznake programa pripada prvemu programu z ready: true.
+     Usmeritve (od 2. letnika) niso programi: zanje ostane izbira smeri v profilu (smeri/smerMatch spodaj). */
+  programs: [
+    { id: 'upes', label: 'UPEŠ', sub: 'univerzitetni program', ready: true },
+    { id: 'vps', label: 'VPŠ', sub: 'visokošolski strokovni program', ready: false },
+  ],
   public: true,                       // false = predogled: v meniju in na svoji poti viden samo s kodo (previewKeyHash)
   app: {
     id: 'ef',

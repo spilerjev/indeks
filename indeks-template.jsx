@@ -104,6 +104,7 @@ const store = (() => {
 const FACS = FACULTY.faculties || [];
 const FAC_OPEN_KEY = "indeks.faks.odprto";   // { fs: 1 } - odklenjeni predogledi v tem brskalniku
 const FAC_LAST_KEY = "indeks.faks";          // fakulteta, nazadnje izbrana v meniju (koren strani nanjo preusmeri)
+const FAC_PROG_KEY = "indeks.faks.program";  // { fs: "rrp" } - program, izbran v meniju DRUGE fakultete; ciljni sveženj ga ob prihodu prevzame
 const FAC_ACCT_KEY = "indeks.faks.racun";    // { uid, scopes: ["fs"] } - pravice računa, kot jih je nazadnje vrnil my_access()
 const facAccess = (() => {
   let open = store.get(FAC_OPEN_KEY, {}) || {};
@@ -1373,6 +1374,12 @@ html,body{overflow-x:hidden;overflow-x:clip;}
 .ix-root .ix-facm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:9px;padding:10px 10px;cursor:pointer;color:var(--ink);font-size:14px;font-family:inherit;}
 .ix-root .ix-facm-item:hover{background:var(--paper2);}
 .ix-root .ix-facm-item[aria-checked="true"]{font-weight:700;}
+.ix-root .ix-facm-fac{display:flex;align-items:center;padding:9px 10px 3px;font-size:13px;font-weight:700;color:var(--ink);}
+.ix-root .ix-facm-fac:not(:first-of-type){margin-top:2px;}
+.ix-root .ix-facm-item.p{padding:8px 10px 8px 22px;}
+.ix-root .ix-facm-item:disabled{cursor:default;color:var(--ink2);}
+.ix-root .ix-facm-item:disabled:hover{background:none;}
+.ix-root .ix-facm-sub{margin-left:8px;font-size:12.5px;font-weight:400;color:var(--ink2);}
 @media (max-width:560px){.ix-root .ix-header{position:relative;}.ix-root .ix-facm.c{position:static;}.ix-root .ix-facm.c .ix-facm-pop{left:0!important;right:0!important;min-width:0;max-width:none;}}
 .ix-root .ix-facm-tag{margin-left:8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:700;}
 .ix-root .ix-pill.bad{color:var(--red);}
@@ -1977,8 +1984,11 @@ function useFacAccess() {
   return facAccess;
 }
 
-/* Meni za izbiro fakultete. Pokaže se šele, ko brskalnik vidi vsaj dve fakulteti (javni ali odklenjeni s kodo).
-   Izbira odpre sveženj druge fakultete (ločena stran: / ali /fs/); račun, prijava in statistika so skupni. */
+/* Meni fakulteta -> program (nad izbiro letnika). Pokaže fakultete, ki jih brskalnik vidi (javne, odklenjene s kodo ali s
+   pravico računa), in pod vsako njene programe (faculty/*.js programs); program brez vsebine je naveden, a ni izbirljiv.
+   Meni se pokaže, ko je na izbiro več kot ena vrstica. Izbira v drugi fakulteti odpre njen sveženj (ločena stran: / ali /fs/);
+   račun, prijava in statistika so skupni. Pri fakulteti s smerHard je program hkrati filter vsebine (indeks.smer). */
+const myProgram = () => { const f = FACS.find((x) => x.id === FACULTY.id), ps = (f && f.programs) || []; const k = FACULTY.smerHard ? mySmer() : null; return (ps.find((p) => p.id === k) || ps.find((p) => p.ready) || {}).id || null; };
 function FacMenu({ compact, style }) {
   useFacAccess();
   const [open, setOpen] = useState(false);
@@ -1991,27 +2001,47 @@ function FacMenu({ compact, style }) {
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("touchstart", down); document.removeEventListener("keydown", key); };
   }, [open]);
   const list = facList();
-  if (list.length < 2) return null;
+  if (list.reduce((n, f) => n + Math.max(1, (f.programs || []).length), 0) < 2) return null;
   const cur = list.find((f) => f.id === FACULTY.id) || list[0];
-  const pick = (f) => {
-    if (f.id === FACULTY.id) { setOpen(false); return; }
+  const curProg = myProgram(), curP = (cur.programs || []).find((p) => p.id === curProg);
+  const pick = (f, p) => {
+    setOpen(false);
+    if (f.id === FACULTY.id) {
+      if (p && FACULTY.smerHard && p.id !== mySmer()) { store.set("indeks.smer", p.id.toUpperCase()); window.dispatchEvent(new Event("hashchange")); }   // stran se nariše znova z novim programom
+      return;
+    }
+    if (p) store.set(FAC_PROG_KEY, { ...(store.get(FAC_PROG_KEY, {}) || {}), [f.id]: p.id });
     store.set(FAC_LAST_KEY, f.id);
     window.location.href = f.href;
   };
+  const what = cur.label + (curP ? ", program " + curP.label : "");
   return (
     <div ref={ref} className={"ix-facm" + (compact ? " c" : "")} style={style}>
-      <button className="ix-facm-btn" aria-haspopup="menu" aria-expanded={open} aria-label={"Fakulteta: " + cur.label + ". Izberi drugo fakulteto"} title="Izberi fakulteto" onClick={() => setOpen((o) => !o)}>
-        {!compact && <GraduationCap size={15} />}<span>{compact ? cur.short : cur.label}</span><ChevronDown size={14} />
+      <button className="ix-facm-btn" aria-haspopup="menu" aria-expanded={open} aria-label={"Fakulteta: " + what + ". Izberi fakulteto in program"} title="Izberi fakulteto in program" onClick={() => setOpen((o) => !o)}>
+        {!compact && <GraduationCap size={15} />}<span>{(compact ? cur.short : cur.label) + (curP ? " · " + curP.label : "")}</span><ChevronDown size={14} />
       </button>
       {open && (
         <div className="ix-facm-pop" role="menu" style={compact ? { right: 0 } : { left: 0 }}>
-          <div className="ix-chip" style={{ padding: "5px 10px 7px" }}>Fakulteta</div>
-          {list.map((f) => (
+          <div className="ix-chip" style={{ padding: "5px 10px 7px" }}>Fakulteta in program</div>
+          {list.map((f) => ((f.programs || []).length ? (
+            <div key={f.id} role="group" aria-label={f.label}>
+              <div className="ix-facm-fac"><span style={{ whiteSpace: "nowrap" }}>{f.label}</span>{!f.open && <span className="ix-facm-tag">predogled</span>}</div>
+              {f.programs.map((p) => {
+                const on = f.id === FACULTY.id && p.id === curProg;
+                return (
+                  <button key={p.id} role="menuitemradio" aria-checked={on} disabled={!p.ready} className="ix-facm-item p" onClick={() => pick(f, p)}>
+                    <span style={{ flex: 1 }}>{p.label}{p.sub && <span className="ix-facm-sub">{p.sub}</span>}</span>
+                    {!p.ready ? <span className="ix-facm-tag">še ni vsebine</span> : on && <Check size={15} />}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
             <button key={f.id} role="menuitemradio" aria-checked={f.id === FACULTY.id} className="ix-facm-item" onClick={() => pick(f)}>
               <span style={{ flex: 1 }}><span style={{ whiteSpace: "nowrap" }}>{f.label}</span>{!f.open && <span className="ix-facm-tag">predogled</span>}</span>
               {f.id === FACULTY.id && <Check size={15} />}
             </button>
-          ))}
+          )))}
         </div>
       )}
     </div>
@@ -4024,6 +4054,13 @@ const subjVisible = (su) => !su.smer || !mySmer() || su.smer === mySmer();
 /* Semestri letnika s predmeti, ki ustrezajo izbrani smeri (neoznačena vsebina se vidi vsem). */
 const yearSems = (year) => DATA.filter((s) => s.year === year && (!s.smer || !mySmer() || s.smer === mySmer())).map((s) => ({ ...s, subjects: s.subjects.filter(subjVisible) })).filter((s) => s.subjects.length);
 const SMER_SUGGEST = FACULTY.smerSuggest;
+/* Program, izbran v meniju druge fakultete (FacMenu, FAC_PROG_KEY): ob prihodu ga prevzame izbira programa te fakultete. */
+(() => {
+  const all = store.get(FAC_PROG_KEY, null), p = all && all[FACULTY.id];
+  if (!p) return;
+  const rest = { ...all }; delete rest[FACULTY.id]; store.set(FAC_PROG_KEY, rest);
+  if (FACULTY.smerHard && smerKey(p)) store.set("indeks.smer", String(p).toUpperCase());
+})();
 /* FS: programi z vsebino (za izbiro na domači strani; z enim samim programom izbire ni). */
 const SMER_WITH_DATA = FACULTY.smerHard ? [...new Set(DATA.flatMap((s) => [s.smer, ...s.subjects.map((su) => su.smer)]).filter(Boolean))] : [];
 const charById = (id) => (id === "basic" ? CHARS.BASIC : CHARS.CHARACTERS.find((c) => c.id === id)) || CHARS.CHARACTERS[0];
