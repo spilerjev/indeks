@@ -96,13 +96,43 @@ const store = (() => {
    FACULTY.faculties = vse fakultete s povezavo na njihov sveženj (faculty/index.js). Fakulteta z open:false je v PREDOGLEDU:
    v meniju se pokaže in njen sveženj se odpre samo v brskalniku, ki ga je odklenila koda (povezava ?kljuc=<koda> ali vnos na
    zaklenjeni strani, FacLocked). V svežnju je samo SHA-256 kode. To skrije vmesnik, NE datotek (stran in repozitorij sta javna).
-   Ključa sta skupna vsem svežnjem (nista v STORE_LOCAL); izbris računa ju pobriše kot vse »indeks.«. */
+   Ključi so skupni vsem svežnjem (niso v STORE_LOCAL); izbris računa jih pobriše kot vse »indeks.«.
+   PRAVICE RAČUNA (supabase/dostop.sql): my_access() vrne obsege prijavljenega računa, npr. ["fs"] ali kasneje
+   ["ef/s2", "fs/fs-rrp-y1s1/fs-statika"]. Obseg, ki se začne z id fakultete, odpre njen predogled brez kode. Odgovor se
+   predpomni (FAC_ACCT_KEY), da meni in preusmeritev delujeta takoj ob zagonu; ob odjavi ali menjavi računa se pobriše.
+   Če funkcije v bazi še ni ali omrežje ne dela, velja zadnji znani odgovor za isti račun, sicer »brez pravic«. */
 const FACS = FACULTY.faculties || [];
 const FAC_OPEN_KEY = "indeks.faks.odprto";   // { fs: 1 } - odklenjeni predogledi v tem brskalniku
 const FAC_LAST_KEY = "indeks.faks";          // fakulteta, nazadnje izbrana v meniju (koren strani nanjo preusmeri)
+const FAC_ACCT_KEY = "indeks.faks.racun";    // { uid, scopes: ["fs"] } - pravice računa, kot jih je nazadnje vrnil my_access()
 const facAccess = (() => {
   let open = store.get(FAC_OPEN_KEY, {}) || {};
   let checking = false;
+  let acct = store.get(FAC_ACCT_KEY, null) || null;
+  let uid = null;              // prijavljeni račun (null = odjavljen ali še ne vemo)
+  let acctChecking = true;     // do prvega odgovora o seji in pravicah
+  let acctBusy = false;
+  let acctAt = 0;              // čas zadnjega klica my_access (SIGNED_IN se sproži tudi ob vrnitvi v zavihek)
+  const scopes = () => (acct && Array.isArray(acct.scopes) ? acct.scopes : []);
+  const has = (id) => scopes().some((sc) => sc === id || sc.indexOf(id + "/") === 0);
+  const setAcct = (a) => { acct = a; store.set(FAC_ACCT_KEY, a); };
+  const account = async (client, user) => {
+    const id = (user && user.id) || null;
+    if (!id) { uid = null; if (acct) setAcct(null); acctChecking = false; emit(); return; }
+    const same = uid === id;
+    uid = id;
+    if (acct && acct.uid !== id) setAcct(null);
+    if (same && acctBusy) return;   // klic za ta račun že teče
+    if (same && Date.now() - acctAt < 5 * 60 * 1000) { acctChecking = false; emit(); return; }
+    acctAt = Date.now(); acctBusy = true;
+    try {
+      const { data, error } = await client.rpc("my_access");
+      if (uid !== id) { acctBusy = false; return; }   // med klicem se je račun zamenjal (nov klic je že stekel ali steče)
+      if (!error) setAcct({ uid: id, scopes: Array.isArray(data) ? data.filter((x) => typeof x === "string") : [] });
+    } catch (e) {}
+    acctBusy = false; acctChecking = false; emit();
+  };
+  setTimeout(() => { if (acctChecking) { acctChecking = false; emit(); } }, 5000);   // brez odgovora ne čakamo v nedogled
   const subs = new Set();
   const emit = () => subs.forEach((f) => f());
   const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -122,7 +152,12 @@ const facAccess = (() => {
       if (k) { checking = true; tryKey(k).then(() => { checking = false; emit(); }); }
     }
   } catch (e) {}
-  return { visible: (f) => !!f && (f.open || !!open[f.id]), isChecking: () => checking, tryKey, sub: (f) => { subs.add(f); return () => subs.delete(f); } };
+  return {
+    visible: (f) => !!f && (f.open || !!open[f.id] || has(f.id)),
+    isChecking: () => checking || acctChecking, tryKey, account,
+    signedIn: () => !!uid, scopes,
+    sub: (f) => { subs.add(f); return () => subs.delete(f); },
+  };
 })();
 const facList = () => FACS.filter((f) => f.id === FACULTY.id || facAccess.visible(f));   // fakultete, ki jih ta brskalnik vidi v meniju
 /* Koren strani (privzeta fakulteta) preusmeri na fakulteto, nazadnje izbrano v meniju - samo pri golem naslovu
@@ -253,7 +288,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON);
    počisti hash in sproži PASSWORD_RECOVERY -> odpremo obrazec za novo geslo (#/novo-geslo). Poslušalec je tu (ne v komponenti),
    da dogodka ne zamudimo, preden se App naloži. redirectTo ne sme imeti svojega #, ker Supabase žetone doda za drugi #. */
 const RESET_REDIRECT = typeof window !== "undefined" ? window.location.origin + window.location.pathname : "https://indeksapp.com/";
-supabase.auth.onAuthStateChange((event) => {
+/* pravice računa za meni fakultet in predogled (facAccess): ob zagonu in ob vsaki spremembi seje */
+supabase.auth.getSession().then(({ data }) => facAccess.account(supabase, data && data.session && data.session.user), () => facAccess.account(supabase, null));
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" || event === "SIGNED_OUT") setTimeout(() => facAccess.account(supabase, session && session.user), 0);
   if (event === "PASSWORD_RECOVERY") setTimeout(() => { window.location.hash = "#/novo-geslo"; }, 0);
   if (event === "SIGNED_OUT") setTimeout(() => playerClose(), 0);   // ob odjavi (ročni ali z druge naprave) ustavi podcast
 });
@@ -1982,6 +2020,7 @@ function FacMenu({ compact, style }) {
 
 /* Sveženj fakultete v predogledu brez kode: samo obvestilo, pot nazaj in vnos kode. */
 function FacLocked() {
+  const acc = useFacAccess();
   const dark = store.get("indeks.theme", "light") === "dark";
   const [code, setCode] = useState("");
   const [bad, setBad] = useState(false);
@@ -2017,6 +2056,11 @@ function FacLocked() {
           </div>
           {bad && <div role="alert" style={{ color: "var(--red)", fontSize: 13.5, marginTop: 9 }}>Koda ni pravilna.</div>}
         </form>
+        <p style={{ color: "var(--ink2)", marginTop: 16, fontSize: 13.5, lineHeight: 1.55 }}>
+          {acc.signedIn()
+            ? "Prijavljeni račun za ta del še nima dostopa."
+            : <>Ima tvoj račun dostop? {back ? <a href={back.href} style={{ color: "var(--terra)" }}>Prijavi se na indeks.</a> : "Prijavi se na indeks."} Fakulteto nato izbereš v meniju na domači strani.</>}
+        </p>
       </div>
     </div>
   );
