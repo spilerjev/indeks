@@ -392,12 +392,15 @@ function beam(o) {
   // zvezne obremenitve (nad nosilcem)
   const qs = (o.loads || []).filter((l) => l.type === 'q');
   const qmax = Math.max(1e-9, ...qs.map((l) => Math.max(l.q0 != null ? l.q0 : l.q, l.q1 != null ? l.q1 : l.q)));
-  const qH = (q) => 12 + 26 * q / qmax, top = yb - th / 2 - 2;
+  const top = yb - th / 2 - 2;
   qs.forEach((l) => {
     const q0 = l.q0 != null ? l.q0 : l.q, q1 = l.q1 != null ? l.q1 : l.q, a = X(l.x0), c = X(l.x1);
+    /* trikotna obremenitev (en konec 0): višina sorazmerna s q, da se lik na ničelnem koncu res spusti do nosilca (prej je bil videti kot trapez) */
+    const qEnd = Math.max(q0, q1), tri = Math.min(q0, q1) === 0 && qEnd > 0, hEnd = 12 + 26 * qEnd / qmax;
+    const qH = (q) => (tri ? hEnd * q / qEnd : 12 + 26 * q / qmax), hMin = tri ? 7 : 12;
     parts.push(`<polygon class="a2" points="${r1(a)},${r1(top)} ${r1(a)},${r1(top - qH(q0))} ${r1(c)},${r1(top - qH(q1))} ${r1(c)},${r1(top)}"/>`);
     const n = Math.max(2, Math.round((c - a) / 22));
-    for (let k = 0; k <= n; k++) { const xx = a + (c - a) * k / n, qq = q0 + (q1 - q0) * k / n; if (qH(qq) > 12) parts.push(arrowPx(xx, top - qH(qq), xx, top, 'F', 1.3)); }
+    for (let k = 0; k <= n; k++) { const xx = a + (c - a) * k / n, qq = q0 + (q1 - q0) * k / n; if (qH(qq) > hMin) parts.push(arrowPx(xx, top - qH(qq), xx, top, 'F', 1.3)); }
     parts.push(`<line class="cS" style="stroke-width:1.5" x1="${r1(a)}" y1="${r1(top - qH(q0))}" x2="${r1(c)}" y2="${r1(top - qH(q1))}"/>`);
     const lab = l.label || (q0 === q1 ? num(q0) + ' ' + uF + '/' + uL : num(Math.max(q0, q1)) + ' ' + uF + '/' + uL);
     const ly = top - Math.max(qH(q0), qH(q1)) - 6;
