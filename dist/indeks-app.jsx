@@ -1986,7 +1986,8 @@ function useFacAccess() {
 
 /* Meni fakulteta -> program (nad izbiro letnika). Pokaže fakultete, ki jih brskalnik vidi (javne, odklenjene s kodo ali s
    pravico računa), in pod vsako njene programe (faculty/*.js programs); program brez vsebine je naveden, a ni izbirljiv.
-   Meni se pokaže, ko je na izbiro več kot ena vrstica. Izbira v drugi fakulteti odpre njen sveženj (ločena stran: / ali /fs/);
+   Meni se pokaže šele, ko brskalnik vidi vsaj dve fakulteti (odločitev lastnika, 21. 12. 2026: za uporabnike EF se nič ne spremeni).
+   Izbira v drugi fakulteti odpre njen sveženj (ločena stran: / ali /fs/);
    račun, prijava in statistika so skupni. Pri fakulteti s smerHard je program hkrati filter vsebine (indeks.smer). */
 const myProgram = () => { const f = FACS.find((x) => x.id === FACULTY.id), ps = (f && f.programs) || []; const k = FACULTY.smerHard ? mySmer() : null; return (ps.find((p) => p.id === k) || ps.find((p) => p.ready) || {}).id || null; };
 function FacMenu({ compact, style }) {
@@ -2001,7 +2002,7 @@ function FacMenu({ compact, style }) {
     return () => { document.removeEventListener("mousedown", down); document.removeEventListener("touchstart", down); document.removeEventListener("keydown", key); };
   }, [open]);
   const list = facList();
-  if (list.reduce((n, f) => n + Math.max(1, (f.programs || []).length), 0) < 2) return null;
+  if (list.length < 2) return null;   // kdor vidi samo eno fakulteto (vsi uporabniki EF brez dostopa do predogleda), menija nima - kot pred uvedbo programov
   const cur = list.find((f) => f.id === FACULTY.id) || list[0];
   const curProg = myProgram(), curP = (cur.programs || []).find((p) => p.id === curProg);
   const pick = (f, p) => {
