@@ -1,4 +1,4 @@
-# Epizoda 7 — Induktivna in kapacitivna merilna zaznavala
+# Epizoda 8 — Induktivna in kapacitivna merilna zaznavala
 
 Tema: Meritve v strojništvu. Lastna razlaga snovi z lastnimi, izmišljenimi primeri (podjetja in osebe v primerih niso resnični).
 

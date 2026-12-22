@@ -47,9 +47,11 @@ Tema: Meritve v strojništvu. Lastna razlaga snovi z lastnimi, izmišljenimi pri
 - Kadar je rezultat zmnožek ali količnik potenc, je priročnejša **relativna** oblika. Relativno negotovost vsakega vhoda pomnožimo z njegovo potenco, nato zmnožke seštejemo kvadratno.
 - Računski primer: gostota valja je 4 krat masa, deljeno s pi, kvadratom premera in višino. Masa je 245,0 grama z negotovostjo 0,1 grama. Premer je 25,00 milimetra z negotovostjo 0,01 milimetra. Višina je 64,0 milimetra z negotovostjo 0,05 milimetra.
 - Najprej gostota: prostornina je 31,416 kubičnega centimetra. 245 deljeno z 31,416 je **7,799 grama na kubični centimeter**.
-- Nato relativne negotovosti, izražene v desettisočinkah. Masa: 0,1 deljeno z 245 je 4,1 desettisočinke. Premer: 0,01 deljeno s 25 je 4 desettisočinke, a ker v formuli nastopa na kvadrat, podvojimo na 8. Višina: 0,05 deljeno s 64 je 7,8 desettisočinke.
+- Nato relativne negotovosti, izražene v desettisočinkah. Masa: 0,1 deljeno z 245 je 4,1 desettisočinke. Višina: 0,05 deljeno s 64 je 7,8 desettisočinke. Premer: 0,01 deljeno s 25 je 4 desettisočinke. Relativna negotovost premera je torej približno pol manjša od relativne negotovosti višine.
+- Premer pa v formuli nastopa na kvadrat, zato njegovo relativno negotovost podvojimo: iz 4 dobimo 8 desettisočink. Prispevki so torej trije: masa 4,1, premer 8 in višina 7,8 desettisočinke.
 - Kvadrati so 16,8, nato 64 in 60,8. Vsota je 141,6, koren 11,9 desettisočinke, kar je **0,119 odstotka**. To pomnožimo s 7,799 in dobimo sestavljeno standardno negotovost **0,0093 grama na kubični centimeter**.
-- Poglej, kaj se je zgodilo: premer smo izmerili petkrat natančneje kot višino, pa vseeno prispeva največ, čeprav le malo več kot višina. Razlog sta manjša mera in druga potenca.
+- Kaj nam to pove? Prispevka premera in višine sta **skoraj enaka**: 8 proti 7,8 desettisočinke. Masa prispeva najmanj. Premer je izmerjen z manjšo negotovostjo kot višina, a zaradi druge potence v formuli se njegov prispevek podvoji in višino ravno dohiti. Noben prispevek ne prevlada, zato bi morali za boljši rezultat izboljšati meritvi premera in višine hkrati.
+- Pogosta zamenjava: druga potenca ne pomeni, da premer prispeva daleč največ. Pomeni samo, da njegovo relativno negotovost podvojimo, preden jo primerjamo z drugimi.
 
 ## Razširjena negotovost
 
@@ -57,7 +59,7 @@ Tema: Meritve v strojništvu. Lastna razlaga snovi z lastnimi, izmišljenimi pri
 - Pri normalni porazdelitvi faktor **1** pokrije **68,27 odstotka**, faktor **2** pokrije **95,45** in faktor **3** pokrije **99,73 odstotka**.
 - Nadaljujmo primer s tlakom: 2 krat 4,31 je 8,6 milibara. Rezultat povemo takole: tlak je 4,014 bara plus minus 0,0086 bara, pri faktorju razširitve 2 in verjetnosti pokritja približno 95 odstotkov.
 - Kadar je ponovitev **malo** in prevladuje prispevek tipa A, uporabimo **Studentovo porazdelitev**. Število prostostnih stopenj je število ponovitev, zmanjšano za ena. Manj ko je ponovitev, večji je faktor.
-- Za verjetnost 95,45 odstotka je faktor pri dveh prostostnih stopnjah 4,53, pri štirih 2,87, pri devetih 2,32, pri devetnajstih 2,14. Pri neskončno mnogo se ustali pri 2,00.
+- Za verjetnost 95,45 odstotka je faktor pri eni prostostni stopnji 13,97, pri dveh 4,53, pri štirih 2,87, pri devetih 2,32, pri devetnajstih 2,14. Pri neskončno mnogo se ustali pri 2,00.
 - Računski primer: če bi pri tlaku upoštevali samo pet Nežinih ponovitev, bi imeli štiri prostostne stopnje. 2,87 krat 1,58 je približno **4,5 milibara**. S faktorjem 2 bi dobili le 3,2 milibara in negotovost podcenili.
 - Če negotovost sestavimo iz več virov, efektivno število prostostnih stopenj ocenimo z enačbo **Welch-Satterthwaite**.
 - Pogosta zamenjava: Studentov faktor, pomnožen s standardnim odmikom povprečja, je že **razširjena** negotovost. **Standardna** negotovost ima vedno faktor ena.

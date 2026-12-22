@@ -5,3 +5,4 @@ data.json.bak*
 .preizpit-bak/
 dist/preview.js
 letnik2-src/notes-fixes.local.js
+podcast/**/*.izvirnik.m4a

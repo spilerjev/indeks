@@ -25,3 +25,11 @@ Pravila iz `CLAUDE.md` veljajo: viri so samo naši zapiski; v promptu in viru ni
 ## FS UL (drugi sveženj)
 
 Viri: `docs/fs/podcast-src/<predmet>/<NN>-*.md`, posnetki: `docs/fs/podcast/<predmet>/<NN>-*.m4a` (pot v `audio.file` je relativna na `/fs/`, torej `podcast/<predmet>/…`). `node podcast/izgovorjava.js` obdela obe mapi. Vir je pisan za uho: brez LaTeXa in simbolov, vsaka formula z besedami, vsak račun po korakih.
+
+### Dopolnitev fokus-prompta (22. 12. 2026)
+
+V posnetkih Meritev sta voditelja kljub navodilu »ne omenjajta izvora gradiva« večkrat rekla »iz našega vira«. Od ep 5 naprej prompt namesto tega vsebuje:
+
+> Držita se izključno zapisanega … Nikoli ne recita »vir«, »viri«, »gradivo« ali »besedilo«; snov razlagata, kot da jo poznata sama.
+
+Pri dolgih virih dodaj še: »Pokrijta vse razdelke in vse alineje« in naštej tiste, ki jih voditelja rada preskočita. Vir z več kot približno 1.400 besedami raje razdeli na dve epizodi (šesta epizoda Meritev s 1.856 besedami je dala samo 14 minut in izpustila cele razdelke).
